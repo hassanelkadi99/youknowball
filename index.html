@@ -668,6 +668,8 @@ function render(){
  const hw=HOWTO[t];$("how").hidden=SPLASH||!hw;if(hw)$("howt").innerHTML=hw;$("ttl").hidden=SPLASH;
  $("ttl").innerHTML=g?`${esc(g[1])} <span>${esc(g[2])}</span>`:`YOU KNOW <span>BALL?</span><small class="hks">PROVE IT.</small>`;
  document.title=g&&!SPLASH?`${g[1]} ${g[2]} · ${BRAND}`:BRAND;
+ // only keep a Firebase connection open while an online screen is showing (free plan: 100 at once)
+ if(FB&&typeof FB.goOnline==="function"){try{["bp","du","lc","dc","lb","ro","t7"].includes(t)&&!SPLASH?FB.goOnline():FB.goOffline()}catch(e){}}
  if(SPLASH){renderSplash();return}
  if(!g){renderHome();return}
  $("tMP").setAttribute("aria-pressed",t==="mp");$("tMX").setAttribute("aria-pressed",t==="mx");$("tWA").setAttribute("aria-pressed",t==="wa");$("tCP").setAttribute("aria-pressed",t==="cp");$("tBP").setAttribute("aria-pressed",t==="bp");$("tHL").setAttribute("aria-pressed",t==="hl");

@@ -45,6 +45,12 @@ h1{margin:0;font:400 clamp(32px,9vw,46px)/1 Anton,Impact,sans-serif;letter-spaci
 .menu{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 28px 4px}
 .card{position:relative;text-align:left;background:#0b3f24cc;border:2px solid #ffffff2a;border-radius:16px;padding:14px;color:var(--chalk);cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:132px;font:inherit}
 .card:hover,.card:focus-visible{border-color:var(--card)}
+.wal{display:block;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;opacity:.6;margin-bottom:2px}
+.intro{position:relative;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px;margin:12px 28px 14px}
+.itxt{margin:4px 0 0;line-height:1.45}
+.ilab{font:400 14px/1 Anton,Impact,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--card);margin:0 0 8px}
+.igrp{position:relative;margin:0 0 12px}.igrp .seg{margin:0}.igrp>.ilab{padding:0 28px}
+body.playing #view>.lvseg,body.playing #view>.mxseg{display:none}
 .mh{position:relative;font:400 15px/1 Anton,Impact,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--card);margin:14px 28px 0;opacity:.9}
 .menu.top{grid-template-columns:1fr 1fr}
 .menu:not(.top) .card:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
@@ -243,7 +249,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note">Test version: 135 careers, 85 Who Am I puzzles, 79 line-ups, 39 bidding topics, 62 emoji riddles, 353 shirt numbers, 46 swipe questions and 17 top-7 lists. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club.</p>
+ <p class="note">Test version: 135 careers, 50 Who Am I puzzles, 79 line-ups, 39 bidding topics, 62 emoji riddles, 353 shirt numbers, 46 swipe questions and 17 top-7 lists. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club.</p>
 </section>
 </main>
 
@@ -476,91 +482,56 @@ const XI=[
  {t:"Brentford",m:"vs Swansea City · Championship play-off final (2–0) · 29 May 2021",h:["Henrik Dalsgaard", "Pontus Jansson", "Mads Roerslev", "Vitaly Janelt", "Sergi Canós"],r:[["David Raya"], ["Ethan Pinnock", "Pontus Jansson", "Henrik Dalsgaard"], ["Sergi Canós", "Vitaly Janelt", "Mathias Jensen", "Mads Roerslev"], ["Emiliano Marcondes"], ["Bryan Mbeumo", "Ivan Toney"]]}
 ];
 const T=[
- {n:"Edinson Cavani",a:["cavani","edinson cavani"],h:["Played with Marek Hamšík","Played with Zlatan Ibrahimović","Played with Neymar","Played with Cristiano Ronaldo","Uruguayan striker"]},
- {n:"Zlatan Ibrahimović",a:["ibrahimovic","zlatan","zlatan ibrahimovic","ibra"],h:["Played with Rafael van der Vaart","Played with Luís Figo","Played with Thiago Silva","Played with Paul Pogba","Swedish striker"]},
- {n:"Robin van Persie",a:["van persie","robin van persie","rvp"],h:["Played with Salomon Kalou","Played with Nani","Played with Cesc Fàbregas","Played with Wayne Rooney","Left-footed Dutch striker"]},
- {n:"Andrea Pirlo",a:["pirlo","andrea pirlo"],h:["Played with David Villa","Played with Andriy Shevchenko","Played with Carlos Tevez","Played with Paul Pogba","Italian playmaker"]},
- {n:"Fernando Torres",a:["torres","fernando torres","el nino"],h:["Played with Keisuke Honda","Played with Sergio Agüero","Played with Didier Drogba","Played with Steven Gerrard","Spanish striker"]},
- {n:"Carlos Tevez",a:["tevez","carlos tevez"],h:["Played with Javier Mascherano","Played with Andrea Pirlo","Played with Sergio Agüero","Played with Cristiano Ronaldo","Argentine forward"]},
- {n:"Kaká",a:["kaka","ricardo kaka"],h:["Played with Clarence Seedorf","Played with Andriy Shevchenko","Played with Andrea Pirlo","Played with Cristiano Ronaldo","Brazilian attacking midfielder"]},
- {n:"Samuel Eto'o",a:["eto o","etoo","samuel eto o","samuel etoo"],h:["Played with Roberto Carlos","Played with Romelu Lukaku","Played with Wesley Sneijder","Played with Ronaldinho","Cameroonian striker"]},
- {n:"Mesut Özil",a:["ozil","oezil","mesut ozil","mesut oezil"],h:["Played with Diego","Played with Manuel Neuer","Played with Alexis Sánchez","Played with Cristiano Ronaldo","German playmaker"]},
- {n:"Luka Modrić",a:["modric","luka modric"],h:["Played with Eduardo","Played with Gareth Bale","Played with Toni Kroos","Played with Cristiano Ronaldo","Croatian midfielder"]},
- {n:"Romelu Lukaku",a:["lukaku","romelu lukaku"],h:["Played with Seamus Coleman","Played with Paulo Dybala","Played with Lautaro Martínez","Played with Paul Pogba","Belgian striker"]},
- {n:"Neymar",a:["neymar","neymar jr","neymar junior"],h:["Played with Aleksandar Mitrović","Played with Edinson Cavani","Played with Luis Suárez","Played with Kylian Mbappé","Brazilian forward"]},
- {n:"Thierry Henry",a:["henry","thierry henry","titi"],h:["Played with Fabien Barthez","Played with Edgar Davids","Played with Patrick Vieira","Played with Lionel Messi","French striker"]},
- {n:"Didier Drogba",a:["drogba","didier drogba"],h:["Played with Wesley Sneijder","Played with Florent Malouda","Played with Nicolas Anelka","Played with Frank Lampard","Ivorian striker"]},
- {n:"Luis Suárez",a:["suarez","luis suarez"],h:["Played with Christian Eriksen","Played with Jan Vertonghen","Played with Raheem Sterling","Played with Neymar","Uruguayan striker"]},
- {n:"Ángel Di María",a:["di maria","angel di maria","dimaria"],h:["Played with David Luiz","Played with Dušan Vlahović","Played with Radamel Falcao","Played with Cristiano Ronaldo","Argentine winger"]},
- {n:"Nicolas Anelka",a:["anelka","nicolas anelka"],h:["Played with Kevin Nolan","Played with Andrea Pirlo","Played with Steve McManaman","Played with Didier Drogba","French striker"]},
- {n:"Emmanuel Adebayor",a:["adebayor","ade"],h:["Played with Patrice Evra","Played with Harry Kane","Played with Cesc Fàbregas","Played with Cristiano Ronaldo","Togolese striker"]},
- {n:"Robinho",a:["robinho"],h:["Played with Diego","Played with Vincent Kompany","Played with Zlatan Ibrahimović","Played with David Beckham","Brazilian forward"]},
- {n:"Clarence Seedorf",a:["seedorf","clarence seedorf"],h:["Played with Roberto Mancini","Played with Iván Zamorano","Played with Roberto Carlos","Played with Paolo Maldini","Dutch midfielder"]},
- {n:"Xabi Alonso",a:["alonso","xabi alonso","xabi"],h:["Played with Nihat Kahveci","Played with Philipp Lahm","Played with Cristiano Ronaldo","Played with Steven Gerrard","Spanish midfielder"]},
- {n:"Edin Džeko",a:["dzeko","edin dzeko"],h:["Played with Grafite","Played with Mohamed Salah","Played with Lautaro Martínez","Played with Sergio Agüero","Bosnian striker"]},
- {n:"Gonzalo Higuaín",a:["higuain","gonzalo higuain","pipita"],h:["Played with Marek Hamšík","Played with Blaise Matuidi","Played with Marcelo","Played with Cristiano Ronaldo","Argentine striker"]},
- {n:"Fernando Morientes",a:["morientes","fernando morientes"],h:["Played with Ludovic Giuly","Played with David Villa","Played with Xabi Alonso","Played with Raúl","Spanish striker"]},
- {n:"Javier Mascherano",a:["mascherano","javier mascherano","masche"],h:["Played with Ezequiel Lavezzi","Played with Carlos Tevez","Played with Fernando Torres","Played with Lionel Messi","Argentine defensive midfielder"]},
- {n:"Hernán Crespo",a:["crespo","hernan crespo"],h:["Played with Gianluigi Buffon","Played with Juan Sebastián Verón","Played with Andriy Shevchenko","Played with Didier Drogba","Argentine striker"]},
- {n:"Patrick Vieira",a:["vieira","patrick vieira"],h:["Played with George Weah","Played with Yaya Touré","Played with Zlatan Ibrahimović","Played with Thierry Henry","French midfielder"]},
- {n:"Wesley Sneijder",a:["sneijder","wesley sneijder"],h:["Played with Didier Drogba","Played with Samuel Eto'o","Played with Arjen Robben","Played with Rafael van der Vaart","Dutch playmaker"]},
- {n:"Yaya Touré",a:["toure","yaya toure","yaya"],h:["Played with Rivaldo","Played with Thierry Henry","Played with Lionel Messi","Played with Sergio Agüero","Ivorian midfielder"]},
- {n:"Sergio Agüero",a:["aguero","sergio aguero","kun"],h:["Played with Diego Forlán","Played with Vincent Kompany","Played with David Silva","Played with Lionel Messi","Argentine striker"]},
- {n:"Kevin De Bruyne",a:["de bruyne","kevin de bruyne","kdb"],h:["Played with Ivan Perišić","Played with André Schürrle","Played with Mohamed Salah","Played with Erling Haaland","Belgian midfielder"]},
- {n:"Alexis Sánchez",a:["sanchez","alexis sanchez","alexis"],h:["Played with Antonio Di Natale","Played with Romelu Lukaku","Played with Mesut Özil","Played with Lionel Messi","Chilean forward"]},
- {n:"Philippe Coutinho",a:["coutinho","philippe coutinho"],h:["Played with Diego Milito","Played with Ollie Watkins","Played with Robert Lewandowski","Played with Luis Suárez","Brazilian playmaker"]},
- {n:"Cesc Fàbregas",a:["fabregas","cesc fabregas","cesc"],h:["Played with Radamel Falcao","Played with Diego Costa","Played with Thierry Henry","Played with Lionel Messi","Spanish midfielder"]},
- {n:"Ruud van Nistelrooy",a:["van nistelrooy","ruud van nistelrooy","ruud"],h:["Played with Mark van Bommel","Played with Raúl","Played with Ryan Giggs","Played with Cristiano Ronaldo","Dutch striker"]},
- {n:"Arjen Robben",a:["robben","arjen robben"],h:["Played with Mateja Kežman","Played with Wesley Sneijder","Played with Frank Lampard","Played with Franck Ribéry","Dutch winger"]},
- {n:"Gareth Bale",a:["bale","gareth bale"],h:["Played with Carlos Vela","Played with Theo Walcott","Played with Luka Modrić","Played with Cristiano Ronaldo","Welsh forward"]},
- {n:"Mohamed Salah",a:["salah","mohamed salah","mo salah"],h:["Played with Mohamed Elneny","Played with Edin Džeko","Played with Eden Hazard","Played with Virgil van Dijk","Egyptian forward"]},
- {n:"Eden Hazard",a:["hazard","eden hazard"],h:["Played with Gervinho","Played with Kevin De Bruyne","Played with Didier Drogba","Played with Karim Benzema","Belgian forward"]},
- {n:"Kylian Mbappé",a:["mbappe","kylian mbappe"],h:["Played with Radamel Falcao","Played with Bernardo Silva","Played with Neymar","Played with Jude Bellingham","French forward"]},
- {n:"Marek Hamšík",a:["hamsik","marek hamsik"],h:["Played with Kalidou Koulibaly","Played with Ezequiel Lavezzi","Played with Gonzalo Higuaín","Played with Edinson Cavani","Slovak midfielder with a mohawk"]},
- {n:"Diego Godín",a:["godin","diego godin"],h:["Played with Milan Škriniar","Played with Diego Forlán","Played with Radamel Falcao","Played with Antoine Griezmann","Uruguayan centre-back"]},
- {n:"Pierre-Emerick Aubameyang",a:["aubameyang","auba","pierre emerick aubameyang"],h:["Played with Henrikh Mkhitaryan","Played with Robert Lewandowski","Played with Alexandre Lacazette","Played with Mesut Özil","Gabonese striker"]},
- {n:"Ciro Immobile",a:["immobile","ciro immobile"],h:["Played with Sergej Milinković-Savić","Played with Marco Verratti","Played with Lorenzo Insigne","Played with Marco Reus","Italian striker"]},
- {n:"Mats Hummels",a:["hummels","mats hummels"],h:["Played with Neven Subotić","Played with Paulo Dybala","Played with Robert Lewandowski","Played with Thomas Müller","German centre-back"]},
- {n:"Toni Kroos",a:["kroos","toni kroos"],h:["Played with Arturo Vidal","Played with Franck Ribéry","Played with Luka Modrić","Played with Cristiano Ronaldo","German midfielder"]},
- {n:"Paulo Dybala",a:["dybala","paulo dybala"],h:["Played with Josip Iličić","Played with Romelu Lukaku","Played with Gonzalo Higuaín","Played with Cristiano Ronaldo","Argentine forward"]},
- {n:"Lautaro Martínez",a:["lautaro","lautaro martinez"],h:["Played with Diego Milito","Played with Hakan Çalhanoğlu","Played with Alexis Sánchez","Played with Romelu Lukaku","Argentine striker"]},
- {n:"Hakan Çalhanoğlu",a:["calhanoglu", "hakan"],h:["Played with Son Heung-min", "Played with Zlatan Ibrahimović", "Played with Lautaro Martínez", "Played with Romelu Lukaku", "Turkish midfielder"]},
- {n:"Ivan Perišić",a:["perisic"],h:["Played with Marco Reus", "Played with Kevin De Bruyne", "Played with Mauro Icardi", "Played with Harry Kane", "Croatian winger"]},
- {n:"Kalidou Koulibaly",a:["koulibaly"],h:["Played with Dries Mertens", "Played with Lorenzo Insigne", "Played with Raheem Sterling", "Played with Neymar", "Senegalese centre-back"]},
- {n:"Miralem Pjanić",a:["pjanic"],h:["Played with Yoann Gourcuff", "Played with Francesco Totti", "Played with Cristiano Ronaldo", "Played with Lionel Messi", "Bosnian midfielder"]},
- {n:"Javier Pastore",a:["pastore"],h:["Played with Josip Iličić", "Played with Edin Džeko", "Played with Edinson Cavani", "Played with Zlatan Ibrahimović", "Argentine playmaker"]},
- {n:"Mario Balotelli",a:["balotelli"],h:["Played with Samuel Eto'o", "Played with Kaká", "Played with Sergio Agüero", "Played with Steven Gerrard", "Italian striker"]},
- {n:"Shinji Kagawa",a:["kagawa"],h:["Played with Mario Götze", "Played with Robert Lewandowski", "Played with Robin van Persie", "Played with Wayne Rooney", "Japanese attacking midfielder"]},
- {n:"Raphaël Varane",a:["varane"],h:["Played with Marcus Rashford", "Played with Bruno Fernandes", "Played with Karim Benzema", "Played with Cristiano Ronaldo", "French centre-back"]},
- {n:"Ricardo Quaresma",a:["quaresma"],h:["Played with Anderson", "Played with Pepe", "Played with Zlatan Ibrahimović", "Played with Ronaldinho", "Portuguese winger known for the trivela"]},
- {n:"Klaas-Jan Huntelaar",a:["huntelaar"],h:["Played with Leroy Sané", "Played with Luis Suárez", "Played with Ronaldinho", "Played with Raúl", "Dutch striker"]},
- {n:"Pedro",a:["pedro", "pedro rodriguez"],h:["Played with Ciro Immobile", "Played with Edin Džeko", "Played with Eden Hazard", "Played with Lionel Messi", "Spanish winger"]},
- {n:"Mauro Icardi",a:["icardi"],h:["Played with Ivan Perišić", "Played with Dries Mertens", "Played with Kylian Mbappé", "Played with Lionel Messi", "Argentine striker"]},
- {n:"Romelu Lukaku",a:["lukaku"],h:["Has played in Belgium, England and Italy", "Played for Everton and West Brom", "Scored 24 Serie A goals as Inter won the 2020/21 title", "Won Serie A with Inter and with Napoli", "Belgium's all-time top scorer"]},
- {n:"Jamie Vardy",a:["vardy"],h:["Played non-league football until his mid-20s", "Scored in 11 Premier League games in a row", "Won the Golden Boot at 33", "Won the Premier League in 2016", "English striker"]},
- {n:"Riyad Mahrez",a:["mahrez"],h:["Joined his English club from Le Havre", "PFA Player of the Year in 2016", "Won the treble in 2023", "Plays in Saudi Arabia", "Algerian winger"]},
- {n:"Son Heung-min",a:["son", "sonny", "heung min son"],h:["Played for Hamburg and Leverkusen", "Won the Puskás Award in 2020", "Shared the 2021/22 Golden Boot", "Lifted the Europa League as captain in 2025", "South Korean forward"]},
- {n:"Wilfried Zaha",a:["zaha"],h:["Played for England before switching nations", "Left for Manchester United in 2013 and came back", "Played for Galatasaray", "Crystal Palace's biggest star of the 2010s", "Ivorian winger"]},
- {n:"Edinson Cavani",a:["cavani"],h:["Played for Palermo", "Was Serie A top scorer in 2012/13", "Was PSG's record scorer until 2022", "Wore 7 at Manchester United", "Uruguayan striker"]},
- {n:"Kevin De Bruyne",a:["de bruyne", "kdb"],h:["Was loaned to Werder Bremen by Chelsea", "Germany's Footballer of the Year in 2015 with Wolfsburg", "Holds the Premier League record for assists in a season (20, shared)", "Joined Napoli in 2025", "Belgian midfielder"]},
- {n:"Virgil van Dijk",a:["van dijk", "vvd"],h:["Played for Groningen and Celtic", "Became the world's most expensive defender in 2018", "Finished second for the 2019 Ballon d'Or", "Captained the 2024/25 champions", "Dutch centre-back"]},
- {n:"Mohamed Salah",a:["salah", "mo salah"],h:["Played for Basel", "Played for Fiorentina and Roma", "Scored 32 Premier League goals in his first season at his club", "Has won African Footballer of the Year", "Egyptian forward"]},
- {n:"Harry Kane",a:["kane"],h:["Was loaned to Leyton Orient and Millwall", "Won the Golden Boot at the 2018 World Cup", "Scored 36 Bundesliga goals in his first season", "Won the 2026 Ballon d'Or", "England captain"]},
- {n:"Erling Haaland",a:["haaland"],h:["Played for Molde and Red Bull Salzburg", "Scored nine goals in one U20 World Cup match", "Scored 36 Premier League goals in his first season", "Won the treble in 2023", "Norwegian striker"]},
- {n:"Jude Bellingham",a:["bellingham"],h:["Debuted for Birmingham at 16", "Birmingham retired his shirt number", "Won the 2023 Golden Boy", "Won La Liga in his first Real Madrid season", "English midfielder"]},
- {n:"Victor Osimhen",a:["osimhen"],h:["Played for Wolfsburg, Charleroi and Lille", "Was Serie A top scorer in 2022/23", "African Footballer of the Year 2023", "Moved to Galatasaray", "Nigerian striker"]},
- {n:"Bukayo Saka",a:["saka"],h:["Missed a penalty in the Euro 2020 final", "Scored in the Euro 2024 quarter-final against Switzerland", "Wears 7 for his club", "Won the Premier League in 2025/26", "English winger"]},
- {n:"Declan Rice",a:["rice"],h:["Was released by Chelsea's academy at 14", "Won three caps for the Republic of Ireland", "Captained West Ham to the Conference League", "Scored two free-kicks against Real Madrid in 2025", "English midfielder"]},
- {n:"Alexander Isak",a:["isak"],h:["Played for AIK and Borussia Dortmund", "Played for Real Sociedad", "Scored in the 2025 League Cup final", "Became the most expensive Premier League signing in 2025", "Swedish striker"]},
- {n:"Bruno Fernandes",a:["bruno", "bruno fernandes"],h:["Played in Italy for Novara, Udinese and Sampdoria", "Joined from Sporting in January 2020", "Set a Premier League assists record with 21 in 2025/26", "Manchester United captain", "Portuguese midfielder"]},
- {n:"Cole Palmer",a:["palmer"],h:["Came through Manchester City's academy", "Was in the squad that won the 2023 Champions League", "Scored in the Euro 2024 final", "Scored twice in the 2025 Club World Cup final", "English attacking midfielder"]},
- {n:"Ollie Watkins",a:["watkins"],h:["Started at Exeter City", "Played for Brentford", "Scored the late winner against the Netherlands at Euro 2024", "Aston Villa's striker", "English striker"]},
- {n:"Khvicha Kvaratskhelia",a:["kvaratskhelia", "kvara"],h:["Played for Lokomotiv Moscow and Rubin Kazan", "Was Serie A MVP in 2022/23", "Moved to PSG in January 2025", "Scored in the 2025 Champions League final", "Georgian winger"]},
- {n:"Moisés Caicedo",a:["caicedo"],h:["Played for Independiente del Valle", "Joined Brighton in 2021", "Moved for a British record fee in 2023", "Won the 2025 Club World Cup", "Ecuadorian midfielder"]},
- {n:"Raheem Sterling",a:["sterling"],h:["Born in Jamaica", "Joined Manchester City from Liverpool in 2015", "Spent a season on loan at Arsenal", "Won four Premier League titles", "English winger"]},
- {n:"Michael Olise",a:["olise"],h:["Left Reading for Crystal Palace", "Won Olympic silver in 2024", "Joined Bayern in 2024", "Chose France at senior level", "French winger"]},
- {n:"Christian Benteke",a:["benteke"],h:["Played for Genk and Standard Liège", "Scored 19 Premier League goals in 2012/13", "Played for Liverpool for one season", "Played in MLS for D.C. United", "Belgian striker"]},
- {n:"Tim Cahill",a:["cahill"],h:["Started at Millwall", "Scored at four World Cups", "Played in China and India", "Everton cult hero", "Australian midfielder"]}
+ {n:"Romelu Lukaku",a:["lukaku"],h:["National team: Eden Hazard. Club team-mates: Seamus Coleman, Lautaro Martínez and Scott McTominay.", "Named Serie A Most Valuable Player for 2020/21 after scoring 24 league goals.", "Made my senior debut at 16 and finished as top scorer of the Belgian league in my first full season.", "Won Serie A with Inter in 2021 and again with Napoli in 2025.", "Belgium's all-time record goalscorer, known as 'Big Rom'."]},
+ {n:"Jamie Vardy",a:["vardy"],h:["National team: Harry Kane. Club team-mates: Riyad Mahrez, N'Golo Kanté and Youri Tielemans.", "Won the Premier League Golden Boot in 2019/20 at 33, the oldest player to do it.", "Played for Stocksbridge Park Steels, Halifax and Fleetwood before joining my Premier League club for about £1m.", "Scored in 11 Premier League games in a row in 2015, a record.", "Leicester City's striker in the 5000-1 title win of 2016."]},
+ {n:"Riyad Mahrez",a:["mahrez"],h:["National team: Islam Slimani. Club team-mates: Danny Drinkwater, İlkay Gündoğan and Roberto Firmino.", "First African to win the PFA Players' Player of the Year award (2016).", "Joined my English club from Le Havre in 2014 for less than £500,000.", "Won the Africa Cup of Nations in 2019 and the treble in 2023.", "Algerian winger who won the Premier League with Leicester and four more with Manchester City."]},
+ {n:"Son Heung-min",a:["son", "sonny", "heung min son"],h:["National team: Kim Min-jae. Club team-mates: Hakan Çalhanoğlu, Harry Kane and Hugo Lloris.", "Won the 2020 FIFA Puskás Award for a solo run and goal against Burnley.", "Moved to Germany as a teenager and came through Hamburg's youth system.", "Shared the 2021/22 Premier League Golden Boot without scoring a single penalty.", "South Korea captain who lifted the 2025 Europa League as Tottenham captain."]},
+ {n:"Wilfried Zaha",a:["zaha"],h:["National team: Sébastien Haller. Club team-mates: Robin van Persie, Michael Olise and Mauro Icardi.", "Football League Young Player of the Year in 2013.", "Won two senior caps for England before switching to Ivory Coast.", "Signed by Manchester United in January 2013 and loaned straight back to my old club.", "Crystal Palace's star winger for a decade, then moved to Galatasaray."]},
+ {n:"Edinson Cavani",a:["cavani"],h:["National team: Luis Suárez. Club team-mates: Marek Hamšík, Zlatan Ibrahimović and Bruno Fernandes.", "Serie A top scorer in 2012/13 with 29 goals.", "Played for Danubio in Uruguay and Palermo before my breakthrough club.", "Was PSG's all-time top scorer until Kylian Mbappé passed me in 2023.", "Uruguayan striker called 'El Matador', wore the number 7 at Manchester United."]},
+ {n:"Kevin De Bruyne",a:["de bruyne", "kdb"],h:["National team: Romelu Lukaku. Club team-mates: Ricardo Rodríguez, Fernandinho and Scott McTominay.", "Shares the record for Premier League assists in a season with 20 (2019/20).", "Loaned by Chelsea to Werder Bremen, then named Germany's Footballer of the Year in 2015 with Wolfsburg.", "Won six Premier League titles and the 2023 Champions League.", "Belgian playmaker who left Manchester City for Napoli in 2025."]},
+ {n:"Virgil van Dijk",a:["van dijk", "vvd"],h:["National team: Memphis Depay. Club team-mates: Victor Wanyama, Sadio Mané and Mohamed Salah.", "Runner-up to Lionel Messi for the 2019 Ballon d'Or and UEFA Men's Player of the Year 2019.", "Won the Scottish league with Celtic before moving to Southampton.", "Became the world's most expensive defender in January 2018.", "Liverpool and Netherlands captain, Premier League champion in 2025."]},
+ {n:"Mohamed Salah",a:["salah", "mo salah"],h:["National team: Mohamed Elneny. Club team-mates: Edin Džeko, Eden Hazard and Sadio Mané.", "Scored 32 Premier League goals in 2017/18, a record for a 38-game season at the time.", "Scored against Chelsea home and away for Basel in 2013, and Chelsea signed me months later.", "Won the Champions League in 2019 and two Premier League titles.", "The 'Egyptian King' on Liverpool's right wing."]},
+ {n:"Harry Kane",a:["kane"],h:["National team: Jude Bellingham. Club team-mates: Son Heung-min, Dele Alli and Jamal Musiala.", "Golden Boot winner at the 2018 World Cup.", "Had loan spells at Leyton Orient, Millwall, Norwich and Leicester.", "Scored 36 Bundesliga goals in my first season in Germany.", "England's and Tottenham's all-time top scorer."]},
+ {n:"Erling Haaland",a:["haaland"],h:["National team: Martin Ødegaard. Club team-mates: Takumi Minamino, Jadon Sancho and Kevin De Bruyne.", "Scored 36 Premier League goals in 2022/23, the record for a 38-game season.", "Scored nine goals in one match against Honduras at the 2019 U20 World Cup.", "Born in Leeds; my father played for Leeds and Manchester City.", "Norwegian striker who won the treble with Manchester City in 2023."]},
+ {n:"Jude Bellingham",a:["bellingham"],h:["National team: Bukayo Saka. Club team-mates: Erling Haaland, Gio Reyna and Kylian Mbappé.", "Won the Golden Boy and the Kopa Trophy in 2023.", "My first club retired my shirt number 22 when I left at 17.", "Joined Real Madrid from Borussia Dortmund in 2023.", "English midfielder who won La Liga and the Champions League in my first season in Madrid."]},
+ {n:"Victor Osimhen",a:["osimhen"],h:["National team: Ademola Lookman. Club team-mates: Jonathan David, Khvicha Kvaratskhelia and Mauro Icardi.", "Serie A top scorer in 2022/23 and African Footballer of the Year 2023.", "Top scorer at the 2015 U17 World Cup with 10 goals.", "Led Napoli to their first Serie A title in 33 years.", "Nigerian striker who plays in a protective face mask."]},
+ {n:"Bukayo Saka",a:["saka"],h:["National team: Phil Foden. Club team-mates: Pierre-Emerick Aubameyang, Mesut Özil and Martin Ødegaard.", "England Men's Player of the Year in 2022 and 2023.", "Often played at left-back early in my first-team career.", "Took over the number 7 shirt at my club in 2021.", "Hale End graduate and Arsenal's right winger."]},
+ {n:"Declan Rice",a:["rice"],h:["National team: Jack Grealish. Club team-mates: Mark Noble, Jarrod Bowen and Bukayo Saka.", "Scored two direct free kicks against Real Madrid in a 2025 Champions League quarter-final.", "Released by Chelsea's academy at 14 and won three senior caps for the Republic of Ireland.", "Captained West Ham to the 2023 Conference League.", "England midfielder who joined Arsenal for over £100m in 2023."]},
+ {n:"Alexander Isak",a:["isak"],h:["National team: Dejan Kulusevski. Club team-mates: Martin Ødegaard, Bruno Guimarães and Mohamed Salah.", "Scored 23 Premier League goals in 2024/25.", "Joined Borussia Dortmund from AIK at 17.", "Scored in the 2025 League Cup final, Newcastle's first major domestic trophy in 70 years.", "Swedish striker who became the British record signing when he joined Liverpool in 2025."]},
+ {n:"Bruno Fernandes",a:["bruno", "bruno fernandes"],h:["National team: Cristiano Ronaldo. Club team-mates: Patrik Schick, Sebastián Coates and Marcus Rashford.", "Premier League Player of the Month in February and June 2020, my first months in England.", "Moved to Italy as a teenager and played for Novara, Udinese and Sampdoria.", "Joined Manchester United from Sporting in January 2020.", "Portuguese playmaker and Manchester United captain."]},
+ {n:"Cole Palmer",a:["palmer"],h:["National team: Ollie Watkins. Club team-mates: Phil Foden, Enzo Fernández and Nicolas Jackson.", "PFA Young Player of the Year 2024.", "Scored for Manchester City in the 2023 UEFA Super Cup.", "Scored in the Euro 2024 final for England.", "Chelsea's number 10 who scored twice in the 2025 Club World Cup final."]},
+ {n:"Ollie Watkins",a:["watkins"],h:["National team: Cole Palmer. Club team-mates: Saïd Benrahma, John McGinn and Emiliano Martínez.", "Won the Premier League Playmaker award in 2023/24.", "Started my career at Exeter City.", "Scored a hat-trick against Liverpool in a 7-2 win in 2020.", "Scored England's last-minute winner against the Netherlands in the Euro 2024 semi-final."]},
+ {n:"Khvicha Kvaratskhelia",a:["kvaratskhelia", "kvara"],h:["National team: Giorgi Mamardashvili. Club team-mates: Victor Osimhen, Ousmane Dembélé and Achraf Hakimi.", "Serie A Most Valuable Player in 2022/23.", "Played for Rubin Kazan and Dinamo Batumi before moving to Italy.", "Joined PSG in January 2025 and won the Champions League that season.", "Georgian winger nicknamed 'Kvaradona'."]},
+ {n:"Moisés Caicedo",a:["caicedo"],h:["National team: Enner Valencia. Club team-mates: Alexis Mac Allister, Kaoru Mitoma and Cole Palmer.", "Won the Conference League and the Club World Cup in 2025.", "Was loaned to Beerschot in Belgium soon after moving to England.", "Joined Brighton from Independiente del Valle in 2021.", "Ecuadorian midfielder who joined Chelsea for a British record fee in 2023."]},
+ {n:"Raheem Sterling",a:["sterling"],h:["National team: Jordan Henderson. Club team-mates: Luis Suárez, Kevin De Bruyne and Bukayo Saka.", "FWA Footballer of the Year in 2019.", "Born in Jamaica, came through QPR's academy.", "Joined Manchester City from Liverpool in 2015.", "English winger who won four Premier League titles with City."]},
+ {n:"Michael Olise",a:["olise"],h:["National team: Kylian Mbappé. Club team-mates: Wilfried Zaha, Eberechi Eze and Harry Kane.", "EFL Championship Young Player of the Season 2020/21 with Reading.", "Was in the academies of Chelsea and Manchester City before breaking through at Reading.", "Won Olympic silver with France in 2024.", "Right winger who joined Bayern from Crystal Palace in 2024."]},
+ {n:"Christian Benteke",a:["benteke"],h:["National team: Marouane Fellaini. Club team-mates: Gabriel Agbonlahor, Philippe Coutinho and Wilfried Zaha.", "Scored 19 Premier League goals in my first season at Aston Villa.", "Scored after 8.1 seconds against Gibraltar, the fastest goal in World Cup qualifying history.", "Joined Liverpool for £32.5m in 2015.", "Belgian striker for Aston Villa and Crystal Palace, later D.C. United."]},
+ {n:"Tim Cahill",a:["cahill"],h:["National team: Mark Viduka. Club team-mates: Mikel Arteta, Thierry Henry and Leighton Baines.", "First Australian to score at a World Cup (2006).", "Played for Samoa's U20 team as a teenager before switching to Australia.", "Reached the 2004 FA Cup final with Millwall.", "Everton midfielder famous for boxing the corner flag."]},
+ {n:"Mesut Özil",a:["ozil"],h:["National team: Thomas Müller. Club team-mates: Diego, Cristiano Ronaldo and Alexis Sánchez.", "Made 19 Premier League assists in 2015/16, one short of the record.", "Came through at Schalke before moving to Werder Bremen.", "World Cup winner with Germany in 2014.", "German playmaker who joined Arsenal from Real Madrid for a club record in 2013."]},
+ {n:"Didier Drogba",a:["drogba"],h:["National team: Yaya Touré. Club team-mates: Florent Malouda, Wesley Sneijder and Frank Lampard.", "African Footballer of the Year in 2006 and 2009.", "Turned professional late and played for Le Mans and Guingamp before Marseille.", "Won the Premier League Golden Boot in 2007 and 2010.", "Scored the equaliser and the winning penalty in Chelsea's 2012 Champions League final."]},
+ {n:"Yaya Touré",a:["yaya", "toure", "yaya toure"],h:["National team: Didier Drogba. Club team-mates: Rivaldo, Lionel Messi and Sergio Agüero.", "African Footballer of the Year four years in a row (2011–2014).", "Played for Beveren, Metalurh Donetsk, Olympiacos and Monaco before Barcelona.", "Scored the only goal in both the semi-final and final of the 2011 FA Cup.", "Ivorian midfielder who scored 20 Premier League goals for Manchester City in 2013/14."]},
+ {n:"Gareth Bale",a:["bale"],h:["National team: Aaron Ramsey. Club team-mates: Theo Walcott, Luka Modrić and Harry Kane.", "PFA Players' Player of the Year in 2011 and 2013.", "Started out as a left-back at Southampton.", "Scored an overhead kick in the 2018 Champions League final.", "Welsh star who moved from Tottenham to Real Madrid for a world-record fee in 2013."]},
+ {n:"Luis Suárez",a:["suarez"],h:["National team: Edinson Cavani. Club team-mates: Christian Eriksen, Steven Gerrard and Lionel Messi.", "Won the European Golden Shoe in 2014 and 2016.", "My first club in Europe was Groningen in the Netherlands.", "Scored 31 Premier League goals in 2013/14.", "Uruguay's all-time top scorer and part of Barcelona's 'MSN'."]},
+ {n:"Sergio Agüero",a:["aguero", "kun"],h:["National team: Ángel Di María. Club team-mates: Diego Forlán, David Silva and Lionel Messi.", "Holds the Premier League record for hat-tricks with 12.", "Became the youngest player in Argentine top-flight history at 15 for Independiente.", "Manchester City's all-time top scorer.", "Scored at 93:20 to win City the 2012 title."]},
+ {n:"Petr Čech",a:["cech"],h:["National team: Tomáš Rosický. Club team-mates: Didier Drogba, John Terry and Mesut Özil.", "Holds the Premier League record for clean sheets.", "Wore a protective headguard for the rest of my career after a skull fracture in 2006.", "Saved in the shoot-out as my team won the 2012 Champions League.", "Czech goalkeeper, Chelsea legend, later at Arsenal."]},
+ {n:"N'Golo Kanté",a:["kante"],h:["National team: Antoine Griezmann. Club team-mates: Riyad Mahrez, Eden Hazard and Karim Benzema.", "PFA Players' Player of the Year 2017.", "Played in the French third tier for Boulogne before Caen.", "Won back-to-back Premier League titles with two different clubs.", "French midfielder, World Cup winner 2018, Leicester and Chelsea."]},
+ {n:"Cesc Fàbregas",a:["fabregas", "cesc"],h:["National team: Xavi. Club team-mates: Thierry Henry, Lionel Messi and Diego Costa.", "Made 18 Premier League assists in 2014/15.", "Left Barcelona's academy for Arsenal at 16 and became Arsenal's youngest goalscorer.", "Won Euro 2008, the 2010 World Cup and Euro 2012.", "Spanish playmaker who set up Iniesta's winner in the 2010 World Cup final."]},
+ {n:"Dimitar Berbatov",a:["berbatov"],h:["National team: Stiliyan Petrov. Club team-mates: Michael Ballack, Robbie Keane and Cristiano Ronaldo.", "Shared the 2010/11 Premier League Golden Boot.", "Scored five goals in one Premier League game against Blackburn.", "Played in the 2002 Champions League final with Bayer Leverkusen.", "Bulgarian striker who moved from Tottenham to Manchester United in 2008."]},
+ {n:"Robin van Persie",a:["van persie", "rvp"],h:["National team: Arjen Robben. Club team-mates: Dirk Kuyt, Cesc Fàbregas and Wayne Rooney.", "Won the Premier League Golden Boot in 2012 and 2013 with two different clubs.", "Won the UEFA Cup with Feyenoord in 2002.", "Scored a flying header against Spain at the 2014 World Cup.", "Dutch striker who left Arsenal for Manchester United in 2012 and won the title."]},
+ {n:"Zlatan Ibrahimović",a:["zlatan", "ibrahimovic", "ibra"],h:["National team: Henrik Larsson. Club team-mates: Maxwell, Andrea Pirlo and Paul Pogba.", "Won the Puskás Award for an overhead kick against England in 2012.", "Won league titles in the Netherlands, Italy, Spain and France.", "Won the Europa League and League Cup with Manchester United in 2017.", "Swedish striker famous for his confidence, PSG and AC Milan."]},
+ {n:"Andrea Pirlo",a:["pirlo"],h:["National team: Francesco Totti. Club team-mates: Kaká, Paul Pogba and David Villa.", "Named man of the match in the 2006 World Cup final.", "Started as an attacking midfielder and was moved deeper at Brescia.", "Won two Champions Leagues with AC Milan.", "Italian playmaker known for his Panenka penalty against England at Euro 2012."]},
+ {n:"Arjen Robben",a:["robben"],h:["National team: Robin van Persie. Club team-mates: Mateja Kežman, Frank Lampard and Franck Ribéry.", "Won the Bundesliga eight times.", "Started my career at Groningen.", "Won two Premier League titles with Chelsea.", "Dutch winger who cut inside onto his left foot and scored Bayern's 2013 Champions League final winner."]},
+ {n:"Kylian Mbappé",a:["mbappe"],h:["National team: Olivier Giroud. Club team-mates: Radamel Falcao, Neymar and Jude Bellingham.", "Won the European Golden Shoe in 2025.", "Broke Thierry Henry's record as Monaco's youngest goalscorer.", "Scored a hat-trick in the 2022 World Cup final.", "French star, PSG's all-time top scorer, joined Real Madrid in 2024."]},
+ {n:"Antoine Griezmann",a:["griezmann"],h:["National team: Paul Pogba. Club team-mates: Carlos Vela, Diego Costa and Lionel Messi.", "Top scorer and player of the tournament at Euro 2016.", "Was turned down by French academies for being too small and joined Real Sociedad.", "Atlético Madrid's all-time top scorer.", "Scored in the 2018 World Cup final for France."]},
+ {n:"Ángel Di María",a:["di maria"],h:["National team: Lautaro Martínez. Club team-mates: Cristiano Ronaldo, Wayne Rooney and Neymar.", "Man of the match in the 2014 Champions League final.", "Scored the winning goal in the 2008 Olympic final.", "Scored in the 2021 Copa América final and the 2022 World Cup final.", "Argentine winger who joined Manchester United for a British record fee in 2014."]},
+ {n:"Wayne Rooney",a:["rooney"],h:["National team: Steven Gerrard. Club team-mates: Cristiano Ronaldo, Zlatan Ibrahimović and Luciano Acosta.", "PFA Players' Player of the Year 2010.", "Became the youngest Premier League scorer at the time, aged 16, against Arsenal.", "Manchester United's all-time top scorer.", "Scored a famous overhead kick against Manchester City in 2011."]},
+ {n:"Christian Eriksen",a:["eriksen"],h:["National team: Kasper Schmeichel. Club team-mates: Luis Suárez, Harry Kane and Romelu Lukaku.", "Named Danish Player of the Year five times or more.", "Collapsed with a cardiac arrest at Euro 2020 and returned to play for Brentford.", "Won Serie A with Inter in 2021.", "Danish playmaker who starred for Tottenham, later Manchester United."]},
+ {n:"Sadio Mané",a:["mane"],h:["National team: Kalidou Koulibaly. Club team-mates: Virgil van Dijk, Takumi Minamino and Cristiano Ronaldo.", "Scored the fastest hat-trick in Premier League history (2 minutes 56 seconds).", "Played for Metz in France and Red Bull Salzburg.", "Shared the 2018/19 Premier League Golden Boot.", "Senegal winger who won the 2021 Africa Cup of Nations and starred for Liverpool."]},
+ {n:"Roberto Firmino",a:["firmino", "bobby"],h:["National team: Neymar. Club team-mates: Kevin Volland, Mohamed Salah and Riyad Mahrez.", "Scored the winning goal in the 2019 Club World Cup final.", "Moved to Europe from Figueirense to Hoffenheim.", "Won the Champions League in 2019 and the Premier League in 2020.", "Brazilian false nine famous for no-look finishes at Liverpool."]},
+ {n:"Kai Havertz",a:["havertz"],h:["National team: Joshua Kimmich. Club team-mates: Florian Wirtz, Mason Mount and Martin Ødegaard.", "Became the youngest player to reach 100 Bundesliga games at the time.", "Missed a Champions League game for Leverkusen to sit my school exams.", "Scored the winner in the 2021 Champions League final.", "German forward who moved from Chelsea to Arsenal in 2023."]},
+ {n:"Gabriel Jesus",a:["jesus", "gabriel jesus"],h:["National team: Richarlison. Club team-mates: Dudu, Kevin De Bruyne and Bukayo Saka.", "Won Olympic gold with Brazil in 2016.", "Painted streets in São Paulo for the 2014 World Cup before turning professional.", "Won four Premier League titles with Manchester City.", "Brazilian forward who joined Arsenal from Manchester City in 2022."]},
+ {n:"Thierry Henry",a:["henry"],h:["National team: David Trezeguet. Club team-mates: Dennis Bergkamp, Lionel Messi and Tim Cahill.", "Won the Premier League Golden Boot four times.", "Started as a winger at Monaco and had a short spell at Juventus.", "Won the 1998 World Cup and Euro 2000.", "Arsenal's all-time top scorer and an 'Invincible'."]},
+ {n:"Frank Lampard",a:["lampard"],h:["National team: Steven Gerrard. Club team-mates: Rio Ferdinand, Didier Drogba and David Villa.", "Played 164 Premier League games in a row, a record for an outfield player.", "Was loaned to Swansea City as a teenager.", "Chelsea's all-time top scorer.", "The highest-scoring midfielder in Premier League history."]}
 ];
 const ALIAS={"kolo toure":["kolo","toure"],"gilberto silva":["gilberto"],"fredrik ljungberg":["freddie ljungberg","ljungberg"],"keylor navas":["navas"],"alex sandro":["sandro"],"miralem pjanic":["pjanic"],"dida":["nelson dida"],"takis fyssas":["fysas","panagiotis fyssas"],"giourkas seitaridis":["giorgos seitaridis","seitaridis"],"antonios nikopolidis":["nikopolidis"],"kostas katsouranis":["konstantinos katsouranis"],"theodoros zagorakis":["theo zagorakis"],"jeremy doku":["doku"],"marc-andre ter stegen":["ter stegen"],"cedric":["cedric soares"],"william carvalho":["william"],"wojciech szczesny":["szczesny"],"david de gea":["de gea"],"robert sanchez":["sanchez"],"emiliano martinez":["dibu","dibu martinez"],"khvicha kvaratskhelia":["kvara"],"kevin grosskreutz":["grosskreutz","grosskreuz"],"jakub blaszczykowski":["kuba"],"xavi":["xavi hernandez"],"pedro":["pedro rodriguez"],"zlatan ibrahimovic":["zlatan","ibra"],"lionel messi":["leo messi"],"cristiano ronaldo":["cr7","ronaldo","cristiano"],"alisson":["alisson becker"],"fabinho":["fabinho"],"david luiz":["luiz"]};
 const START=new Date(2026,11,26);
@@ -660,18 +631,20 @@ function renderHome(){
  const card=g=>`<button class="card${g[0]==="dc"?" hot":g[0]==="lb"?" wide":""}" data-t="${g[0]}"><i aria-hidden="true">${g[3]}</i><b>${esc((g[1]+" "+g[2]).trim())}</b><span>${esc(g[4])}</span>${g[0]==="dc"&&saved.dc&&saved.dc.v===4&&saved.dc.day===utcDay()&&saved.dc.r>=5?`<em>Done ✓</em>`:g[0]==="dc"?`<em>Today</em>`:""}</button>`;
  $("view").innerHTML=`<h2 class="mh">Compete</h2><div class="menu top">${GAMES.slice(0,4).map(card).join("")}</div><h2 class="mh">Games</h2><div class="menu">${GAMES.slice(4).map(card).join("")}</div>`;
  $("play").innerHTML="";
- $("view").querySelectorAll(".card").forEach(b=>b.addEventListener("click",()=>{G.tab=b.dataset.t;render();window.scrollTo(0,0)}));
+ $("view").querySelectorAll(".card").forEach(b=>b.addEventListener("click",()=>{G.tab=b.dataset.t;G.go={};render();window.scrollTo(0,0)}));
 }
 function render(){
  const t=G.tab,g=GAMES.find(x=>x[0]===t);
  $("back").hidden=SPLASH||!g;
- const hw=HOWTO[t];$("how").hidden=SPLASH||!hw;if(hw)$("howt").innerHTML=hw;$("ttl").hidden=SPLASH;
+ const hw=HOWTO[t];$("how").hidden=SPLASH||!hw||INTRO.includes(t);if(hw)$("howt").innerHTML=hw;$("ttl").hidden=SPLASH;
  $("ttl").innerHTML=g?`${esc(g[1])} <span>${esc(g[2])}</span>`:`YOU KNOW <span>BALL?</span><small class="hks">PROVE IT.</small>`;
  document.title=g&&!SPLASH?`${g[1]} ${g[2]} · ${BRAND}`:BRAND;
  // only keep a Firebase connection open while an online screen is showing (free plan: 100 at once)
  if(FB&&typeof FB.goOnline==="function"){try{["bp","du","lc","dc","lb","ro","t7"].includes(t)&&!SPLASH?FB.goOnline():FB.goOffline()}catch(e){}}
  if(SPLASH){renderSplash();return}
  if(!g){renderHome();return}
+ document.body.classList.toggle("playing",INTRO.includes(t)&&!!(G.go&&G.go[t]));
+ if(INTRO.includes(t)&&!(G.go&&G.go[t])){$("how").hidden=true;renderIntro(t);return}
  $("tMP").setAttribute("aria-pressed",t==="mp");$("tMX").setAttribute("aria-pressed",t==="mx");$("tWA").setAttribute("aria-pressed",t==="wa");$("tCP").setAttribute("aria-pressed",t==="cp");$("tBP").setAttribute("aria-pressed",t==="bp");$("tHL").setAttribute("aria-pressed",t==="hl");
  lvSync(t);
  if(t==="mp")renderMP();else if(t==="mx")renderMX();else if(t==="wa")renderWA();else if(t==="bp")renderBP();else if(t==="hl")renderHL();else if(t==="du")renderDU(true);else if(t==="lc")renderLC(true);else if(t==="dc")renderDC();else if(t==="lb")renderLB();else if(t==="em"||t==="sn"||t==="sw")renderSolo(t);else if(t==="ro")renderRO();else if(t==="t7")renderT7();else renderCP();
@@ -690,10 +663,40 @@ function lvSync(t){
  if((t==="em"||t==="sn"||t==="sw")&&G.solo&&G.solo[t]){const S=G.solo[t];if(lvOf(S.it)!==L&&!S.L.tries.length&&!S.L.done&&(t!=="sw"||S.L.ready))G.solo[t]=null}
 }
 // a button under every single-player game: open the Online Duel with this game already chosen
+/* ---------- Intro screen for the solo games: how to play, then pick the settings, then Start ---------- */
+const INTRO=["mx","wa","cp","sw","sn","em"];
+const WAL=["Team-mates 🧠","Achievement 🏆","Fun fact 🕵️","Easier ⚽","Giveaway 🔥"];
+const TAG={mx:"Line-ups with gaps",wa:"Guess the player from the clues",cp:"Guess the player from his clubs",sw:"Swipe the cards that fit",sn:"Guess the shirt number",em:"Decode the emojis"};
+function renderIntro(t){
+ const swSec=[10,15,20].includes(saved.swSec)?saved.swSec:15;
+ const grp=(label,html)=>`<div class="igrp"><p class="ilab">${label}</p>${html}</div>`;
+ let set="";
+ if(t==="mx")set+=grp("Mode",modeSeg());
+ set+=grp("Level",lvSeg());
+ if(t==="mx"||t==="wa"||t==="cp")set+=grp("Time limit",timeSeg(t));
+ if(t==="sw")set+=grp("Time per question",`<div class="three seg lvseg" role="group" aria-label="Time">${[10,15,20].map(n=>`<button data-sec="${n}" aria-pressed="${swSec===n}">${n} s</button>`).join("")}</div>`);
+ $("sub").innerHTML=esc(TAG[t]||"");
+ $("meta").innerHTML="";
+ $("view").innerHTML=`<div class="intro"><p class="ilab">How to play</p><p class="itxt">${HOWTO[t]||""}</p></div>`+set;
+ $("play").innerHTML=`<button class="go big" id="igo">Start</button>`;
+ if(t==="mx")bindModeSeg();
+ bindLv(()=>{});
+ if(t==="mx"||t==="wa"||t==="cp")bindTime(()=>{});
+ document.querySelectorAll("[data-sec]").forEach(b=>b.addEventListener("click",()=>{saved.swSec=+b.dataset.sec;store();render()}));
+ $("igo").addEventListener("click",()=>{
+  if(t==="mx"){if(G.mxMode==="flags")G.mxf=freshMXF(G.mxf&&G.mxf.i);else G.mx=freshMX(G.mx&&G.mx.i)}
+  else if(t==="wa")G.wa=freshWA(G.wa&&G.wa.i);
+  else if(t==="cp")G.cp={...freshCP(),i:CPPOOL[rnd(CPPOOL.length)]};
+  else if(G.solo)delete G.solo[t];
+  G.go=G.go||{};G.go[t]=true;render();window.scrollTo(0,0);$("g")?.focus();
+ });
+ onlineLink(t);
+}
 function onlineLink(t){
  const g=t==="mx"?(G.mxMode==="flags"?"mf":"mx"):t;
  if(!RGAMES.includes(g)||!$("play"))return;
- $("play").insertAdjacentHTML("beforeend",`<button class="skip" id="goOnline">⚔ Play ${esc(GNAME[g])} online</button>`);
+ $("play").insertAdjacentHTML("beforeend",`<button class="skip" id="goOnline">⚔ Play ${esc(GNAME[g])} online</button>`+(G.go&&G.go[t]?`<button class="skip" id="goSet">⚙ Level &amp; time</button>`:""));
+ $("goSet")?.addEventListener("click",()=>{G.go[t]=false;render();window.scrollTo(0,0)});
  $("goOnline").addEventListener("click",()=>{if(!G.du)G.du=freshDU();G.du.game=g;G.tab="du";render();window.scrollTo(0,0)});
 }
 function endBlock(lead,who,pts,txt,nextLabel){
@@ -889,11 +892,11 @@ function renderWA(){
  const S=G.wa,p=T[S.i];
  $("meta").innerHTML=`<b>${saved.waWins|0}</b>Solved`;
  const st0=S.start||2;
- $("sub").innerHTML=`Who am I? Facts about my career and players I played with. You start with ${["one clue","two clues","three clues"][st0-1]}.`;
+ $("sub").innerHTML=`Who am I? Five clues from hard to easy. You start with ${["one clue","two clues","three clues"][st0-1]}.`;
  const dots=[0,1,2,3,4].map(i=>{let c="";if(i<S.shown)c=(S.won&&i===S.shown-1)?"ok":(i>=st0-1&&i-st0+1<S.tries.length?"w":"r");if(S.done&&!S.won)c="w";return `<span class="dot ${c}"></span>`}).join("");
  $("view").innerHTML=lvSeg()+timeSeg("wa")+mxClock(S,"wa")+`<div class="dots" aria-hidden="true">${dots}</div><ol class="hints" aria-live="polite">${p.h.map((h,i)=>i<S.shown||S.done
-  ?`<li class="hint"><i>${i+1}</i><span>${esc(h)}</span></li>`
-  :`<li class="hint locked"><i>${i+1}</i><span>${i===4?"Final clue is hidden":"Clue "+(i+1)+" is hidden"}</span></li>`).join("")}</ol>`;
+  ?`<li class="hint"><i>${i+1}</i><span><small class="wal">${WAL[i]}</small>${esc(h)}</span></li>`
+  :`<li class="hint locked"><i>${i+1}</i><span><small class="wal">${WAL[i]}</small>Hidden</span></li>`).join("")}</ol>`;
  if(!S.done){
   $("play").innerHTML=guessForm("Who am I?","Guess",`<button class="skip" id="skip">${S.shown<5?"Next clue (−1 point)":"Give up"}</button><p class="msg" role="status">${esc(S.msg)}</p><div class="tried">${S.tries.map(x=>`<s>${esc(x)}</s>`).join("")}</div>`,true);
   $("f").addEventListener("submit",e=>{e.preventDefault();waGuess($("g").value)});
@@ -1557,7 +1560,7 @@ const HOWTO={
  lc:"Up to 8 friends with one code. Everyone gets the same puzzle at the same time: the best gets 10 points, then 8, 6, 5, 4, 3, 2, 1. Not solved: 0.",
  du:"Pick any game and play 1 v 1 against a friend with a code. Same puzzle for both: fewer clues wins, then the faster one. Bid &amp; Prove, Rondo and Top 7 also work here.",
  mx:"A line-up with players missing. Name them before your lives or the time run out. In <b>Flags</b> you only see each player's flag: name the team, with a clue after each miss.",
- wa:"Who is it? Clues are facts about his career or players he played with. One more clue after every miss. Watch the clock.",
+ wa:"Five clues, from hard to easy: team-mates, an achievement, a fun fact, an easier fact and the giveaway. One more clue after every miss. The fewer clues you need, the better. Watch the clock.",
  cp:"Only the clubs, in order (loans not shown). Who is it? Beat the clock.",
  bp:"Bid how many you can name on a topic. Don't believe the last bid? Call it: after 3, 2, 1 the bidder has to prove it against the clock. Answers the game doesn't know are judged by the other player.",
  ro:"A club comes up. Name a player who played there, then the other names another club of that player, and so on. Clubs can come back, players can't. Unknown links are judged by the other player.",
@@ -1622,7 +1625,8 @@ function rView(it,L){
    +(shown?`<ol class="hints">${cl.slice(0,shown).map(c=>`<li class="hint"><i>?</i><span>${esc(c)}</span></li>`).join("")}</ol>`:"")}
  if(it.g==="mp"||it.g==="wa"){
   const p=it.g==="wa"?T[it.i]:P[it.i];
-  return `<ol class="hints">${p.h.slice(0,mpMax(it)).map((h,i)=>i<L.shown||L.done?`<li class="hint"><i>${i+1}</i><span>${esc(h)}</span></li>`:`<li class="hint locked"><i>${i+1}</i><span>Clue ${i+1} is hidden</span></li>`).join("")}</ol>`;
+  const lab=i=>it.g==="wa"?`<small class="wal">${WAL[i]}</small>`:"";
+  return `<ol class="hints">${p.h.slice(0,mpMax(it)).map((h,i)=>i<L.shown||L.done?`<li class="hint"><i>${i+1}</i><span>${lab(i)}${esc(h)}</span></li>`:`<li class="hint locked"><i>${i+1}</i><span>${lab(i)}${it.g==="wa"?"Hidden":`Clue ${i+1} is hidden`}</span></li>`).join("")}</ol>`;
  }
  if(it.g==="cp"){const p=P[it.i];return `<div class="clubs">${p.c.map((n,i)=>(i?`<span class="arrow" aria-hidden="true">▼</span>`:"")+`<div class="club">${esc(n)}</div>`).join("")}</div>`+(L.tries.length>=cpHint(ilv(it))||L.done?`<ol class="hints"><li class="hint"><i>?</i><span>${esc(p.h[4])}</span></li></ol>`:"")}
  if(it.g==="mx"){

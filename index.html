@@ -15,6 +15,30 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-u
 button,input{font:inherit}
 button:focus-visible,input:focus-visible{outline:3px solid var(--card);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* animations */
+@keyframes fxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fxPop{0%{transform:scale(.85)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes fxShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes fxGlow{0%{box-shadow:0 0 0 0 #ffd21fcc}100%{box-shadow:0 0 0 14px #ffd21f00}}
+@keyframes fxRed{0%{box-shadow:0 0 0 0 #ff5a5acc}100%{box-shadow:0 0 0 14px #ff5a5a00}}
+@keyframes fxBump{0%{transform:scale(1)}40%{transform:scale(1.45);color:#fff}100%{transform:scale(1)}}
+@keyframes fxHot{0%,100%{color:inherit;transform:scale(1)}50%{color:#ff6b6b;transform:scale(1.18)}}
+@keyframes fxFall{0%{transform:translate(0,-10px) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.fxin{animation:fxIn .32s ease both}
+.fxin .card{animation:fxUp .4s cubic-bezier(.2,.8,.3,1) both}
+.fxin .card:nth-child(2){animation-delay:.04s}.fxin .card:nth-child(3){animation-delay:.08s}.fxin .card:nth-child(4){animation-delay:.12s}.fxin .card:nth-child(5){animation-delay:.16s}.fxin .card:nth-child(6){animation-delay:.2s}.fxin .card:nth-child(n+7){animation-delay:.24s}
+.fxin .mh{animation:fxIn .4s ease both}
+.fxpop{animation:fxPop .38s ease both}
+.fxshake{animation:fxShake .4s ease both}
+#f.fxok input{animation:fxGlow .6s ease}
+#f.fxbad input{animation:fxRed .6s ease}
+.fxbump{display:inline-block;animation:fxBump .5s ease}
+.fxhot{display:inline-block;animation:fxHot .8s ease infinite}
+.end .who{animation:fxPop .45s ease both}
+.go,.skip{transition:transform .1s ease,filter .1s ease}.go:active,.skip:active{transform:scale(.96);filter:brightness(.95)}
+#fxc{position:fixed;left:50%;top:22%;width:0;height:0;pointer-events:none;z-index:99}
+#fxc i{position:absolute;width:8px;height:13px;border-radius:2px;animation:fxFall var(--d) cubic-bezier(.15,.6,.4,1) forwards}
 </style>
 </head>
 <body>
@@ -629,7 +653,37 @@ function renderHome(){
  $("play").innerHTML="";
  $("view").querySelectorAll(".card").forEach(b=>b.addEventListener("click",()=>{G.tab=b.dataset.t;G.go={};render();window.scrollTo(0,0)}));
 }
+let FXKEY="",FXMETA="",FXQ=[],FXT=null;
 function render(){
+ const key=SPLASH?"splash":G.tab+"|"+(INTRO.includes(G.tab)&&G.go&&G.go[G.tab]?1:0);
+ render0();
+ const fresh=key!==FXKEY;FXKEY=key;
+ if(fresh)["view","play"].forEach(id=>{const el=$(id);if(el){el.classList.remove("fxin");void el.offsetWidth;el.classList.add("fxin")}});
+ const m=$("meta"),mt=m?m.textContent:"";
+ if(!fresh&&mt&&mt!==FXMETA){const b=m.querySelector("b");if(b){b.classList.remove("fxbump");void b.offsetWidth;b.classList.add("fxbump")}}
+ FXMETA=mt;
+}
+function fxQ(kind){FXQ.push(kind);clearTimeout(FXT);FXT=setTimeout(fxRun,0)}
+function fxRun(){
+ const q=FXQ;FXQ=[];
+ const re=(el,c)=>{if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+ q.forEach(k=>{
+  if(k==="good"){const g=document.querySelectorAll("#view li.got,#view .pl.got,#view .got");re(g[g.length-1],"fxpop");re($("f"),"fxok")}
+  else if(k==="bad"){re($("f"),"fxbad");re($("f"),"fxshake");try{navigator.vibrate&&navigator.vibrate(50)}catch(e){}}
+  else if(k==="win")fxConfetti(22);
+  else if(k==="big")fxConfetti(70);
+  else if(k==="lose")re(document.querySelector("#play .end")||$("play"),"fxshake");
+ });
+}
+function fxConfetti(n){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ let c=$("fxc");if(!c){c=document.createElement("div");c.id="fxc";document.body.appendChild(c)}
+ const col=["#ffd21f","#f4f7f2","#2fbf71","#ffb000","#ffffff"];
+ for(let i=0;i<n;i++){const e=document.createElement("i"),a=Math.random()*Math.PI*2,v=120+Math.random()*220;
+  e.style.cssText=`background:${col[i%col.length]};--x:${(Math.cos(a)*v).toFixed(0)}px;--y:${(Math.abs(Math.sin(a))*v+180).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;--d:${(1.1+Math.random()*.7).toFixed(2)}s`;
+  c.appendChild(e);setTimeout(()=>e.remove(),2000)}
+}
+function render0(){
  const t=G.tab,g=GAMES.find(x=>x[0]===t);
  $("back").hidden=SPLASH||!g;
  const hw=HOWTO[t];$("how").hidden=SPLASH||!hw||INTRO.includes(t);if(hw)$("howt").innerHTML=hw;$("ttl").hidden=SPLASH;
@@ -1634,17 +1688,17 @@ function n5View(it,L){
  return `<p class="turn" style="text-align:center;padding-top:6px">Name 5 ${esc(c.q)}</p><ol class="t7">${slots}</ol>`;
 }
 function n5Controls(it,L){
- const info=`⏱ <b id="n5t">${n5Left(it,L)}</b> s · Lives ${"●".repeat(L.lives)}${"○".repeat(3-L.lives)}`;
+ const info=`⏱ <b id="n5t" class="${n5Left(it,L)<=10?"fxhot":""}">${n5Left(it,L)}</b> s · Lives ${"●".repeat(L.lives)}${"○".repeat(3-L.lives)}`;
  return guessForm(N5[it.i].t==="c"?(/countries/.test(N5[it.i].q)?"Type a country":"Type a club"):"Type a name","Guess",`<button class="skip" id="skip">Give up</button><p class="msg" role="status">${L.msg?esc(L.msg)+" · ":""}${info}</p><div class="tried">${L.tries.map(t=>`<s>${esc(t)}</s>`).join("")}</div>`,true);
 }
-function n5End(ctx){const {L}=ctx,n=L.found.length;if(N5T){clearInterval(N5T);N5T=null}ctx.finish({fail:!n,cost:5-n,label:`${n}/5 named`})}
+function n5End(ctx){const {L}=ctx,n=L.found.length;if(n>=5)fxQ("big");if(N5T){clearInterval(N5T);N5T=null}ctx.finish({fail:!n,cost:5-n,label:`${n}/5 named`})}
 function n5Bind(ctx){
  const {it,L}=ctx;
  if(N5T){clearInterval(N5T);N5T=null}
  N5T=setInterval(()=>{
   const el=$("n5t");
   if(L.done||!el){clearInterval(N5T);N5T=null;return}
-  const s=n5Left(it,L);el.textContent=s;
+  const s=n5Left(it,L);el.textContent=s;el.classList.toggle("fxhot",s<=10);
   if(s<=0)n5End(ctx);
  },500);
  if(n5Left(it,L)<=0){n5End(ctx);return}
@@ -1762,6 +1816,9 @@ function rControls(it,L){
 // ctx = {it, L, finish(res), redraw()}
 function rBind(ctx){
  const {it,L}=ctx;
+ const snap=()=>[(L.tries||[]).length,(L.found||[]).length,L.lives|0],s0=snap(),r0=ctx.redraw,f0=ctx.finish;let fd=false;
+ ctx.redraw=(...a)=>{const s1=snap();if(s1[1]>s0[1])fxQ("good");else if(s1[0]>s0[0]||s1[2]<s0[2])fxQ("bad");return r0(...a)};
+ ctx.finish=res=>{if(!fd&&!L.done){fd=true;fxQ(res&&res.fail?"lose":"win")}return f0(res)};
  if(it.g==="n5"){n5Bind(ctx);return}
  if(it.g==="sw"){swBind(ctx);return}
  if(it.g==="hl"){$("hhi").addEventListener("click",()=>rHL(ctx,true));$("hlo").addEventListener("click",()=>rHL(ctx,false));return}
@@ -2528,7 +2585,7 @@ function mdQPlay(W,q){
    const ok=!res.fail&&(it.g!=="mx"||L.found.length===it.h.length)&&(it.g!=="n5"||L.found.length>=5);
    let msg,btn;
    if(!ok){q.cur=null;msg=q.n>=MDQTRIES?"No attempts left. Try again next week.":`Attempt over. ${MDQTRIES-q.n} left.`;btn="Back to Matchday"}
-   else if(C.r>=2){q.cur=null;q.ok=true;msg="All 3 solved. You're in! 🎉";btn="Play Matchday"}
+   else if(C.r>=2){q.cur=null;q.ok=true;msg="All 3 solved. You're in! 🎉";btn="Play Matchday";fxQ("big")}
    else{C.r++;C.L=null;msg=`Solved. ${3-C.r} to go.`;btn="Next puzzle"}
    store();
    $("view").innerHTML=bpv(`<p class="turn">${ok?"✅":"❌"} ${esc(rAnswer(it))}</p><p class="msg">${esc(msg)}</p>`+rView(it,L));

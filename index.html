@@ -281,7 +281,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note">Test version: 135 careers, 71 Who Am I puzzles, 79 line-ups, 39 bidding topics, 62 emoji riddles, 353 shirt numbers, 46 swipe questions, 42 forgotten transfers, 94 final scores and 17 top-7 lists. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club.</p>
+ <p class="note">Test version: 135 careers, 71 Who Am I puzzles, 79 line-ups, 39 bidding topics, 62 emoji riddles, 353 shirt numbers, 46 swipe questions, 42 forgotten transfers, 94 final scores, 17 top-7 lists and 28 Name-5 lists. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club.</p>
 </section>
 </main>
 
@@ -2845,7 +2845,22 @@ function renderLB(){
    }
   }
  }
- $("view").innerHTML=seg+body;
+ const code=lgMe().toUpperCase().replace(/^(.{5})/,"$1-");
+ const idBox=`<div class="idbox" style="padding:0 16px"><p class="turn" style="margin-top:16px">Your player code</p>
+  <p class="msg">Every phone and browser counts as a new player. To keep one name and one score everywhere, type this code on your other phone or browser.</p>
+  <div class="row"><input id="idc" readonly value="${code}" aria-label="Your player code" style="font:700 20px/1 Anton,Impact,sans-serif;letter-spacing:2px;text-align:center"><button class="go" id="idcopy">Copy</button></div>
+  <div class="row" style="margin-top:8px"><input id="idin" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code from your other phone" aria-label="Player code from another phone"><button class="go" id="iduse">Use</button></div>
+  <p class="msg" id="idmsg" role="status"></p></div>`;
+ $("view").innerHTML=seg+body+(ROOM||!FB?"":idBox);
+ $("idcopy")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(code);$("idmsg").textContent="Copied."}catch(e){$("idc").select();$("idmsg").textContent="Select the code and copy it by hand."}});
+ $("iduse")?.addEventListener("click",()=>{
+  const v=($("idin").value||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  if(!/^[a-z0-9]{10}$/.test(v)){$("idmsg").textContent="That code doesn't look right. It has 10 letters and numbers.";return}
+  if(v===saved.uid){$("idmsg").textContent="That's already your code.";return}
+  if(!confirm("Use this code on this phone? Results you made here before stay under the old code."))return;
+  saved.uid=v;store();render();
+  setTimeout(()=>{const m=$("idmsg");if(m)m.textContent="Done. This phone now plays as you."},0);
+ });
  const played=saved.dc&&saved.dc.day===utcDay()&&saved.dc.r>=5;
  $("play").innerHTML=`<button class="go big" id="lbgo">${played?"See today's cup":"Play today's Daily Cup"}</button>`;
  $("lbgo").addEventListener("click",()=>{G.tab="dc";render();window.scrollTo(0,0)});

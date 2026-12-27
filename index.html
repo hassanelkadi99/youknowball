@@ -251,7 +251,8 @@ h1 span{color:var(--card)}
 .rot.big{font-size:84px}.rot.low{color:#ff6b6b}
 .t7{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
 .t7 li{display:flex;align-items:center;gap:10px;background:#ffffff1f;border-radius:10px;padding:8px 12px;font-weight:700}
-.t7 li i{font:400 22px/1 Anton,Impact,sans-serif;font-style:normal;width:22px;color:var(--card)}
+.t7 li i{font:400 22px/1 Anton,Impact,sans-serif;font-style:normal;width:28px;color:var(--card)}
+.t7 .t10v{font-weight:400;font-size:12px;opacity:.75;white-space:nowrap}
 .t7 li em{margin-left:auto;font-style:normal;font-size:13px;opacity:.8}
 .t7 li.got{background:var(--card);color:#1b1400}.t7 li.got i{color:#1b1400}
 .t7 li.p1{background:var(--chalk);color:var(--pitch)}
@@ -286,7 +287,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note">Test version: 135 careers, 71 Who Am I puzzles, 136 line-ups, 39 bidding topics, 62 emoji riddles, 353 shirt numbers, 46 swipe questions, 42 forgotten transfers, 94 final scores, 17 top-7 lists and 28 Name-5 lists. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club.</p>
+ <p class="note">Test version: 135 careers, 71 Who Am I puzzles, 136 line-ups, 39 bidding topics, 62 emoji riddles, 353 shirt numbers, 46 swipe questions, 54 forgotten transfers, 117 final scores, 27 Top-10 lists and 34 Name-5 lists. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club.</p>
 </section>
 </main>
 
@@ -707,7 +708,7 @@ const isSingle=n=>n.split(" ").length===1;
 
 const BRAND="You Know Ball? Prove It.";
 // id, title (first part, highlighted part), icon, one line
-const GAMES=[["dc","Daily","Cup","📅","5 puzzles a day for everyone. One try. Leaderboard."],["md","","Matchday","⚡","Every weekend: up to 20 duels, live events, one table."],["lc","Live","Cup","🏆","Up to 8 friends, same puzzles, live table."],["du","Online","Duel","1v1","Any game 1 v 1 against a friend, online."],["lg","Online","League","🏟️","Your own league with friends. Duels, one week, one table."],["lb","","Leaderboard","🏅","Daily Cup points: today, this week, all time."],["n5","Name","5","5","Name any 5 from a list. Against the clock."],["tr","Forgotten","Transfers","⇄","Guess the player from a transfer you forgot."],["fs","Final","Score","2–1","Famous matches: guess the final score."],["mx","Missing","XI","XI","Line-ups with gaps. Names or flags, against the clock."],["wa","Who Am","I?","WHO","Facts and team-mates as clues. Two minutes."],["cp","Career","Path","→","Just the clubs, in order. One minute."],["bp","Bid &","Prove","VS","Bluff your mate, then prove it against the clock."],["ro","Rondo","Chain","⟳","Club, player, club… no player twice. Two players."],["t7","Top","7","7","Name the list. The lower the spot, the more points."],["sw","Swipe","It","⇆","A question, then swipe the cards. Against the clock."],["sn","Shirt","Numbers","#","Guess the number he wore."],["em","Emoji","Riddles","😈","Which club or player do the emojis stand for?"]];
+const GAMES=[["dc","Daily","Cup","📅","5 puzzles a day for everyone. One try. Leaderboard."],["md","","Matchday","⚡","Every weekend: up to 20 duels, live events, one table."],["lc","Live","Cup","🏆","Up to 8 friends, same puzzles, live table."],["du","Online","Duel","1v1","Any game 1 v 1 against a friend, online."],["lg","Online","League","🏟️","Your own league with friends. Duels, one week, one table."],["lb","","Leaderboard","🏅","Daily Cup points: today, this week, all time."],["n5","Name","5","5","Name any 5 from a list. Against the clock."],["tr","Forgotten","Transfers","⇄","Guess the player from a transfer you forgot."],["fs","Final","Score","2–1","Famous matches: guess the final score."],["mx","Missing","XI","XI","Line-ups with gaps. Names or flags, against the clock."],["wa","Who Am","I?","WHO","Facts and team-mates as clues. Two minutes."],["cp","Career","Path","→","Just the clubs, in order. One minute."],["bp","Bid &","Prove","VS","Bluff your mate, then prove it against the clock."],["ro","Rondo","Chain","⟳","Club, player, club… no player twice. Two players."],["t7","Top","10","10","Name the list. The lower the spot, the more points."],["sw","Swipe","It","⇆","A question, then swipe the cards. Against the clock."],["sn","Shirt","Numbers","#","Guess the number he wore."],["em","Emoji","Riddles","😈","Which club or player do the emojis stand for?"]];
 let SPLASH=true;
 function renderSplash(){
  $("meta").innerHTML="";$("sub").innerHTML="";
@@ -1713,20 +1714,20 @@ const HOWTO={
  md:"Every weekend from Friday 18:00 to Sunday 23:59 (Berlin time). Play up to 20 duels of 3 puzzles, whenever you like. Everyone gets the same puzzles in each duel, and you are matched with the player who played it just before you. Win more rounds than your opponent: win 3 points, draw 1. Live events at fixed times give one extra duel worth double. To qualify, solve 3 puzzles in a row, each from a different game. One miss and the attempt is over. You get 3 attempts per Matchday, and you can qualify from Monday. Ranks: Bronze 9, Silver 18, Gold 30, Elite 45 points.",
  dc:"Five puzzles, the same for everyone today. One try, up to 100 points each. Ties are split by total time.",
  lc:"Up to 8 friends with one code. Everyone gets the same puzzle at the same time: the best gets 10 points, then 8, 6, 5, 4, 3, 2, 1. Not solved: 0.",
- du:"Pick any game and play 1 v 1 against a friend with a code. Same puzzle for both: fewer clues wins, then the faster one. Bid &amp; Prove, Rondo and Top 7 also work here.",
+ du:"Pick any game and play 1 v 1 against a friend with a code. Same puzzle for both: fewer clues wins, then the faster one. Bid &amp; Prove, Rondo and Top 10 also work here.",
  mx:"A line-up with players missing. Name them before your lives or the time run out. In <b>Flags</b> you only see each player's flag: name the club in 3 tries, with a clue after each miss.",
  wa:"Five clues, from hard to easy: players I played with (club or country), an achievement, a fun fact, an easier fact and the giveaway. One more clue after every miss. The fewer clues you need, the better. Watch the clock.",
  cp:"Only the clubs, in order (loans not shown). Who is it? Beat the clock.",
  bp:"Bid how many you can name on a topic. Don't believe the last bid? Call it: after 3, 2, 1 the bidder has to prove it against the clock. Answers the game doesn't know are judged by the other player.",
  ro:"A club comes up. Name a player who played there, then the other names another club of that player, and so on. Clubs can come back, players can't. Unknown links are judged by the other player.",
- t7:"Take turns naming the list. The lower the spot, the more it's worth: No. 1 gives 1 point, No. 7 gives 7. Three misses and you're out of that list.",
+ t7:"Take turns naming the list. The lower the spot, the more it's worth: No. 1 gives 1 point, No. 10 gives 10. Three misses and you're out of that list.",
  sw:"A question, then 3, 2, 1 and cards. Right if it fits, left if it doesn't. One clock for all cards; ✓ or ✗ shows after each swipe.",
  tr:"A transfer most people forgot. Five clues, from hard to easy: where and when, the deal, the numbers, who he is and the giveaway. One more clue after every miss. Easy starts with three clues, Pro with one. Clock: 75 s on Easy, 60 on Medium, 45 on Pro.",
  fs:"A famous match: Premier League, La Liga, European finals, World Cup, EURO or Africa Cup of Nations. Guess the final score (after extra time, before penalties). After each try you see for each team if it scored more or fewer. Easy: 5 tries in 60 s, Medium: 4 in 45 s, Pro: 3 in 30 s.",
  sn:"Guess the shirt number a player is best known for at that club. Higher or lower after each try.",
  em:"The emojis stand for a club, a country, a player or a manager. Three tries."
 };
-const GNAME={n5:"Name 5",tr:"Forgotten Transfers",fs:"Final Score",mf:"Missing XI · Flags",sw:"Swipe It",mp:"Mystery Player",wa:"Who Am I?",cp:"Career Path",mx:"Missing XI",hl:"Higher or Lower",t7:"Top 7",ro:"Rondo",em:"Emoji Riddles",sn:"Shirt Numbers"};
+const GNAME={n5:"Name 5",tr:"Forgotten Transfers",fs:"Final Score",mf:"Missing XI · Flags",sw:"Swipe It",mp:"Mystery Player",wa:"Who Am I?",cp:"Career Path",mx:"Missing XI",hl:"Higher or Lower",t7:"Top 10",ro:"Rondo",em:"Emoji Riddles",sn:"Shirt Numbers"};
 const FS=[["Brazil", "Germany", 1, 7, "World Cup semi-final", "8 Jul 2014", "", 0], ["Argentina", "France", 3, 3, "World Cup final", "18 Dec 2022", "after extra time · Argentina won 4–2 on penalties", 0], ["France", "Croatia", 4, 2, "World Cup final", "15 Jul 2018", "", 0], ["Spain", "Netherlands", 1, 0, "World Cup final", "11 Jul 2010", "after extra time", 0], ["Germany", "Argentina", 1, 0, "World Cup final", "13 Jul 2014", "after extra time", 0], ["Italy", "France", 1, 1, "World Cup final", "9 Jul 2006", "after extra time · Italy won 5–3 on penalties", 0], ["Spain", "Netherlands", 1, 5, "World Cup group stage", "13 Jun 2014", "", 0], ["Argentina", "Saudi Arabia", 1, 2, "World Cup group stage", "22 Nov 2022", "", 0], ["Manchester United", "Arsenal", 8, 2, "Premier League", "28 Aug 2011", "", 0], ["Manchester United", "Manchester City", 1, 6, "Premier League", "23 Oct 2011", "", 0], ["Manchester City", "QPR", 3, 2, "Premier League", "13 May 2012", "Agüero's title winner", 0], ["Liverpool", "Barcelona", 4, 0, "Champions League semi-final, 2nd leg", "7 May 2019", "", 0], ["Barcelona", "PSG", 6, 1, "Champions League round of 16, 2nd leg", "8 Mar 2017", "", 0], ["Barcelona", "Bayern Munich", 2, 8, "Champions League quarter-final", "14 Aug 2020", "", 0], ["Real Madrid", "Barcelona", 2, 6, "La Liga", "2 May 2009", "", 0], ["Barcelona", "Real Madrid", 5, 0, "La Liga", "29 Nov 2010", "", 0], ["Liverpool", "Manchester United", 7, 0, "Premier League", "5 Mar 2023", "", 0], ["Southampton", "Leicester City", 0, 9, "Premier League", "25 Oct 2019", "", 0], ["Manchester United", "Southampton", 9, 0, "Premier League", "2 Feb 2021", "", 0], ["Liverpool", "Bournemouth", 9, 0, "Premier League", "27 Aug 2022", "", 0], ["PSG", "Inter", 5, 0, "Champions League final", "31 May 2025", "", 0], ["Real Madrid", "Atlético Madrid", 4, 1, "Champions League final", "24 May 2014", "after extra time", 0], ["Liverpool", "Tottenham", 2, 0, "Champions League final", "1 Jun 2019", "", 0], ["Real Madrid", "Liverpool", 3, 1, "Champions League final", "26 May 2018", "", 0], ["Chelsea", "Bayern Munich", 1, 1, "Champions League final", "19 May 2012", "after extra time · Chelsea won 4–3 on penalties", 0], ["Manchester United", "Chelsea", 1, 1, "Champions League final", "21 May 2008", "after extra time · United won 6–5 on penalties", 0], ["Barcelona", "Manchester United", 3, 1, "Champions League final", "28 May 2011", "", 0], ["Manchester City", "Inter", 1, 0, "Champions League final", "10 Jun 2023", "", 0], ["Germany", "England", 4, 1, "World Cup round of 16", "27 Jun 2010", "", 0], ["Liverpool", "Arsenal", 4, 4, "Premier League", "21 Apr 2009", "", 1], ["Tottenham", "Wigan Athletic", 9, 1, "Premier League", "22 Nov 2009", "", 1], ["Chelsea", "Wigan Athletic", 8, 0, "Premier League", "9 May 2010", "", 1], ["Aston Villa", "Liverpool", 7, 2, "Premier League", "4 Oct 2020", "", 1], ["Manchester United", "Liverpool", 0, 5, "Premier League", "24 Oct 2021", "", 1], ["Newcastle United", "Arsenal", 4, 4, "Premier League", "5 Feb 2011", "Newcastle came back from 4–0 down", 1], ["Chelsea", "Arsenal", 6, 0, "Premier League", "22 Mar 2014", "Wenger's 1000th game", 1], ["Manchester City", "Manchester United", 6, 3, "Premier League", "2 Oct 2022", "", 1], ["West Brom", "Manchester United", 5, 5, "Premier League", "19 May 2013", "Ferguson's last game", 1], ["Leicester City", "Manchester United", 5, 3, "Premier League", "21 Sep 2014", "", 1], ["Liverpool", "Manchester City", 4, 3, "Premier League", "14 Jan 2018", "", 1], ["Manchester City", "Tottenham", 4, 3, "Champions League quarter-final, 2nd leg", "17 Apr 2019", "Spurs went through on away goals", 1], ["Ajax", "Tottenham", 2, 3, "Champions League semi-final, 2nd leg", "8 May 2019", "", 1], ["Liverpool", "Borussia Dortmund", 4, 3, "Europa League quarter-final, 2nd leg", "14 Apr 2016", "", 1], ["Manchester United", "Roma", 7, 1, "Champions League quarter-final, 2nd leg", "10 Apr 2007", "", 1], ["Real Madrid", "Barcelona", 0, 4, "La Liga", "21 Nov 2015", "", 1], ["Real Madrid", "Barcelona", 2, 3, "La Liga", "23 Apr 2017", "Messi's 92nd-minute winner", 1], ["Barcelona", "Real Madrid", 5, 1, "La Liga", "28 Oct 2018", "", 1], ["Real Madrid", "Barcelona", 0, 4, "La Liga", "26 Oct 2024", "", 1], ["Real Madrid", "Granada", 9, 1, "La Liga", "5 Apr 2015", "Ronaldo scored five", 1], ["Barcelona", "Atlético Madrid", 1, 1, "La Liga", "17 May 2014", "Atlético won the title on the last day", 1], ["Spain", "Costa Rica", 7, 0, "World Cup group stage", "23 Nov 2022", "", 1], ["England", "Panama", 6, 1, "World Cup group stage", "24 Jun 2018", "", 1], ["Portugal", "Spain", 3, 3, "World Cup group stage", "15 Jun 2018", "", 1], ["South Korea", "Germany", 2, 0, "World Cup group stage", "27 Jun 2018", "", 1], ["Netherlands", "Brazil", 2, 1, "World Cup quarter-final", "2 Jul 2010", "", 1], ["Argentina", "Germany", 0, 4, "World Cup quarter-final", "3 Jul 2010", "", 1], ["Morocco", "Portugal", 1, 0, "World Cup quarter-final", "10 Dec 2022", "", 1], ["Portugal", "Switzerland", 6, 1, "World Cup round of 16", "6 Dec 2022", "", 1], ["France", "Argentina", 4, 3, "World Cup round of 16", "30 Jun 2018", "", 1], ["Argentina", "Croatia", 3, 0, "World Cup semi-final", "13 Dec 2022", "", 1], ["Real Madrid", "Manchester City", 3, 1, "Champions League semi-final, 2nd leg", "4 May 2022", "after extra time", 1], ["Bayern Munich", "Borussia Dortmund", 2, 1, "Champions League final", "25 May 2013", "", 1], ["Inter", "Bayern Munich", 2, 0, "Champions League final", "22 May 2010", "", 1], ["Barcelona", "Juventus", 3, 1, "Champions League final", "6 Jun 2015", "", 1], ["Middlesbrough", "Manchester City", 8, 1, "Premier League", "11 May 2008", "", 2], ["Portsmouth", "Reading", 7, 4, "Premier League", "29 Sep 2007", "", 2], ["Arsenal", "Tottenham", 5, 2, "Premier League", "17 Nov 2012", "", 2], ["Argentina", "Croatia", 0, 3, "World Cup group stage", "21 Jun 2018", "", 2], ["Argentina", "Serbia and Montenegro", 6, 0, "World Cup group stage", "16 Jun 2006", "", 2], ["Uruguay", "Ghana", 1, 1, "World Cup quarter-final", "2 Jul 2010", "after extra time · Uruguay won 4–2 on penalties", 2], ["Germany", "Japan", 1, 2, "World Cup group stage", "23 Nov 2022", "", 2], ["Japan", "Spain", 2, 1, "World Cup group stage", "1 Dec 2022", "", 2], ["Cameroon", "Brazil", 1, 0, "World Cup group stage", "2 Dec 2022", "", 2], ["Belgium", "Japan", 3, 2, "World Cup round of 16", "2 Jul 2018", "", 2], ["Bayern Munich", "PSG", 1, 0, "Champions League final", "23 Aug 2020", "", 2], ["Real Madrid", "Juventus", 4, 1, "Champions League final", "3 Jun 2017", "", 2], ["Real Madrid", "Borussia Dortmund", 2, 0, "Champions League final", "1 Jun 2024", "", 2], ["Real Madrid", "Liverpool", 1, 0, "Champions League final", "28 May 2022", "", 2], ["Chelsea", "Manchester City", 1, 0, "Champions League final", "29 May 2021", "", 2], ["Barcelona", "Manchester United", 2, 0, "Champions League final", "27 May 2009", "", 2], ["Real Madrid", "Atlético Madrid", 1, 1, "Champions League final", "28 May 2016", "after extra time · Real won 5–3 on penalties", 2], ["Swansea City", "Bradford City", 5, 0, "League Cup final", "24 Feb 2013", "", 2], ["Wigan Athletic", "Manchester City", 1, 0, "FA Cup final", "11 May 2013", "", 2], ["Manchester City", "Watford", 6, 0, "FA Cup final", "18 May 2019", "", 2], ["Crystal Palace", "Manchester City", 1, 0, "FA Cup final", "17 May 2025", "", 2], ["Arsenal", "Hull City", 3, 2, "FA Cup final", "17 May 2014", "after extra time", 2], ["Atlético Madrid", "Fulham", 2, 1, "Europa League final", "12 May 2010", "after extra time", 2], ["Chelsea", "Arsenal", 4, 1, "Europa League final", "29 May 2019", "", 2], ["Fiorentina", "West Ham United", 1, 2, "Conference League final", "7 Jun 2023", "", 2], ["Tottenham", "Manchester United", 1, 0, "Europa League final", "21 May 2025", "", 2], ["Newcastle United", "Liverpool", 2, 1, "League Cup final", "16 Mar 2025", "", 2], ["Manchester United", "Southampton", 3, 2, "League Cup final", "26 Feb 2017", "", 2], ["Middlesbrough", "Sevilla", 0, 4, "UEFA Cup final", "10 May 2006", "", 2], ["Birmingham City", "Arsenal", 2, 1, "League Cup final", "27 Feb 2011", "", 2], ["Borussia Dortmund", "Juventus", 3, 1, "Champions League final", "28 May 1997", "", 1], ["Manchester United", "Bayern Munich", 2, 1, "Champions League final", "26 May 1999", "", 0], ["Juventus", "Milan", 0, 0, "Champions League final", "28 May 2003", "after extra time · Milan won 3–2 on penalties", 1], ["Monaco", "Porto", 0, 3, "Champions League final", "26 May 2004", "", 1], ["Barcelona", "Arsenal", 2, 1, "Champions League final", "17 May 2006", "", 0], ["PSG", "Arsenal", 1, 1, "Champions League final", "30 May 2026", "after extra time · PSG won 4–3 on penalties", 0], ["Celtic", "Porto", 2, 3, "UEFA Cup final", "21 May 2003", "after extra time", 2], ["Valencia", "Marseille", 2, 0, "UEFA Cup final", "19 May 2004", "", 2], ["Sporting CP", "CSKA Moscow", 1, 3, "UEFA Cup final", "18 May 2005", "", 2], ["Shakhtar Donetsk", "Werder Bremen", 2, 1, "UEFA Cup final", "20 May 2009", "after extra time", 2], ["Porto", "Braga", 1, 0, "Europa League final", "18 May 2011", "", 2], ["Atlético Madrid", "Athletic Bilbao", 3, 0, "Europa League final", "9 May 2012", "", 1], ["Sevilla", "Benfica", 0, 0, "Europa League final", "14 May 2014", "after extra time · Sevilla won 4–2 on penalties", 2], ["Sevilla", "Inter", 3, 2, "Europa League final", "21 Aug 2020", "", 1], ["Atalanta", "Bayer Leverkusen", 3, 0, "Europa League final", "22 May 2024", "", 1], ["France", "Brazil", 3, 0, "World Cup final", "12 Jul 1998", "", 0], ["Brazil", "Germany", 2, 0, "World Cup final", "30 Jun 2002", "", 0], ["Spain", "Argentina", 1, 0, "World Cup final", "19 Jul 2026", "after extra time", 0], ["Portugal", "Greece", 0, 1, "EURO 2004 final", "4 Jul 2004", "", 0], ["Egypt", "Ivory Coast", 0, 0, "Africa Cup of Nations final", "10 Feb 2006", "after extra time · Egypt won 4–2 on penalties", 1], ["Egypt", "Ghana", 1, 0, "Africa Cup of Nations final", "31 Jan 2010", "", 1], ["Senegal", "Egypt", 0, 0, "Africa Cup of Nations final", "6 Feb 2022", "after extra time · Senegal won 4–2 on penalties", 1], ["Ivory Coast", "Nigeria", 2, 1, "Africa Cup of Nations final", "11 Feb 2024", "", 1]];
 const fsList=lv=>FS.filter(x=>lv===0?x[7]===0:lv===1?x[7]<2:x[7]>0);
 const FSTRIES=[5,4,3];
@@ -1735,7 +1736,7 @@ const TRL=["Transfer 🔁","The deal 📝","Numbers 📊","Who ⚽","Giveaway �
 const trPool=lv=>{const out=[];TR.forEach((x,i)=>{if(lv===2?x.d>0:lv===1?x.d<2:x.d===0)out.push(i)});return out};
 const HG={wa:()=>T,tr:()=>TR};
 const RGAMES=["wa","cp","tr","mx","mf","fs","em","sn","sw","n5"];
-// Live Cup also plays Top 7 and Rondo as solo rounds (not in Daily Cup or Matchday)
+// Live Cup also plays Top 10 (in turns) and Rondo (solo); not in Daily Cup or Matchday
 const CUGAMES=[...RGAMES,"t7","ro"];
 // a seeded random source, so the Daily Cup is the same for everyone
 const seeded=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -1838,7 +1839,7 @@ function n5Guess(ctx,raw){
 }
 // a few right answers the player didn't name
 const n5More=(it,L)=>n5List(N5[it.i].a.map((e,i)=>L.found.includes(i)?null:e[0]).filter(Boolean),20);
-/* ---------- Top 7 and Rondo as solo rounds (Live Cup) ---------- */
+/* ---------- Top 10 and Rondo as rounds (Live Cup) ---------- */
 let ROPOOL=null;
 const roPool=()=>ROPOOL||(ROPOOL=[...rondoIndex().clubs.values()].filter(c=>c.p.size>=8).map(c=>c.n).sort());
 const xrScore=(it,L)=>it.g==="t7"?L.found.reduce((a,n)=>a+(TOP7[it.i].l.find(x=>x[0]===n)||[0,0])[1],0):L.chain?L.chain.length-1:0;
@@ -1850,7 +1851,7 @@ function xrEnd(ctx,why){
 }
 function xrView(it,L){
  if(it.g==="t7"){const T=TOP7[it.i];
-  return `<p class="turn" style="text-align:center;padding-top:6px">${esc(T.t)}</p>${L.done?"":`<p class="msg" style="text-align:center">Each hit scores its spot: No. 7 = 7 points. 3 misses and you're out.</p>`}<ol class="t7">${T.l.map(([n,r])=>L.found.includes(n)||L.done?`<li class="${L.found.includes(n)?"got":"miss"}"><i>${r}</i>${esc(n)}</li>`:`<li class="miss"><i>${r}</i>?</li>`).join("")}</ol>`}
+  return `<p class="turn" style="text-align:center;padding-top:6px">${esc(T.t)}</p>${L.done?"":`<p class="msg" style="text-align:center">Each hit scores its spot: No. 10 = 10 points. 3 misses and you're out.</p>`}<ol class="t7">${T.l.map(([n,r,v])=>L.found.includes(n)||L.done?`<li class="${L.found.includes(n)?"got":"miss"}"><i>${r}</i><span>${esc(n)} <small class="t10v">${esc(t10v(T,v))}</small></span></li>`:`<li class="miss"><i>${r}</i>?</li>`).join("")}</ol>`}
  const ch=L.chain||[{k:"c",n:roPool()[it.i]}],last=ch[ch.length-1];
  return `<p class="turn" style="text-align:center;padding-top:6px">Rondo · ${xrScore(it,L)} link${xrScore(it,L)===1?"":"s"}</p><div class="clubs">${ch.slice(-7).map((x,i)=>(i?`<span class="arrow" aria-hidden="true">▼</span>`:"")+`<div class="club">${x.k==="p"?"👤 ":"🏟️ "}${esc(x.n)}</div>`).join("")}</div>`
   +(L.done?"":`<p class="msg" style="text-align:center">Club → player → another club of his … Every link scores 1, players can't come back. ${last.k==="c"?`Name a player who played for <b>${esc(last.n)}</b>`:`Name another club of <b>${esc(last.n)}</b>`}</p>`);
@@ -1865,11 +1866,12 @@ function xrGuess(ctx,raw){
  const miss=m=>{L.tries.push(t);L.lives--;L.msg=m;if(!L.lives){xrEnd(ctx);return}ctx.redraw();$("g")?.focus()};
  const ok=m=>{L.msg=m;ctx.redraw();$("g")?.focus()};
  if(it.g==="t7"){
-  const T=TOP7[it.i],hit=T.l.find(([n])=>t7hit(t,n,T.club));
-  if(hit&&L.found.includes(hit[0]))return ok(`${hit[0]} is already named.`);
+  const T=TOP7[it.i],F=t10Find(T,t,L.found),hit=F.hit;
+  if(F.amb)return ok("Fits more than one. Be more specific.");
+  if(F.dup)return ok(`${F.dup[0]} is already named.`);
   if(!hit)return miss(`${t} isn't on the list.`);
   L.found.push(hit[0]);if(L.found.length>=T.l.length){fxQ("big");xrEnd(ctx);return}
-  return ok(`✅ ${hit[0]} · No. ${hit[1]} · +${hit[1]}`);
+  return ok(`✅ ${hit[0]} (${t10v(T,hit[2])}) · No. ${hit[1]} · +${hit[1]}`);
  }
  if(!L.chain)L.chain=[{k:"c",n:roPool()[it.i]}];
  const ch=L.chain,last=ch[ch.length-1],I=rondoIndex();
@@ -1892,7 +1894,7 @@ function xrBind(ctx){
  $("gup").addEventListener("click",()=>xrEnd(ctx));
  rTimerStart(ctx);$("g").focus();
 }
-const xrAnswer=it=>it.g==="t7"?TOP7[it.i].l.map(([n,r])=>`${r}. ${n}`).join(", "):(c=>`Some for ${c}: ${n5List([...rondoIndex().clubs.get(norm(c)).p].map(k=>rondoIndex().pl.get(k).n),6)}`)(roPool()[it.i]);
+const xrAnswer=it=>it.g==="t7"?TOP7[it.i].l.map(([n,r,v])=>`${r}. ${n} (${t10v(TOP7[it.i],v)})`).join(", "):(c=>`Some for ${c}: ${n5List([...rondoIndex().clubs.get(norm(c)).p].map(k=>rondoIndex().pl.get(k).n),6)}`)(roPool()[it.i]);
 // shared puzzles (Daily Cup, Matchday) already handed out keep using the old line-ups, transfers, scores and Name 5 lists
 let XICAP=0;
 function rItem(g,rand,lv=1,sec){
@@ -2283,7 +2285,7 @@ function duLeave(){const n=G.du.myName;duClose();G.du=freshDU();G.du.myName=n;re
 function duExit(){duLeave();G.tab="home";render();window.scrollTo(0,0)}
 // host: end the current game and go back to the lobby to pick the next one (the guest follows)
 function duToLobby(){const S=G.du,st=S.st;if(!st||!DNET||DNET.seat!==0)return;Object.assign(st,{stage:"lobby",mid:"",seq:[],r:0,res:[],score:[0,0],hp:null});S.loc=null;duWrite();renderDU(true);window.scrollTo(0,0)}
-// from Bid & Prove, Rondo or Top 7 back into the duel lobby with the same code
+// from Bid & Prove, Rondo or Top 10 back into the duel lobby with the same code
 function backToDuel(seat,code,name,other){
  G.du=freshDU();G.du.myName=name;
  if(seat===0)G.du.st={stage:"lobby",names:[name,other||"Player 2"],game:"mix",rounds:3,mid:"",seq:[],r:0,res:[],score:[0,0],hp:null};
@@ -2376,7 +2378,7 @@ function renderDU(full){
    S.myName=n;S.st=null;S.loc=null;duOpen(1,code,n);renderDU(true)});
   return;
  }
- if(st&&["tobp","toro","tot7"].includes(st.stage)){$("sub").innerHTML="";$("view").innerHTML=bpv(`<p class="turn">Switching to ${{tobp:"Bid &amp; Prove",toro:"Rondo",tot7:"Top 7"}[st.stage]}…</p>`);$("play").innerHTML="";return}
+ if(st&&["tobp","toro","tot7"].includes(st.stage)){$("sub").innerHTML="";$("view").innerHTML=bpv(`<p class="turn">Switching to ${{tobp:"Bid &amp; Prove",toro:"Rondo",tot7:"Top 10"}[st.stage]}…</p>`);$("play").innerHTML="";return}
  if(!st||st.stage==="lobby"){
   if(S.league&&me===0){
    $("sub").innerHTML="League match";
@@ -2387,7 +2389,7 @@ function renderDU(full){
   if(me===0){
    $("sub").innerHTML="Online duel. Send your friend this code:";
    $("view").innerHTML=bpv(`<div class="code">${esc(DNET.code.toUpperCase())}</div><p class="turn">${DNET.partner?"✅ "+esc(st.names[1])+" has joined.":"Waiting for your friend to join…"}</p>
-    <div class="sel"><label>Game<select id="dg"><option value="mix">Mix of all games</option>${DUGAMES.map(g=>`<option value="${g}" ${S.game===g?"selected":""}>${DUNAME[g]}</option>`).join("")}<option value="bp">Bid &amp; Prove</option><option value="ro">Rondo</option><option value="t7">Top 7</option></select></label>
+    <div class="sel"><label>Game<select id="dg"><option value="mix">Mix of all games</option>${DUGAMES.map(g=>`<option value="${g}" ${S.game===g?"selected":""}>${DUNAME[g]}</option>`).join("")}<option value="bp">Bid &amp; Prove</option><option value="ro">Rondo</option><option value="t7">Top 10</option></select></label>
     <label>Rounds<select id="dr">${[3,5,7].map(n=>`<option value="${n}" ${S.rounds===n?"selected":""}>${n} rounds</option>`).join("")}</select></label><label>Level<select id="dl">${LVN.map((n,i)=>`<option value="${i}" ${(S.lv??1)===i?"selected":""}>${n}</option>`).join("")}</select></label></div>`);
    if(S.game==="mix")$("dg").value="mix";else if(["bp","ro","t7"].includes(S.game))$("dg").value=S.game;
    $("play").innerHTML=`<button class="go big" id="dstart" ${DNET.partner?"":"disabled"}>Start duel</button><button class="skip" id="dleave">Leave lobby</button>`;
@@ -2443,7 +2445,7 @@ let CNET=null;
 const CUPMAX=8,PLACE=[10,8,6,5,4,3,2,1];
 const freshCU=()=>({st:null,loc:null,myName:"",game:"mix",rounds:5,lv:1});
 const cuMe=()=>CNET&&CNET.sid;
-const cuProg=()=>{const L=G.cu.loc;return L?{mid:L.mid,r:L.r,done:!!L.done,res:L.res||null}:null};
+const cuProg=()=>{const L=G.cu.loc;return L?{mid:L.mid,r:L.r,done:!!L.done,res:L.res||null,act:G.cu.act||null}:(G.cu.act?{act:G.cu.act}:null)};
 // round points by placing: solved beats not solved, then fewer clues, then faster; ties share the better place
 function cuPlace(results){
  const ids=Object.keys(results),out={};
@@ -2454,7 +2456,7 @@ function cuPlace(results){
 }
 function cuOpen(host,code,name){
  if(CNET)cuClose();
- CNET={code,host,sid:rid(8),name,peers:{},hostSt:null,last:null};
+ CNET={code,host,sid:rid(8),name,peers:{},hostSt:null,last:null,lastAct:{}};
  if(FB&&!ROOM){
   const cup=FB.ref("cups/"+code);
   if(host){
@@ -2507,6 +2509,8 @@ function cuPeers(o){
   if(p){if(p[1]!==o[sid].name){p[1]=o[sid].name;changed=true}}
   else if(st.pl.length<CUPMAX&&st.stage!=="over"){st.pl.push([sid,o[sid].name]);st.pts[sid]=0;changed=true}
  });
+ Object.keys(o).forEach(sid=>{const a=o[sid].prog&&o[sid].prog.act;
+  if(a&&typeof a==="object"&&+a.n>(CNET.lastAct[sid]|0)){CNET.lastAct[sid]=+a.n;if(a.mid===st.mid&&a.r===st.r&&cuTTApply(sid,a))changed=true}});
  if(cuCheck()||changed)cuWrite();
  if(G.tab==="lc")renderLC(false);
 }
@@ -2527,7 +2531,7 @@ function cuAdopt(st){
  const res=Array.isArray(st.res)?st.res.slice(0,10).map(r=>{if(!r||typeof r!=="object")return null;const o={};ids.forEach(id=>{if(r[id])o[id]=cleanRes(r[id])});return o}):[];
  const pts={},gain={};ids.forEach(id=>{pts[id]=num(st.pts&&st.pts[id]);gain[id]=num(st.gain&&st.gain[id])});
  G.cu.st={stage:["lobby","play","over"].includes(st.stage)?st.stage:"lobby",game:CUGAMES.includes(st.game)||st.game==="mix"?st.game:"mix",
-  mid:String(st.mid||"").slice(0,12),seq,r:int(st.r,0,Math.max(0,seq.length-1),0),pl,res,pts,gain,closed:!!st.closed,tot:cuTotClean(st.tot),cups:int(st.cups,0,999,0)};
+  mid:String(st.mid||"").slice(0,12),seq,r:int(st.r,0,Math.max(0,seq.length-1),0),pl,res,pts,gain,closed:!!st.closed,tot:cuTotClean(st.tot),cups:int(st.cups,0,999,0),tt:cuTTClean(st.tt,ids)};
 }
 // lobby totals over every cup played with the same code: {id:[name, points, cups]}
 function cuTotClean(t){const o={};if(t&&typeof t==="object")Object.keys(t).slice(0,40).forEach(id=>{const v=t[id];if(Array.isArray(v))o[String(id).slice(0,12)]=[cleanName(v[0])||"Player",Math.max(0,Math.min(99999,Math.floor(+v[1])||0)),Math.max(0,Math.min(999,Math.floor(+v[2])||0))]});return o}
@@ -2634,6 +2638,7 @@ function renderLC(full){
  // play
  const L=cuLocal(),it=st.seq[st.r];
  $("sub").innerHTML=`<span id="custat">${cuStatus()}</span>`;
+ if(it.g==="t7"&&!st.closed){if(host&&cuTTEnsure())cuWrite();renderCuTT(st,host,gone);return}
  if(!st.closed&&!L.done){
   $("view").innerHTML=bpv(gone)+`<div id="cuz" data-k="${st.mid}-${st.r}">${rView(it,L)}</div>`;
   $("play").innerHTML=rControls(it,L);
@@ -2651,10 +2656,97 @@ function renderLC(full){
  $("play").innerHTML=host?`<button class="go big" id="cnext">${last?"Final table":"Next round"}</button>`:`<p class="msg">Waiting for the host to start the next round…</p>`;
  $("cnext")?.addEventListener("click",()=>{if(last)st.stage="over";else{st.r++;st.closed=false;st.gain={}}cuLocal();cuWrite();renderLC(true)});
 }
+/* ---------- Top 10 in the Live Cup: one list, everyone takes turns ---------- */
+const TTSEC=[30,20,15];
+function cuTTClean(t,ids){
+ if(!t||typeof t!=="object")return null;
+ const int=(v,lo,hi,d)=>{v=Math.floor(+v);return v>=lo&&v<=hi?v:d},li=int(t.li,0,TOP7.length-1,0),names=TOP7[li].l.map(e=>e[0]);
+ const ord=Array.isArray(t.ord)?t.ord.filter(x=>ids.includes(x)).slice(0,CUPMAX):[];if(!ord.length)return null;
+ const lives={};ord.forEach(x=>lives[x]=int(t.lives&&t.lives[x],0,3,0));
+ const found=Array.isArray(t.found)?t.found.filter(f=>Array.isArray(f)&&names.includes(f[0])&&ids.includes(f[1])).map(f=>[f[0],f[1]]):[];
+ return {mid:String(t.mid||"").slice(0,12),r:int(t.r,0,9,0),li,ord,tn:int(t.tn,0,ord.length-1,0),found,lives,end:+t.end||0,msg:String(t.msg||"").slice(0,90),done:!!t.done};
+}
+const cuTTPts=(tt,sid)=>tt.found.filter(f=>f[1]===sid).reduce((a,f)=>a+(TOP7[tt.li].l.find(e=>e[0]===f[0])||[0,0])[1],0);
+// host: start the shared list for this round
+function cuTTEnsure(){
+ const st=G.cu.st,it=st&&st.seq[st.r];
+ if(!st||st.stage!=="play"||st.closed||!it||it.g!=="t7")return false;
+ if(st.tt&&st.tt.mid===st.mid&&st.tt.r===st.r)return false;
+ const on=st.pl.map(p=>p[0]).filter(x=>x===CNET.sid||CNET.peers[x]),k=on.length?st.r%on.length:0,ord=on.slice(k).concat(on.slice(0,k));
+ st.tt={mid:st.mid,r:st.r,li:it.i,ord,tn:0,found:[],lives:Object.fromEntries(ord.map(x=>[x,3])),end:Date.now()+CDMS+TTSEC[ilv(it)]*1000,msg:"",done:false};
+ return true;
+}
+function cuTTNext(){
+ const st=G.cu.st,tt=st.tt,T=TOP7[tt.li],sec=TTSEC[ilv(st.seq[st.r])];
+ const alive=x=>tt.lives[x]>0&&(x===CNET.sid||!!CNET.peers[x]);
+ if(tt.found.length>=T.l.length||!tt.ord.some(alive)){cuTTFinish();return}
+ let n=tt.tn;for(let k=0;k<tt.ord.length;k++){n=(n+1)%tt.ord.length;if(alive(tt.ord[n]))break}
+ tt.tn=n;tt.end=Date.now()+sec*1000;
+}
+function cuTTFinish(){
+ const st=G.cu.st,tt=st.tt;if(!tt||tt.done)return;
+ tt.done=true;tt.end=0;const res={};
+ st.pl.forEach(p=>{const pts=cuTTPts(tt,p[0]),n=tt.found.filter(f=>f[1]===p[0]).length;res[p[0]]={fail:!pts,cost:100-pts,time:0,label:`${pts} pts · ${n} found`}});
+ st.res[st.r]=res;cuCloseRound();
+}
+// host: a move from a player (only the player whose turn it is)
+function cuTTApply(sid,a){
+ const st=G.cu.st,tt=st&&st.tt;
+ if(!tt||tt.done||st.closed||tt.mid!==st.mid||tt.r!==st.r||tt.ord[tt.tn]!==sid)return false;
+ const it=st.seq[st.r],sec=TTSEC[ilv(it)];if(Date.now()<tt.end-sec*1000)return false;
+ const T=TOP7[tt.li],nm=(st.pl.find(p=>p[0]===sid)||[0,"Player"])[1];
+ if(a.a==="pass"){tt.lives[sid]--;tt.msg=`${nm} passed`;cuTTNext();return true}
+ if(a.a==="time"){tt.lives[sid]--;tt.msg=`⏱ ${nm} ran out of time`;cuTTNext();return true}
+ if(a.a!=="ans")return false;
+ const t=cleanTxt(a.t,40).trim();if(!norm(t))return false;
+ const F=t10Find(T,t,tt.found.map(f=>f[0]));
+ if(F.amb){tt.msg=`${nm}: “${t}” fits more than one. Be more specific.`;return true}
+ if(F.dup){tt.msg=`${nm}: ${F.dup[0]} is already named.`;return true}
+ if(F.hit){tt.found.push([F.hit[0],sid]);tt.msg=`✅ ${nm}: ${F.hit[0]} (${t10v(T,F.hit[2])}) · No. ${F.hit[1]} · +${F.hit[1]}`;cuTTNext();return true}
+ tt.lives[sid]--;tt.msg=`❌ ${nm}: ${t} isn't on the list`;cuTTNext();return true;
+}
+function cuTTSend(a,t){
+ const st=G.cu.st;if(!st||!st.tt)return;
+ if(CNET.host){if(cuTTApply(CNET.sid,{a,t})){cuWrite();renderLC(true)}return}
+ G.cu.actN=(G.cu.actN|0)+1;G.cu.act={n:G.cu.actN,mid:st.mid,r:st.r,a,t:cleanTxt(t,40)};cuWrite();
+}
+let CUTT=null;
+function cuTTTick(){
+ if(CUTT)return;
+ CUTT=setInterval(()=>{
+  const st=G&&G.cu&&G.cu.st,tt=st&&st.tt;
+  if(G.tab!=="lc"||!CNET||!st||st.stage!=="play"||st.closed||!tt||tt.done){clearInterval(CUTT);CUTT=null;return}
+  const left=Math.max(0,Math.ceil((tt.end-Date.now())/1000)),el=$("ttt");
+  if(el){el.textContent=left>TTSEC[ilv(st.seq[st.r])]?"":`⏱ ${left} s`;el.classList.toggle("fxhot",left<=5)}
+  if(CNET.host&&Date.now()>tt.end+400){if(cuTTApply(tt.ord[tt.tn],{a:"time"})){cuWrite();renderLC(true)}}
+ },300);
+}
+function renderCuTT(st,host,gone){
+ const tt=st.tt,me=CNET.sid;
+ if(!tt||tt.mid!==st.mid||tt.r!==st.r){$("view").innerHTML=bpv(gone+`<p class="turn">Getting the list ready…</p>`);$("play").innerHTML=`<button class="skip" id="cleave">Leave</button>`;$("cleave").addEventListener("click",cuLeave);return}
+ if(G.cu.ttSeen!==tt.mid+":"+tt.r){G.cu.ttSeen=tt.mid+":"+tt.r;seenMark("t7:"+tt.li);if(Date.now()<tt.end-TTSEC[ilv(st.seq[st.r])]*1000)fxCountdown("Top 10")}
+ const T=TOP7[tt.li],name=x=>(st.pl.find(p=>p[0]===x)||[0,"?"])[1],cur=tt.ord[tt.tn],mine=cur===me&&tt.lives[me]>0;
+ const slots=`<ol class="t7">${T.l.map(([n,r,v])=>{const f=tt.found.find(x=>x[0]===n);return `<li class="${f?"got":""}"><i>${r}</i><span>${f?esc(n)+` <small class="t10v">${esc(t10v(T,v))}</small>`:"?"}</span><em>${f?esc(name(f[1]))+" +"+r:r+(r===1?" pt":" pts")}</em></li>`}).join("")}</ol>`;
+ const board=`<div class="got">${tt.ord.map(x=>`<span style="${x===cur?"outline:2px solid var(--card)":""}${tt.lives[x]?"":";opacity:.5"}">${esc(name(x))}${x===me?" (you)":""} ${"●".repeat(tt.lives[x])}${"○".repeat(3-tt.lives[x])} · <b>${cuTTPts(tt,x)}</b></span>`).join("")}</div>`;
+ const keep=$("g")&&$("g").value;
+ $("view").innerHTML=bpv(gone+board+`<div class="cat">${esc(T.t)}</div>`+slots+`<p class="turn"><b>${esc(name(cur))}</b>${mine?", your turn.":" is answering…"}</p><p class="rot" id="ttt"></p>`);
+ if(mine){
+  $("play").innerHTML=guessForm(T.club?"Name a club or country":"Name a player","Go",`<button class="skip" id="tpass">Pass</button><p class="msg" role="status">${esc(tt.msg)}</p>`,true)+`<button class="skip" id="cleave">Leave</button>`;
+  if(keep)$("g").value=keep;
+  $("f").addEventListener("submit",e=>{e.preventDefault();const v=$("g").value;$("g").value="";cuTTSend("ans",v)});
+  $("tpass").addEventListener("click",()=>cuTTSend("pass"));
+  $("g").focus();
+ }else{
+  $("play").innerHTML=`<p class="msg" role="status">${esc(tt.msg)}</p>`+(host?`<button class="go" id="cend">End round now</button>`:"")+`<button class="skip" id="cleave">Leave</button>`;
+  $("cend")?.addEventListener("click",()=>{cuTTFinish();cuWrite();renderLC(true)});
+ }
+ $("cleave").addEventListener("click",cuLeave);
+ cuTTTick();
+}
 function cuStatus(){
  const st=G.cu.st;let n=0,of=0;
  if(CNET.host){const r=st.res[st.r]||{};of=st.pl.filter(p=>p[0]===CNET.sid||CNET.peers[p[0]]).length;n=Object.keys(r).length}
- return `${esc(GNAME[st.seq[st.r].g])} · ${LVN[ilv(st.seq[st.r])]} · Round ${st.r+1} of ${st.seq.length}${CNET.host?` · ${n} of ${of} finished`:""}`;
+ return `${esc(GNAME[st.seq[st.r].g])} · ${LVN[ilv(st.seq[st.r])]} · Round ${st.r+1} of ${st.seq.length}${CNET.host&&st.seq[st.r].g!=="t7"?` · ${n} of ${of} finished`:""}`;
 }
 
 /* ---------- Daily Cup: five puzzles a day, the same for everyone, one try ---------- */
@@ -3093,7 +3185,7 @@ function renderLB(){
  $("lbgo").addEventListener("click",()=>{G.tab="dc";render();window.scrollTo(0,0)});
  document.querySelectorAll("[data-span]").forEach(b=>b.addEventListener("click",()=>{G.lbSpan=b.dataset.span;render()}));
 }
-/* ---------- Online for Rondo and Top 7: the host's phone owns the game, the guest sends its moves ---------- */
+/* ---------- Online for Rondo and Top 10: the host's phone owns the game, the guest sends its moves ---------- */
 let XNET=null;
 const xme=g=>XNET&&XNET.g===g?XNET.seat:null;          // null = one phone
 const xGuest=g=>XNET&&XNET.g===g&&XNET.seat===1;
@@ -3167,7 +3259,7 @@ const cleanTxt=(v,n)=>String(v||"").replace(/[\u0000-\u001f]/g,"").slice(0,n);
 const intIn=(v,lo,hi,d)=>{v=Math.floor(+v);return v>=lo&&v<=hi?v:d};
 
 /* ---------- Rondo: club → player → club … no player twice ---------- */
-const NATIONS=new Set(["Brazil","Spain","Argentina","Germany","Portugal","France","England","Greece","Italy","Netherlands"]);
+const NATIONS=new Set(["Brazil","Spain","Argentina","Germany","Portugal","France","England","Greece","Italy","Netherlands","Croatia","Egypt","Ghana","Ivory Coast","Nigeria","Senegal"]);
 const CLUBCANON={"tottenham hotspur":"Tottenham","spurs":"Tottenham","inter milan":"Inter","internazionale":"Inter","fc barcelona":"Barcelona","barca":"Barcelona","bayern munchen":"Bayern Munich","bayern":"Bayern Munich","fc bayern":"Bayern Munich","man utd":"Manchester United","man united":"Manchester United","united":"Manchester United","man city":"Manchester City","city":"Manchester City","psg":"Paris Saint-Germain","paris":"Paris Saint-Germain","paris sg":"Paris Saint-Germain","juve":"Juventus","atletico":"Atlético Madrid","atleti":"Atlético Madrid","atletico de madrid":"Atlético Madrid","dortmund":"Borussia Dortmund","bvb":"Borussia Dortmund","wolves":"Wolverhampton Wanderers","wolverhampton":"Wolverhampton Wanderers","west ham":"West Ham United","newcastle":"Newcastle United","leicester":"Leicester City","milan":"AC Milan","ac milan":"AC Milan","real":"Real Madrid","madrid":"Real Madrid","leverkusen":"Bayer Leverkusen","west brom":"West Bromwich Albion","hamburg":"Hamburger SV","hsv":"Hamburger SV","schalke":"Schalke 04","sporting":"Sporting CP","sporting lisbon":"Sporting CP","palace":"Crystal Palace","villa":"Aston Villa","forest":"Nottingham Forest","brighton and hove albion":"Brighton","gladbach":"Borussia Mönchengladbach","monchengladbach":"Borussia Mönchengladbach","vfl wolfsburg":"Wolfsburg","norwich":"Norwich City","stoke":"Stoke City","swansea":"Swansea City","bolton":"Bolton Wanderers","everton fc":"Everton","fulham fc":"Fulham","brentford fc":"Brentford","afc bournemouth":"Bournemouth"};
 const canonClub=n=>CLUBCANON[norm(n)]||n;
 let RLINK=null;
@@ -3305,28 +3397,22 @@ function renderRO(){
  $("rset")?.addEventListener("click",()=>roDo({a:"setup"}));bindLeave();
 }
 
-/* ---------- Top 7: take turns naming a list, the higher the spot the more points ---------- */
-// [name, rank]; ties share a rank. Points = rank: No. 1 is worth 1, No. 7 is worth 7. Lists as of December 2026.
-const TOP7=[
- {t:"Premier League all-time top scorers",l:[["Alan Shearer",1],["Harry Kane",2],["Wayne Rooney",3],["Mohamed Salah",4],["Andrew Cole",5],["Sergio Agüero",6],["Frank Lampard",7]]},
- {t:"La Liga all-time top scorers",l:[["Lionel Messi",1],["Cristiano Ronaldo",2],["Telmo Zarra",3],["Karim Benzema",4],["Hugo Sánchez",5],["Raúl",6],["Alfredo Di Stéfano",7]]},
- {t:"Bundesliga all-time top scorers",l:[["Gerd Müller",1],["Robert Lewandowski",2],["Klaus Fischer",3],["Jupp Heynckes",4],["Manfred Burgsmüller",5],["Claudio Pizarro",6],["Ulf Kirsten",7]]},
- {t:"Most European Cups / Champions Leagues (clubs)",club:1,l:[["Real Madrid",1],["AC Milan",2],["Bayern Munich",3],["Liverpool",3],["Barcelona",5],["Ajax",6],["Inter",7],["Manchester United",7]]},
- {t:"Most Premier League titles (clubs)",club:1,l:[["Manchester United",1],["Manchester City",2],["Chelsea",3],["Arsenal",4],["Liverpool",5],["Blackburn Rovers",6],["Leicester City",6]]},
- {t:"Most World Cups (countries)",club:1,l:[["Brazil",1],["Germany",2],["Italy",2],["Argentina",4],["France",5],["Uruguay",5],["Spain",5]]},
- {t:"Most Ballon d'Ors",l:[["Lionel Messi",1],["Cristiano Ronaldo",2],["Michel Platini",3],["Johan Cruyff",3],["Marco van Basten",3],["Franz Beckenbauer",6],["Kevin Keegan",6],["Karl-Heinz Rummenigge",6],["Alfredo Di Stéfano",6],["Ronaldo Nazário",6]]},
- {t:"Most La Liga titles (clubs)",club:1,l:[["Real Madrid",1],["Barcelona",2],["Atlético Madrid",3],["Athletic Club",4],["Valencia",5],["Real Sociedad",6],["Deportivo La Coruña",7],["Sevilla",7],["Real Betis",7]]},
- {t:"Most Serie A titles (clubs)",club:1,l:[["Juventus",1],["Inter",2],["AC Milan",3],["Genoa",4],["Torino",5],["Bologna",5],["Pro Vercelli",5]]},
- {t:"Most Bundesliga titles (clubs)",club:1,l:[["Bayern Munich",1],["Borussia Mönchengladbach",2],["Borussia Dortmund",2],["Werder Bremen",4],["Hamburger SV",5],["VfB Stuttgart",5],["1. FC Köln",7],["1. FC Kaiserslautern",7]]},
- {t:"Most Champions League goals (qualifying not counted)",l:[["Cristiano Ronaldo",1],["Lionel Messi",2],["Robert Lewandowski",3],["Karim Benzema",4],["Kylian Mbappé",5]]},
- {t:"Most Premier League Player of the Season awards",l:[["Thierry Henry",1],["Cristiano Ronaldo",1],["Nemanja Vidić",1],["Kevin De Bruyne",1],["Mohamed Salah",1]]},
- {t: "England's all-time top scorers",l: [["Harry Kane", 1], ["Wayne Rooney", 2], ["Bobby Charlton", 3], ["Gary Lineker", 4], ["Jimmy Greaves", 5], ["Michael Owen", 6], ["Tom Finney", 7], ["Nat Lofthouse", 7], ["Alan Shearer", 7]]},
- {t: "Germany's all-time top scorers",l: [["Miroslav Klose", 1], ["Gerd Müller", 2], ["Lukas Podolski", 3], ["Rudi Völler", 4], ["Jürgen Klinsmann", 4], ["Karl-Heinz Rummenigge", 6], ["Thomas Müller", 6]]},
- {t: "Brazil's all-time top scorers",l: [["Neymar", 1], ["Pelé", 2], ["Ronaldo Nazário", 3], ["Romário", 4], ["Zico", 5], ["Bebeto", 6], ["Rivaldo", 7]]},
- {t: "Most Copa América titles (countries)",club:1,l: [["Argentina", 1], ["Uruguay", 2], ["Brazil", 3], ["Paraguay", 4], ["Chile", 4], ["Peru", 4], ["Colombia", 7], ["Bolivia", 7]]},
- {t: "Serie A all-time top scorers",l: [["Silvio Piola", 1], ["Francesco Totti", 2], ["Gunnar Nordahl", 3], ["Giuseppe Meazza", 4], ["José Altafini", 4], ["Antonio Di Natale", 6], ["Roberto Baggio", 7]]}
-];
-const t7hit=(raw,name,club)=>club?(teamHit(raw,name)||catMatch(raw,name,true)||norm(canonClub(raw))===norm(name)):matches(raw,name,null);
+/* ---------- Top 10: take turns naming a list, the higher the spot the more points ---------- */
+const T10RAW=[{"t": "Premier League all-time top scorers (as of Dec 2026)", "u": "goals", "l": [["Alan Shearer", 260], ["Harry Kane", 213], ["Wayne Rooney", 208], ["Mohamed Salah", 193], ["Andy Cole", 187, ["andrew cole"]], ["Sergio Agüero", 184], ["Frank Lampard", 177], ["Thierry Henry", 175], ["Robbie Fowler", 163], ["Jermain Defoe", 162]]}, {"t": "La Liga all-time top scorers", "u": "goals", "l": [["Lionel Messi", 474], ["Cristiano Ronaldo", 311, ["cr7"]], ["Telmo Zarra", 251, ["zarra"]], ["Karim Benzema", 238], ["Hugo Sánchez", 234], ["Raúl", 228, ["raul gonzalez"]], ["Alfredo Di Stéfano", 227], ["César", 221, ["cesar rodriguez"]], ["Quini", 219], ["Pahiño", 212]]}, {"t": "Bundesliga all-time top scorers", "u": "goals", "l": [["Gerd Müller", 365], ["Robert Lewandowski", 312], ["Klaus Fischer", 268], ["Jupp Heynckes", 220], ["Manfred Burgsmüller", 213], ["Claudio Pizarro", 197], ["Ulf Kirsten", 182], ["Stefan Kuntz", 179], ["Dieter Müller", 177], ["Klaus Allofs", 177]]}, {"t": "Serie A all-time top scorers (as of Dec 2026)", "u": "goals", "l": [["Silvio Piola", 274], ["Francesco Totti", 250], ["Gunnar Nordahl", 225], ["Giuseppe Meazza", 216], ["José Altafini", 216], ["Antonio Di Natale", 209], ["Roberto Baggio", 205], ["Ciro Immobile", 201], ["Kurt Hamrin", 190], ["Giuseppe Signori", 188], ["Alessandro Del Piero", 188], ["Alberto Gilardino", 188]]}, {"t": "Ligue 1 all-time top scorers", "u": "goals", "l": [["Delio Onnis", 299], ["Bernard Lacombe", 255], ["Hervé Revelli", 216], ["Roger Courtois", 210], ["Thadée Cisowski", 206], ["Roger Piantoni", 203], ["Kylian Mbappé", 191], ["Joseph Ujlaki", 190], ["Fleury Di Nallo", 187], ["Carlos Bianchi", 179], ["Gunnar Andersson", 179]]}, {"t": "Champions League all-time top scorers (as of Dec 2026)", "u": "goals", "l": [["Cristiano Ronaldo", 140, ["cr7"]], ["Lionel Messi", 129], ["Robert Lewandowski", 109], ["Karim Benzema", 90], ["Kylian Mbappé", 76], ["Raúl", 71, ["raul gonzalez"]], ["Erling Haaland", 62], ["Harry Kane", 58], ["Thomas Müller", 57], ["Ruud van Nistelrooy", 56]]}, {"t": "World Cup all-time top scorers", "u": "goals", "l": [["Kylian Mbappé", 22], ["Lionel Messi", 21], ["Miroslav Klose", 16], ["Ronaldo Nazário", 15, ["r9", "ronaldo nazario"]], ["Gerd Müller", 14], ["Harry Kane", 14], ["Just Fontaine", 13], ["Pelé", 12], ["Cristiano Ronaldo", 11, ["cr7"]], ["Sándor Kocsis", 11], ["Jürgen Klinsmann", 11]]}, {"t": "Most Ballon d'Ors", "u": "×", "l": [["Lionel Messi", 8], ["Cristiano Ronaldo", 5, ["cr7"]], ["Johan Cruyff", 3], ["Michel Platini", 3], ["Marco van Basten", 3], ["Alfredo Di Stéfano", 2], ["Franz Beckenbauer", 2], ["Kevin Keegan", 2], ["Karl-Heinz Rummenigge", 2], ["Ronaldo Nazário", 2, ["r9", "ronaldo nazario"]]]}, {"t": "Most European Cups / Champions Leagues (clubs)", "u": "titles", "club": 1, "l": [["Real Madrid", 15], ["AC Milan", 7], ["Bayern Munich", 6], ["Liverpool", 6], ["Barcelona", 5], ["Ajax", 4], ["Inter", 3], ["Manchester United", 3], ["Juventus", 2], ["Benfica", 2], ["Chelsea", 2], ["Paris Saint-Germain", 2], ["Nottingham Forest", 2, ["forest", "nottm forest"]], ["Porto", 2, ["fc porto"]]]}, {"t": "Most Bundesliga titles (clubs)", "u": "titles", "club": 1, "l": [["Bayern Munich", 34], ["Borussia Mönchengladbach", 5, ["gladbach", "monchengladbach", "bmg"]], ["Borussia Dortmund", 5], ["Werder Bremen", 4, ["bremen", "werder"]], ["Hamburger SV", 3, ["hamburg", "hsv"]], ["VfB Stuttgart", 3, ["stuttgart"]], ["1. FC Köln", 2, ["koln", "cologne", "fc koln"]], ["1. FC Kaiserslautern", 2, ["kaiserslautern"]], ["1860 Munich", 1, ["1860", "tsv 1860", "1860 munchen"]], ["Eintracht Braunschweig", 1, ["braunschweig"]], ["1. FC Nürnberg", 1, ["nurnberg", "nuremberg"]], ["VfL Wolfsburg", 1, ["wolfsburg"]], ["Bayer Leverkusen", 1, ["leverkusen"]]]}, {"t": "Most La Liga titles (clubs)", "u": "titles", "club": 1, "l": [["Real Madrid", 36], ["Barcelona", 29], ["Atlético Madrid", 11, ["atletico", "atleti"]], ["Athletic Bilbao", 8, ["athletic club", "athletic", "bilbao"]], ["Valencia", 6], ["Real Sociedad", 2, ["sociedad", "la real"]], ["Deportivo La Coruña", 1, ["deportivo", "depor"]], ["Sevilla", 1], ["Real Betis", 1, ["betis"]]]}, {"t": "Most Serie A titles (clubs)", "u": "titles", "club": 1, "l": [["Juventus", 36], ["Inter", 21], ["AC Milan", 19], ["Genoa", 9], ["Bologna", 7], ["Pro Vercelli", 7, ["vercelli"]], ["Torino", 7], ["Napoli", 4], ["Roma", 3, ["as roma"]], ["Fiorentina", 2], ["Lazio", 2]]}, {"t": "Most Ligue 1 titles (clubs)", "u": "titles", "club": 1, "l": [["Paris Saint-Germain", 14], ["Saint-Étienne", 10, ["st etienne", "asse", "saint etienne"]], ["Marseille", 9, ["om", "olympique marseille"]], ["Monaco", 8], ["Nantes", 8], ["Lyon", 7, ["olympique lyonnais"]], ["Reims", 6, ["stade de reims"]], ["Bordeaux", 6, ["girondins"]]]}, {"t": "Most Dutch league titles (clubs)", "u": "titles", "club": 1, "l": [["Ajax", 36], ["PSV", 27, ["psv eindhoven"]], ["Feyenoord", 16], ["HVV", 10], ["Sparta Rotterdam", 6, ["sparta"]], ["Go Ahead Eagles", 4, ["go ahead"]], ["Willem II", 3], ["HBS", 3], ["AZ", 2, ["az alkmaar"]], ["ADO Den Haag", 2, ["ado"]], ["Heracles", 2], ["RCH", 2], ["RAP", 2]]}, {"t": "Most FA Cups (clubs)", "u": "titles", "club": 1, "l": [["Arsenal", 14], ["Manchester United", 13], ["Chelsea", 8], ["Liverpool", 8], ["Tottenham Hotspur", 8, ["tottenham", "spurs"]], ["Manchester City", 8], ["Aston Villa", 7], ["Newcastle United", 6], ["Blackburn Rovers", 6, ["blackburn"]], ["Everton", 5], ["West Bromwich Albion", 5, ["west brom", "wba"]], ["Wanderers", 5]]}, {"t": "Most DFB-Pokal wins (clubs)", "u": "titles", "club": 1, "l": [["Bayern Munich", 21], ["Werder Bremen", 6, ["bremen", "werder"]], ["Schalke 04", 5, ["schalke"]], ["Borussia Dortmund", 5], ["Eintracht Frankfurt", 5, ["frankfurt", "eintracht"]], ["1. FC Köln", 4, ["koln", "cologne", "fc koln"]], ["VfB Stuttgart", 4, ["stuttgart"]], ["1. FC Nürnberg", 4, ["nurnberg", "nuremberg"]], ["Hamburger SV", 3, ["hamburg", "hsv"]], ["Borussia Mönchengladbach", 3, ["gladbach", "monchengladbach", "bmg"]]]}, {"t": "Most Copa del Rey wins (clubs)", "u": "titles", "club": 1, "l": [["Barcelona", 32], ["Athletic Bilbao", 24, ["athletic club", "athletic", "bilbao"]], ["Real Madrid", 20], ["Atlético Madrid", 10, ["atletico", "atleti"]], ["Valencia", 8], ["Real Zaragoza", 6, ["zaragoza"]], ["Sevilla", 5], ["Espanyol", 4], ["Real Betis", 3, ["betis"]], ["Real Unión", 3, ["real union", "irun"]], ["Real Sociedad", 3, ["sociedad", "la real"]]]}, {"t": "Most Coppa Italia wins (clubs)", "u": "titles", "club": 1, "l": [["Juventus", 15], ["Inter", 10], ["Roma", 9, ["as roma"]], ["Lazio", 7], ["Fiorentina", 6], ["Napoli", 6], ["AC Milan", 5], ["Torino", 5], ["Sampdoria", 4], ["Bologna", 3], ["Parma", 3]]}, {"t": "Most Copa América titles (countries)", "u": "titles", "club": 1, "l": [["Argentina", 16], ["Uruguay", 15], ["Brazil", 9], ["Paraguay", 2], ["Chile", 2], ["Peru", 2], ["Colombia", 1], ["Bolivia", 1]]}, {"t": "Germany's all-time top scorers", "u": "goals", "l": [["Miroslav Klose", 71], ["Gerd Müller", 68], ["Lukas Podolski", 49], ["Jürgen Klinsmann", 47], ["Rudi Völler", 47], ["Karl-Heinz Rummenigge", 45], ["Thomas Müller", 45], ["Uwe Seeler", 43], ["Michael Ballack", 42], ["Oliver Bierhoff", 37]]}, {"t": "Italy's all-time top scorers", "u": "goals", "l": [["Gigi Riva", 35, ["luigi riva", "riva"]], ["Giuseppe Meazza", 33], ["Silvio Piola", 30], ["Roberto Baggio", 27], ["Alessandro Del Piero", 27], ["Alessandro Altobelli", 25], ["Adolfo Baloncieri", 25], ["Filippo Inzaghi", 25, ["pippo inzaghi"]], ["Francesco Graziani", 23], ["Christian Vieri", 23]]}, {"t": "Most Premier League appearances", "u": "apps", "l": [["James Milner", 658], ["Gareth Barry", 653], ["Ryan Giggs", 632], ["Frank Lampard", 609], ["David James", 572], ["Gary Speed", 535], ["Emile Heskey", 516], ["Mark Schwarzer", 514], ["Jamie Carragher", 508], ["Phil Neville", 505]]}, {"t": "Most Serie A appearances", "u": "apps", "l": [["Gianluigi Buffon", 657], ["Paolo Maldini", 647], ["Francesco Totti", 619], ["Javier Zanetti", 615], ["Gianluca Pagliuca", 592], ["Dino Zoff", 570], ["Samir Handanović", 566], ["Pietro Vierchowod", 562], ["Fabio Quagliarella", 556], ["Roberto Mancini", 541]]}, {"t": "Most La Liga appearances (as of Dec 2026)", "u": "apps", "l": [["Andoni Zubizarreta", 622], ["Joaquín", 622, ["joaquin sanchez"]], ["Raúl García", 609], ["Antoine Griezmann", 564], ["Dani Parejo", 558], ["Raúl", 550, ["raul gonzalez"]], ["Eusebio Sacristán", 543, ["eusebio"]], ["Paco Buyo", 542, ["francisco buyo", "buyo"]], ["Sergio Ramos", 536], ["Koke", 528]]}, {"t": "Eredivisie all-time top scorers (as of Dec 2026)", "u": "goals", "l": [["Willy van der Kuijlen", 311], ["Ruud Geels", 265], ["Johan Cruyff", 215, ["cruijff"]], ["Kees Kist", 212], ["Tonny van der Linden", 208], ["Henk Groot", 196], ["Luuk de Jong", 192], ["Peter Houtman", 180], ["Sjaak Swart", 175], ["Leo van Veen", 174]]}, {"t": "Most Premier League titles (clubs)", "u": "titles", "club": 1, "l": [["Manchester United", 13], ["Manchester City", 8], ["Chelsea", 5], ["Arsenal", 4], ["Liverpool", 2], ["Blackburn Rovers", 1, ["blackburn"]], ["Leicester City", 1, ["leicester"]]]}, {"t": "Most World Cups (countries)", "u": "titles", "club": 1, "l": [["Brazil", 5], ["Germany", 4, ["west germany"]], ["Italy", 4], ["Argentina", 3], ["France", 2], ["Uruguay", 2], ["Spain", 2], ["England", 1]]}];
+// Top 10: spots come from the values (equal values share a spot); every list was checked against sources (see verify.md)
+const TOP7=T10RAW.map(x=>({t:x.t,u:x.u,club:x.club,l:x.l.map(([n,v,a])=>[n,1+x.l.filter(y=>y[1]>v).length,v,a||[]])}));
+const t10v=(T,v)=>T.u==="×"?v+"×":v+" "+(v===1?T.u.replace(/s$/,""):T.u);
+const t7hit=(raw,name,club,al)=>(club?(teamHit(raw,name)||catMatch(raw,name,true)||norm(canonClub(raw))===norm(name)):matches(raw,name,null))||(al||[]).some(a=>close(norm(raw),norm(a)));
+// which entry of a list does a guess mean? exact names first; two open entries fit = ask for more
+function t10Find(T,raw,found){
+ const g=norm(raw);let all=T.l.filter(e=>t7hit(raw,e[0],T.club,e[3]));
+ // clubs: a word of the name alone ("Borussia") is not a miss, it fits several
+ if(g.length>2){const tk=g.split(" "),more=T.l.filter(e=>!all.includes(e)&&tk.every(w=>norm(e[0]).split(" ").includes(w)));if(!all.length||tk.length===1)all=all.concat(more)}
+ const ex=all.filter(e=>norm(e[0])===g||e[3].some(a=>norm(a)===g)),pool=ex.length?ex:all,open=pool.filter(e=>!found.includes(e[0]));
+ if(open.length===1)return {hit:open[0]};
+ if(open.length>1)return {amb:true};
+ return pool.length?{dup:pool[0]}:{};
+}
 const freshT7=()=>({stage:"setup",names:["Player 1","Player 2"],score:[0,0],secs:20,pick:-1,li:0,found:[],turn:0,first:0,lives:[3,3],end:0,msg:""});
 function t7List(){const S=G.t7;S.li=S.pick>=0?S.pick:rnd(TOP7.length,S.li,"t7",k=>"t7:"+k);S.found=[];S.lives=[3,3];S.turn=S.first;S.first=1-S.first;S.msg="";S.stage="play";S.end=Date.now()+CDMS+S.secs*1000;fxCountdown("Next list")}
 function t7Next(){
@@ -3344,9 +3430,10 @@ function t7Apply(o,seat){
  if(o.a==="pass"){S.lives[S.turn]--;S.msg=`${S.names[S.turn]} passed`;t7Next();return}
  if(o.a!=="ans")return;
  const L=TOP7[S.li],t=cleanTxt(o.t,40).trim();if(!norm(t)){S.msg="Type an answer first.";return}
- const hit=L.l.find(([n])=>t7hit(t,n,L.club));
- if(hit&&S.found.some(f=>f.n===hit[0])){S.msg=`${hit[0]} is already named. Try another.`;return}
- if(hit){const pts=hit[1];S.score[S.turn]+=pts;S.found.push({n:hit[0],r:hit[1],by:S.turn,pts});S.msg=`✅ ${S.names[S.turn]}: ${hit[0]} · No. ${hit[1]} · +${pts}`}
+ const F=t10Find(L,t,S.found.map(f=>f.n)),hit=F.hit;
+ if(F.amb){S.msg="Fits more than one. Be more specific.";return}
+ if(F.dup){S.msg=`${F.dup[0]} is already named. Try another.`;return}
+ if(hit){const pts=hit[1];S.score[S.turn]+=pts;S.found.push({n:hit[0],r:hit[1],by:S.turn,pts});S.msg=`✅ ${S.names[S.turn]}: ${hit[0]} (${t10v(L,hit[2])}) · No. ${hit[1]} · +${pts}`}
  else{S.lives[S.turn]--;S.msg=`❌ ${S.names[S.turn]}: ${t} isn't on the list`}
  t7Next();
 }
@@ -3378,7 +3465,7 @@ function renderT7(){
  const leave=XNET&&XNET.g==="t7"?`<button class="skip" id="xleave">Leave online game</button>`:"";
  const bindLeave=()=>$("xleave")?.addEventListener("click",()=>xLeave("t7"));
  if(S.stage==="setup"){
-  $("sub").innerHTML="Take turns naming the list. The lower the spot, the more it's worth: No. 1 gives 1 point, No. 7 gives 7. Three misses and you're out of that list.";
+  $("sub").innerHTML="Take turns naming the list. The lower the spot, the more it's worth: No. 1 gives 1 point, No. 10 gives 10. Three misses and you're out of that list.";
   if(me===1){$("view").innerHTML=bpv(onlineBar("t7")+lost+`<p class="turn">Waiting for ${esc(S.names[0])} to start…</p>`);$("play").innerHTML=leave;bindLeave();return}
   $("view").innerHTML=bpv(onlineBar("t7")+lost+`<div class="sel">${me===null?`<label>Player 1<input id="n0" maxlength="16" value="${esc(S.names[0])}"></label><label>Player 2<input id="n1" maxlength="16" value="${esc(S.names[1])}"></label>`:""}
    <label>List<select id="tl"><option value="-1">Random list each time</option>${TOP7.map((x,i)=>`<option value="${i}" ${S.pick===i?"selected":""}>${esc(x.t)}</option>`).join("")}</select></label>
@@ -3390,7 +3477,7 @@ function renderT7(){
   bindOffer("t7");bindLeave();return;
  }
  const L=TOP7[S.li];
- const slots=`<ol class="t7">${[...L.l].sort((a,b)=>a[1]-b[1]).map(([n,r])=>{const f=S.found.find(x=>x.n===n);return `<li class="${f?"got p"+f.by:S.stage==="over"?"miss":""}"><i>${r}</i><span>${f||S.stage==="over"?esc(n):"?"}</span><em>${f?esc(S.names[f.by])+" +"+f.pts:r+(r===1?" pt":" pts")}</em></li>`}).join("")}</ol>`;
+ const slots=`<ol class="t7">${[...L.l].sort((a,b)=>a[1]-b[1]).map(([n,r,v])=>{const f=S.found.find(x=>x.n===n);return `<li class="${f?"got p"+f.by:S.stage==="over"?"miss":""}"><i>${r}</i><span>${f||S.stage==="over"?esc(n)+` <small class="t10v">${esc(t10v(L,v))}</small>`:"?"}</span><em>${f?esc(S.names[f.by])+" +"+f.pts:r+(r===1?" pt":" pts")}</em></li>`}).join("")}</ol>`;
  const board=`<div class="score"><span>${nm(0)} ${"●".repeat(S.lives[0])}<b>${S.score[0]}</b></span><span><b>${S.score[1]}</b>${"●".repeat(S.lives[1])} ${nm(1)}</span></div>`;
  $("view").innerHTML=bpv(lost+board+`<div class="cat">${esc(L.t)}</div>`+slots+(S.stage==="play"?`<p class="turn"><b>${esc(S.names[S.turn])}</b>${mine(S.turn)&&me!==null?", your turn.":me===null?", your turn.":" is answering…"}</p><p class="rot" id="t7t"></p>`:""));
  $("sub").innerHTML=`${S.found.length} of ${L.l.length} found`;
@@ -3403,7 +3490,7 @@ function renderT7(){
   }else $("play").innerHTML=`<p class="msg" role="status">${esc(S.msg)}</p>`+leave;
   bindLeave();return;
  }
- const txt=`Top 7 · ${BRAND}\n${L.t}\n${S.names[0]} ${S.score[0]}–${S.score[1]} ${S.names[1]}`;
+ const txt=`Top 10 · ${BRAND}\n${L.t}\n${S.names[0]} ${S.score[0]}–${S.score[1]} ${S.names[1]}`;
  $("play").innerHTML=endBlock(S.found.length===L.l.length?"List complete!":"List over",`${S.names[0]} ${S.score[0]}–${S.score[1]} ${S.names[1]}`,`${S.found.length} of ${L.l.length} found`,txt,me===1?"Waiting for host…":"Next list")+(me===1?"":`<button class="skip" id="tset">Change ${me===null?"players or ":""}list</button>`)+leave;
  bindEnd(txt,()=>t7Do({a:"next"}));if(me===1)$("next").disabled=true;
  $("tset")?.addEventListener("click",()=>t7Do({a:"setup"}));bindLeave();

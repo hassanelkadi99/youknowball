@@ -2507,7 +2507,7 @@ function cuPeers(o){
  Object.keys(o).forEach(sid=>{
   const p=st.pl.find(x=>x[0]===sid);
   if(p){if(p[1]!==o[sid].name){p[1]=o[sid].name;changed=true}}
-  else if(st.pl.length<CUPMAX&&st.stage!=="over"){st.pl.push([sid,o[sid].name]);st.pts[sid]=0;changed=true}
+  else if(st.pl.length<CUPMAX&&st.stage!=="over"){st.pl.push([sid,o[sid].name]);st.pts[sid]=0;changed=true;cuTurnJoin(sid)}
  });
  Object.keys(o).forEach(sid=>{const a=o[sid].prog&&o[sid].prog.act;
   if(a&&typeof a==="object"&&+a.n>(CNET.lastAct[sid]|0)){CNET.lastAct[sid]=+a.n;if(a.mid===st.mid&&a.r===st.r&&(st.seq[st.r]&&st.seq[st.r].g==="ro"?cuRDApply(sid,a):cuTTApply(sid,a)))changed=true}});
@@ -2658,7 +2658,14 @@ function renderLC(full){
  $("cnext")?.addEventListener("click",()=>{if(last)st.stage="over";else{st.r++;st.closed=false;st.gain={}}cuLocal();cuWrite();renderLC(true)});
 }
 /* ---------- Top 10 in the Live Cup: one list, everyone takes turns ---------- */
-const TTSEC=[30,20,15];
+const TTSEC=[30,20,15],RDSEC=10;
+// host: someone joins while a turn round runs, they get a turn in it too
+function cuTurnJoin(sid){
+ const st=G.cu.st;if(!st||st.stage!=="play"||st.closed)return;
+ const tt=st.tt,rd=st.rd;
+ if(tt&&!tt.done&&tt.mid===st.mid&&tt.r===st.r&&!tt.ord.includes(sid)){tt.ord.push(sid);tt.lives[sid]=3}
+ if(rd&&!rd.done&&rd.mid===st.mid&&rd.r===st.r&&!rd.ord.includes(sid))rd.ord.push(sid);
+}
 function cuTTClean(t,ids){
  if(!t||typeof t!=="object")return null;
  const int=(v,lo,hi,d)=>{v=Math.floor(+v);return v>=lo&&v<=hi?v:d},li=int(t.li,0,TOP7.length-1,0),names=TOP7[li].l.map(e=>e[0]);
@@ -2673,7 +2680,7 @@ function cuTTEnsure(){
  const st=G.cu.st,it=st&&st.seq[st.r];
  if(!st||st.stage!=="play"||st.closed||!it||it.g!=="t7")return false;
  if(st.tt&&st.tt.mid===st.mid&&st.tt.r===st.r)return false;
- const on=st.pl.map(p=>p[0]).filter(x=>x===CNET.sid||CNET.peers[x]),k=on.length?st.r%on.length:0,ord=on.slice(k).concat(on.slice(0,k));
+ const on=st.pl.map(p=>p[0]),k=on.length?st.r%on.length:0,ord=on.slice(k).concat(on.slice(0,k));
  st.tt={mid:st.mid,r:st.r,li:it.i,ord,tn:0,found:[],lives:Object.fromEntries(ord.map(x=>[x,3])),end:Date.now()+CDMS+TTSEC[ilv(it)]*1000,msg:"",done:false};
  return true;
 }
@@ -2752,14 +2759,14 @@ function cuRDClean(t,ids){
  const int=(v,lo,hi,d)=>{v=Math.floor(+v);return v>=lo&&v<=hi?v:d};
  const ord=Array.isArray(t.ord)?t.ord.filter(x=>ids.includes(x)).slice(0,CUPMAX):[];if(!ord.length)return null;
  const out=Array.isArray(t.out)?t.out.filter(x=>ord.includes(x)):[];
- return {mid:String(t.mid||"").slice(0,12),r:int(t.r,0,9,0),club:cleanTxt(t.club,40),ord,tn:int(t.tn,0,ord.length-1,0),out:[...new Set(out)],links:int(t.links,0,999,0),t0:+t.t0||0,msg:String(t.msg||"").slice(0,90),done:!!t.done};
+ return {mid:String(t.mid||"").slice(0,12),r:int(t.r,0,9,0),club:cleanTxt(t.club,40),ord,tn:int(t.tn,0,ord.length-1,0),out:[...new Set(out)],links:int(t.links,0,999,0),t0:+t.t0||0,end:+t.end||0,msg:String(t.msg||"").slice(0,90),done:!!t.done};
 }
 function cuRDEnsure(){
  const st=G.cu.st,it=st&&st.seq[st.r];
  if(!st||st.stage!=="play"||st.closed||!it||it.g!=="ro")return false;
  if(st.rd&&st.rd.mid===st.mid&&st.rd.r===st.r)return false;
- const on=st.pl.map(p=>p[0]).filter(x=>x===CNET.sid||CNET.peers[x]),k=on.length?st.r%on.length:0,ord=on.slice(k).concat(on.slice(0,k));
- st.rd={mid:st.mid,r:st.r,club:roPool()[it.i],ord,tn:0,out:[],links:0,t0:Date.now()+CDMS,msg:"",done:false};
+ const on=st.pl.map(p=>p[0]),k=on.length?st.r%on.length:0,ord=on.slice(k).concat(on.slice(0,k)),t0=Date.now()+CDMS;
+ st.rd={mid:st.mid,r:st.r,club:roPool()[it.i],ord,tn:0,out:[],links:0,t0,end:t0+RDSEC*1000,msg:"",done:false};
  return true;
 }
 const cuRDAlive=rd=>rd.ord.filter(x=>!rd.out.includes(x)&&(x===CNET.sid||!!CNET.peers[x]));
@@ -2776,17 +2783,29 @@ function cuRDApply(sid,a){
  const nm=(st.pl.find(p=>p[0]===sid)||[0,"Player"])[1];
  if(a.a==="next"){rd.links++;rd.msg=`✅ ${nm} said one · link ${rd.links}`}
  else if(a.a==="give"){rd.out.push(sid);rd.msg=`✋ ${nm} gave up`}
+ else if(a.a==="time"){rd.out.push(sid);rd.msg=`⏱ ${nm} took more than ${RDSEC} s · out`}
  else return false;
  const alive=cuRDAlive(rd);
  if(alive.length<=1&&rd.ord.length>1){cuRDFinish();return true}
  if(!alive.length){cuRDFinish();return true}
  let n=rd.tn;for(let k=0;k<rd.ord.length;k++){n=(n+1)%rd.ord.length;if(alive.includes(rd.ord[n]))break}
- rd.tn=n;return true;
+ rd.tn=n;rd.end=Date.now()+RDSEC*1000;return true;
 }
 function cuRDSend(a){
  const st=G.cu.st;if(!st||!st.rd)return;
  if(CNET.host){if(cuRDApply(CNET.sid,{a})){cuWrite();renderLC(true)}return}
  G.cu.actN=(G.cu.actN|0)+1;G.cu.act={n:G.cu.actN,mid:st.mid,r:st.r,a};cuWrite();
+}
+let CURD=null;
+function cuRDTick(){
+ if(CURD)return;
+ CURD=setInterval(()=>{
+  const st=G&&G.cu&&G.cu.st,rd=st&&st.rd;
+  if(G.tab!=="lc"||!CNET||!st||st.stage!=="play"||st.closed||!rd||rd.done){clearInterval(CURD);CURD=null;return}
+  const left=Math.max(0,Math.ceil((rd.end-Date.now())/1000)),el=$("rdt");
+  if(el){el.textContent=Date.now()<rd.t0?"":`⏱ ${left} s`;el.classList.toggle("fxhot",left<=3)}
+  if(CNET.host&&rd.end&&Date.now()>rd.end+300){if(cuRDApply(rd.ord[rd.tn],{a:"time"})){cuWrite();renderLC(true)}}
+ },250);
 }
 function renderCuRD(st,host,gone){
  const rd=st.rd,me=CNET.sid;
@@ -2794,7 +2813,7 @@ function renderCuRD(st,host,gone){
  if(G.cu.rdSeen!==rd.mid+":"+rd.r){G.cu.rdSeen=rd.mid+":"+rd.r;if(Date.now()<rd.t0)fxCountdown("Rondo")}
  const name=x=>(st.pl.find(p=>p[0]===x)||[0,"?"])[1],cur=rd.ord[rd.tn],mine=cur===me&&!rd.out.includes(me);
  const board=`<div class="got">${rd.ord.map(x=>`<span style="${x===cur?"outline:2px solid var(--card)":""}${rd.out.includes(x)?";opacity:.45;text-decoration:line-through":""}">${esc(name(x))}${x===me?" (you)":""}</span>`).join("")}</div>`;
- $("view").innerHTML=bpv(gone+board+`<p class="msg" style="text-align:center">Say it out loud: a player of this club, then the next one says another club of that player, and so on. No player twice. Can't think of one? Give up. Last one standing wins.</p><div class="clubs"><div class="club">🏟️ ${esc(rd.club)}</div></div><p class="turn" style="text-align:center">Link ${rd.links} · <b>${esc(name(cur))}</b>${mine?", your turn!":" is answering…"}</p>`);
+ $("view").innerHTML=bpv(gone+board+`<p class="msg" style="text-align:center">Say it out loud: a player of this club, then the next one says another club of that player, and so on. No player twice. Can't think of one? Give up. 10 seconds per answer, too slow = out. Last one standing wins.</p><div class="clubs"><div class="club">🏟️ ${esc(rd.club)}</div></div><p class="turn" style="text-align:center">Link ${rd.links} · <b>${esc(name(cur))}</b>${mine?", your turn!":" is answering…"}</p><p class="rot" id="rdt"></p>`);
  if(mine){
   $("play").innerHTML=`<div class="two"><button class="go big" id="rdn" style="background:#2fbf5b;color:#fff">✅ Next</button><button class="go big" id="rdg" style="background:var(--red);color:#fff">✋ Give up</button></div><p class="msg" role="status">${esc(rd.msg)}</p><button class="skip" id="cleave">Leave</button>`;
   $("rdn").addEventListener("click",()=>cuRDSend("next"));
@@ -2804,6 +2823,7 @@ function renderCuRD(st,host,gone){
   $("cend")?.addEventListener("click",()=>{cuRDFinish();cuWrite();renderLC(true)});
  }
  $("cleave").addEventListener("click",cuLeave);
+ cuRDTick();
 }
 function cuStatus(){
  const st=G.cu.st;let n=0,of=0;

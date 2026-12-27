@@ -39,6 +39,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--card);outline-o
 .go,.skip{transition:transform .1s ease,filter .1s ease}.go:active,.skip:active{transform:scale(.96);filter:brightness(.95)}
 #fxcd{position:fixed;inset:0;z-index:98;display:flex;align-items:center;justify-content:center;background:#0b2b19;transition:opacity .25s}
 #fxcd.out{opacity:0}
+#fxdraw{position:fixed;inset:0;z-index:98;display:flex;align-items:center;justify-content:center;background:#0b2b19;transition:opacity .3s;padding:20px}
+#fxdraw.out{opacity:0}
+#fxdraw .dw{width:100%;max-width:380px;text-align:center;color:#f4f7f2}
+#fxdraw h3{margin:0 0 4px;font:400 54px/1 Anton,Impact,sans-serif;color:#ffd21f;letter-spacing:1px}
+#fxdraw p{margin:0 0 16px;font:700 14px/1.3 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;opacity:.8}
+#fxdraw .m{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;padding:12px;border-radius:14px;background:#ffffff14;font:700 18px/1.2 Inter,system-ui,sans-serif;opacity:0;transform:translateY(14px);transition:all .35s}
+#fxdraw .m.on{opacity:1;transform:none}
+#fxdraw .m small{display:block;font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:1px}
+#fxdraw .m i{font-style:normal;font:400 22px/1 Anton,Impact,sans-serif;color:#ffd21f}
+#fxdraw .m span{min-width:110px}
 #fxcd div{text-align:center;color:#f4f7f2}
 #fxcd p{margin:0 0 6px;font:700 18px/1.2 Inter,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;opacity:.85}
 #fxcd b{display:block;font:400 120px/1 Anton,Impact,sans-serif;color:#ffd21f}
@@ -758,6 +768,18 @@ function fxCountdown(label){
  setTimeout(step,700);
 }
 const CDMS=2600;
+// the draw: names spin like a slot machine, then each pairing lands
+const DRAWMS=5200;
+function fxDraw(rows,note){
+ const old=$("fxdraw");if(old)old.remove();
+ const o=document.createElement("div");o.id="fxdraw";
+ o.innerHTML=`<div class="dw"><h3>THE DRAW</h3><p>${esc(note||"")}</p>${rows.map(r=>`${r[2]?`<p style="margin:14px 0 0">${esc(r[2])}</p>`:""}<div class="m" style="margin-top:6px"><span data-n="${esc(r[0])}">?</span><i>VS</i><span data-n="${esc(r[1])}">?</span></div>`).join("")}</div>`;
+ document.body.appendChild(o);
+ const pool=[...new Set(rows.flatMap(r=>[r[0],r[1]]))],ms=[...o.querySelectorAll(".m")],per=Math.min(1100,(DRAWMS-1400)/Math.max(1,ms.length));
+ ms.forEach((m,k)=>setTimeout(()=>{m.classList.add("on");const sp=[...m.querySelectorAll("span")];let n=0;
+  const t=setInterval(()=>{sp.forEach(x=>x.textContent=pool[Math.floor(Math.random()*pool.length)]);if(++n>7){clearInterval(t);sp.forEach(x=>x.textContent=x.dataset.n);fxQ&&fxQ("good")}},70)},300+k*per));
+ setTimeout(()=>{o.classList.add("out");setTimeout(()=>o.remove(),300)},DRAWMS);
+}
 function fxConfetti(n){
  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  let c=$("fxc");if(!c){c=document.createElement("div");c.id="fxc";document.body.appendChild(c)}
@@ -770,7 +792,7 @@ function xLobbyBar(){
  const t=G.tab;if(SPLASH||!$("play")||$("lex"))return;
  let host,code,name,other;
  if((t==="ro"||t==="t7")&&XNET&&XNET.g===t){host=XNET.seat===0;code=XNET.code;name=XNET.name;other=G[t].names[1]}
- else if(t==="bp"&&NET){host=NET.seat===0;code=NET.code;name=G.bp.myName;other=G.bp.names[1]}
+ else if(t==="bp"&&NET&&!NET.cup){host=NET.seat===0;code=NET.code;name=G.bp.myName;other=G.bp.names[1]}
  else return;
  $("play").insertAdjacentHTML("beforeend",lobbyBtns(host));
  $("lex").addEventListener("click",()=>{if(t==="bp")leaveGame();else xLeave(t);G.tab="home";render();window.scrollTo(0,0)});
@@ -794,7 +816,7 @@ function render0(){
  if(INTRO.includes(t)&&!(G.go&&G.go[t])){$("how").hidden=true;renderIntro(t);return}
  $("tMP").setAttribute("aria-pressed",t==="mp");$("tMX").setAttribute("aria-pressed",t==="mx");$("tWA").setAttribute("aria-pressed",t==="wa");$("tCP").setAttribute("aria-pressed",t==="cp");$("tBP").setAttribute("aria-pressed",t==="bp");$("tHL").setAttribute("aria-pressed",t==="hl");
  lvSync(t);
- if(t==="mp")renderMP();else if(t==="mx")renderMX();else if(t==="wa")renderWA();else if(t==="bp")renderBP();else if(t==="hl")renderHL();else if(t==="du")renderDU(true);else if(t==="lc")renderLC(true);else if(t==="dc")renderDC();else if(t==="lb")renderLB();else if(t==="fs")renderSolo("fs");else if(t==="tr")renderSolo("tr");else if(t==="lg")renderLG();else if(t==="md")renderMD();else if(t==="em"||t==="sn"||t==="sw"||t==="n5")renderSolo(t);else if(t==="ro")renderRO();else if(t==="t7")renderT7();else renderCP();
+ if(t==="mp")renderMP();else if(t==="mx")renderMX();else if(t==="wa")renderWA();else if(t==="bp"){renderBP();cuBPDecor()}else if(t==="hl")renderHL();else if(t==="du")renderDU(true);else if(t==="lc")renderLC(true);else if(t==="dc")renderDC();else if(t==="lb")renderLB();else if(t==="fs")renderSolo("fs");else if(t==="tr")renderSolo("tr");else if(t==="lg")renderLG();else if(t==="md")renderMD();else if(t==="em"||t==="sn"||t==="sw"||t==="n5")renderSolo(t);else if(t==="ro")renderRO();else if(t==="t7")renderT7();else renderCP();
  if(["mx","wa","cp","tr","fs","hl","em","sn","sw"].includes(t))onlineLink(t);
 }
 
@@ -1414,6 +1436,7 @@ const can=w=>me()===null||me()===w;
 const cleanName=x=>String(x||"").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g,"").trim().slice(0,16);
 const rid=n=>Array.from({length:n},()=>"abcdefghjkmnpqrstuvwxyz23456789"[Math.floor(Math.random()*31)]).join("");
 function act(o){
+ if(NET&&NET.seat===2)return;
  if(NET&&NET.seat===1){
   if(!NET.partner)return;
   NET.n++;NET.acts=[...NET.acts,{...o,n:NET.n}].slice(-20);pres({acts:NET.acts});return;
@@ -1446,7 +1469,7 @@ function apply(o,seat){
  if(S.stage==="prove"&&S.got.filter(g=>g.ok===true).length>=S.bid)finishProve();
  changed();
 }
-function changed(){if(NET&&NET.seat===0)publish();render()}
+function changed(){if(NET&&NET.seat===0)publish();if(NET&&NET.cup&&NET.seat===0&&G.bp.stage==="result"&&G.bp.round>=1&&!NET.rep){NET.rep=1;cuBPReport(NET.cup.m,G.bp.score[0]>G.bp.score[1]?0:1)}render()}
 function bpRound(){
  const S=G.bp;S.round++;
  if(S.cat===-1){
@@ -1515,9 +1538,9 @@ function loadFirebase(){
 }
 function fbAttach(){
  fbDetach();
- const room=FB.ref("rooms/"+NET.code),mine=room.child(NET.seat===0?"host":"guest"),theirs=room.child(NET.seat===0?"guest":"host");
+ const room=FB.ref("rooms/"+NET.code),mine=NET.seat===2?null:room.child(NET.seat===0?"host":"guest"),theirs=room.child(NET.seat===0?"guest":"host");
  FBREF={mine,theirs};
- mine.onDisconnect().remove();
+ if(mine)mine.onDisconnect().remove();
  // keep the same parsed object while the text is unchanged, so "new state?" checks stay cheap
  let stStr=null,stObj=null,acStr=null,acObj=null;
  theirs.on("value",snap=>{
@@ -1531,7 +1554,7 @@ function fbAttach(){
  },()=>{});
 }
 function fbDetach(){
- if(FBREF){FBREF.theirs.off();FBREF.mine.onDisconnect().cancel();FBREF.mine.remove().catch(()=>{});FBREF=null}
+ if(FBREF){FBREF.theirs.off();if(FBREF.mine){FBREF.mine.onDisconnect().cancel();FBREF.mine.remove().catch(()=>{})}FBREF=null}
  FBPEER=null;FBPRES={};
 }
 function fbWrite(patch){
@@ -1541,7 +1564,7 @@ function fbWrite(patch){
  FBREF.mine.set(o).catch(()=>{});
 }
 function pres(patch){
- if(!NET)return;
+ if(!NET||NET.seat===2)return;
  if(FB&&FBREF){fbWrite(patch);return}
  if(!ROOM)return;
  ROOM.presence({g:"bp",code:NET.code,seat:NET.seat,sid:NET.sid,name:G.bp.myName||"",...patch}).catch(()=>{});
@@ -1565,7 +1588,7 @@ function joinGame(name,code){
 }
 function leaveGame(){
  if(FB&&FBREF)fbDetach();
- else if(ROOM)ROOM.presence({g:null,code:null,seat:null,sid:null,name:null,st:null,acts:null}).catch(()=>{});
+ else if(ROOM&&NET&&NET.seat!==2)ROOM.presence({g:null,code:null,seat:null,sid:null,name:null,st:null,acts:null}).catch(()=>{});
  const name=G.bp.myName;NET=null;G.bp=freshBP();G.bp.view="online";G.bp.myName=name;render();
 }
 function onRoom(){
@@ -1579,6 +1602,7 @@ function onRoom(){
   const sid=String(gp.presence.sid||"");if(NET.gsid!==sid){NET.gsid=sid;NET.lastN=0}
   const acts=Array.isArray(gp.presence.acts)?gp.presence.acts.slice(-20):[];
   for(const a of acts){if(a&&typeof a==="object"&&(a.n|0)>NET.lastN){NET.lastN=a.n|0;apply(a,1);dirty=false}}
+  if(NET.auto&&NET.partner&&S.stage==="setup"){NET.auto=false;S.on=true;apply({a:"start"},0);return}
   if(dirty){publish();render()}
  }else{
   const hp=ps.find(p=>p.presence.seat===0)||null,had=!!NET.partner;NET.partner=hp;
@@ -1713,7 +1737,7 @@ const HOWTO={
  lb:"Points come from the Daily Cup, where everyone gets the same puzzles. <b>Today</b> is today's cup, <b>Week</b> adds up the last 7 days, <b>All time</b> adds up every cup. Same points? Fewer cups played wins, then the faster time.",
  md:"Every weekend from Friday 18:00 to Sunday 23:59 (Berlin time). Play up to 20 duels of 3 puzzles, whenever you like. Everyone gets the same puzzles in each duel, and you are matched with the player who played it just before you. Win more rounds than your opponent: win 3 points, draw 1. Live events at fixed times give one extra duel worth double. To qualify, solve 3 puzzles in a row, each from a different game. One miss and the attempt is over. You get 3 attempts per Matchday, and you can qualify from Monday. Ranks: Bronze 9, Silver 18, Gold 30, Elite 45 points.",
  dc:"Five puzzles, the same for everyone today. One try, up to 100 points each. Ties are split by total time.",
- lc:"Up to 8 friends with one code. Everyone gets the same puzzle at the same time: the best gets 10 points, then 8, 6, 5, 4, 3, 2, 1. Not solved: 0. Top 10 and Rondo are played in turns: everyone sees the same screen and plays one after another.",
+ lc:"Up to 8 friends with one code. Everyone gets the same puzzle at the same time: the best gets 10 points, then 8, 6, 5, 4, 3, 2, 1. Not solved: 0. Top 10 and Rondo are played in turns: everyone sees the same screen and plays one after another. Bid &amp; Prove starts with a draw: with 3 players everyone plays everyone once, otherwise drawn pairs play 1 v 1 at the same time. Every match won counts.",
  du:"Pick any game and play 1 v 1 against a friend with a code. Same puzzle for both: fewer clues wins, then the faster one. Bid &amp; Prove, Rondo and Top 10 also work here.",
  mx:"A line-up with players missing. Name them before your lives or the time run out. In <b>Flags</b> you only see each player's flag: name the club in 3 tries, with a clue after each miss.",
  wa:"Five clues, from hard to easy: players I played with (club or country), an achievement, a fun fact, an easier fact and the giveaway. One more clue after every miss. The fewer clues you need, the better. Watch the clock.",
@@ -1727,7 +1751,7 @@ const HOWTO={
  sn:"Guess the shirt number a player is best known for at that club. Higher or lower after each try.",
  em:"The emojis stand for a club, a country, a player or a manager. Three tries."
 };
-const GNAME={n5:"Name 5",tr:"Forgotten Transfers",fs:"Final Score",mf:"Missing XI · Flags",sw:"Swipe It",mp:"Mystery Player",wa:"Who Am I?",cp:"Career Path",mx:"Missing XI",hl:"Higher or Lower",t7:"Top 10",ro:"Rondo",em:"Emoji Riddles",sn:"Shirt Numbers"};
+const GNAME={n5:"Name 5",tr:"Forgotten Transfers",fs:"Final Score",mf:"Missing XI · Flags",sw:"Swipe It",mp:"Mystery Player",wa:"Who Am I?",cp:"Career Path",mx:"Missing XI",hl:"Higher or Lower",bp:"Bid & Prove",t7:"Top 10",ro:"Rondo",em:"Emoji Riddles",sn:"Shirt Numbers"};
 const FS=[["Brazil", "Germany", 1, 7, "World Cup semi-final", "8 Jul 2014", "", 0], ["Argentina", "France", 3, 3, "World Cup final", "18 Dec 2022", "after extra time · Argentina won 4–2 on penalties", 0], ["France", "Croatia", 4, 2, "World Cup final", "15 Jul 2018", "", 0], ["Spain", "Netherlands", 1, 0, "World Cup final", "11 Jul 2010", "after extra time", 0], ["Germany", "Argentina", 1, 0, "World Cup final", "13 Jul 2014", "after extra time", 0], ["Italy", "France", 1, 1, "World Cup final", "9 Jul 2006", "after extra time · Italy won 5–3 on penalties", 0], ["Spain", "Netherlands", 1, 5, "World Cup group stage", "13 Jun 2014", "", 0], ["Argentina", "Saudi Arabia", 1, 2, "World Cup group stage", "22 Nov 2022", "", 0], ["Manchester United", "Arsenal", 8, 2, "Premier League", "28 Aug 2011", "", 0], ["Manchester United", "Manchester City", 1, 6, "Premier League", "23 Oct 2011", "", 0], ["Manchester City", "QPR", 3, 2, "Premier League", "13 May 2012", "Agüero's title winner", 0], ["Liverpool", "Barcelona", 4, 0, "Champions League semi-final, 2nd leg", "7 May 2019", "", 0], ["Barcelona", "PSG", 6, 1, "Champions League round of 16, 2nd leg", "8 Mar 2017", "", 0], ["Barcelona", "Bayern Munich", 2, 8, "Champions League quarter-final", "14 Aug 2020", "", 0], ["Real Madrid", "Barcelona", 2, 6, "La Liga", "2 May 2009", "", 0], ["Barcelona", "Real Madrid", 5, 0, "La Liga", "29 Nov 2010", "", 0], ["Liverpool", "Manchester United", 7, 0, "Premier League", "5 Mar 2023", "", 0], ["Southampton", "Leicester City", 0, 9, "Premier League", "25 Oct 2019", "", 0], ["Manchester United", "Southampton", 9, 0, "Premier League", "2 Feb 2021", "", 0], ["Liverpool", "Bournemouth", 9, 0, "Premier League", "27 Aug 2022", "", 0], ["PSG", "Inter", 5, 0, "Champions League final", "31 May 2025", "", 0], ["Real Madrid", "Atlético Madrid", 4, 1, "Champions League final", "24 May 2014", "after extra time", 0], ["Liverpool", "Tottenham", 2, 0, "Champions League final", "1 Jun 2019", "", 0], ["Real Madrid", "Liverpool", 3, 1, "Champions League final", "26 May 2018", "", 0], ["Chelsea", "Bayern Munich", 1, 1, "Champions League final", "19 May 2012", "after extra time · Chelsea won 4–3 on penalties", 0], ["Manchester United", "Chelsea", 1, 1, "Champions League final", "21 May 2008", "after extra time · United won 6–5 on penalties", 0], ["Barcelona", "Manchester United", 3, 1, "Champions League final", "28 May 2011", "", 0], ["Manchester City", "Inter", 1, 0, "Champions League final", "10 Jun 2023", "", 0], ["Germany", "England", 4, 1, "World Cup round of 16", "27 Jun 2010", "", 0], ["Liverpool", "Arsenal", 4, 4, "Premier League", "21 Apr 2009", "", 1], ["Tottenham", "Wigan Athletic", 9, 1, "Premier League", "22 Nov 2009", "", 1], ["Chelsea", "Wigan Athletic", 8, 0, "Premier League", "9 May 2010", "", 1], ["Aston Villa", "Liverpool", 7, 2, "Premier League", "4 Oct 2020", "", 1], ["Manchester United", "Liverpool", 0, 5, "Premier League", "24 Oct 2021", "", 1], ["Newcastle United", "Arsenal", 4, 4, "Premier League", "5 Feb 2011", "Newcastle came back from 4–0 down", 1], ["Chelsea", "Arsenal", 6, 0, "Premier League", "22 Mar 2014", "Wenger's 1000th game", 1], ["Manchester City", "Manchester United", 6, 3, "Premier League", "2 Oct 2022", "", 1], ["West Brom", "Manchester United", 5, 5, "Premier League", "19 May 2013", "Ferguson's last game", 1], ["Leicester City", "Manchester United", 5, 3, "Premier League", "21 Sep 2014", "", 1], ["Liverpool", "Manchester City", 4, 3, "Premier League", "14 Jan 2018", "", 1], ["Manchester City", "Tottenham", 4, 3, "Champions League quarter-final, 2nd leg", "17 Apr 2019", "Spurs went through on away goals", 1], ["Ajax", "Tottenham", 2, 3, "Champions League semi-final, 2nd leg", "8 May 2019", "", 1], ["Liverpool", "Borussia Dortmund", 4, 3, "Europa League quarter-final, 2nd leg", "14 Apr 2016", "", 1], ["Manchester United", "Roma", 7, 1, "Champions League quarter-final, 2nd leg", "10 Apr 2007", "", 1], ["Real Madrid", "Barcelona", 0, 4, "La Liga", "21 Nov 2015", "", 1], ["Real Madrid", "Barcelona", 2, 3, "La Liga", "23 Apr 2017", "Messi's 92nd-minute winner", 1], ["Barcelona", "Real Madrid", 5, 1, "La Liga", "28 Oct 2018", "", 1], ["Real Madrid", "Barcelona", 0, 4, "La Liga", "26 Oct 2024", "", 1], ["Real Madrid", "Granada", 9, 1, "La Liga", "5 Apr 2015", "Ronaldo scored five", 1], ["Barcelona", "Atlético Madrid", 1, 1, "La Liga", "17 May 2014", "Atlético won the title on the last day", 1], ["Spain", "Costa Rica", 7, 0, "World Cup group stage", "23 Nov 2022", "", 1], ["England", "Panama", 6, 1, "World Cup group stage", "24 Jun 2018", "", 1], ["Portugal", "Spain", 3, 3, "World Cup group stage", "15 Jun 2018", "", 1], ["South Korea", "Germany", 2, 0, "World Cup group stage", "27 Jun 2018", "", 1], ["Netherlands", "Brazil", 2, 1, "World Cup quarter-final", "2 Jul 2010", "", 1], ["Argentina", "Germany", 0, 4, "World Cup quarter-final", "3 Jul 2010", "", 1], ["Morocco", "Portugal", 1, 0, "World Cup quarter-final", "10 Dec 2022", "", 1], ["Portugal", "Switzerland", 6, 1, "World Cup round of 16", "6 Dec 2022", "", 1], ["France", "Argentina", 4, 3, "World Cup round of 16", "30 Jun 2018", "", 1], ["Argentina", "Croatia", 3, 0, "World Cup semi-final", "13 Dec 2022", "", 1], ["Real Madrid", "Manchester City", 3, 1, "Champions League semi-final, 2nd leg", "4 May 2022", "after extra time", 1], ["Bayern Munich", "Borussia Dortmund", 2, 1, "Champions League final", "25 May 2013", "", 1], ["Inter", "Bayern Munich", 2, 0, "Champions League final", "22 May 2010", "", 1], ["Barcelona", "Juventus", 3, 1, "Champions League final", "6 Jun 2015", "", 1], ["Middlesbrough", "Manchester City", 8, 1, "Premier League", "11 May 2008", "", 2], ["Portsmouth", "Reading", 7, 4, "Premier League", "29 Sep 2007", "", 2], ["Arsenal", "Tottenham", 5, 2, "Premier League", "17 Nov 2012", "", 2], ["Argentina", "Croatia", 0, 3, "World Cup group stage", "21 Jun 2018", "", 2], ["Argentina", "Serbia and Montenegro", 6, 0, "World Cup group stage", "16 Jun 2006", "", 2], ["Uruguay", "Ghana", 1, 1, "World Cup quarter-final", "2 Jul 2010", "after extra time · Uruguay won 4–2 on penalties", 2], ["Germany", "Japan", 1, 2, "World Cup group stage", "23 Nov 2022", "", 2], ["Japan", "Spain", 2, 1, "World Cup group stage", "1 Dec 2022", "", 2], ["Cameroon", "Brazil", 1, 0, "World Cup group stage", "2 Dec 2022", "", 2], ["Belgium", "Japan", 3, 2, "World Cup round of 16", "2 Jul 2018", "", 2], ["Bayern Munich", "PSG", 1, 0, "Champions League final", "23 Aug 2020", "", 2], ["Real Madrid", "Juventus", 4, 1, "Champions League final", "3 Jun 2017", "", 2], ["Real Madrid", "Borussia Dortmund", 2, 0, "Champions League final", "1 Jun 2024", "", 2], ["Real Madrid", "Liverpool", 1, 0, "Champions League final", "28 May 2022", "", 2], ["Chelsea", "Manchester City", 1, 0, "Champions League final", "29 May 2021", "", 2], ["Barcelona", "Manchester United", 2, 0, "Champions League final", "27 May 2009", "", 2], ["Real Madrid", "Atlético Madrid", 1, 1, "Champions League final", "28 May 2016", "after extra time · Real won 5–3 on penalties", 2], ["Swansea City", "Bradford City", 5, 0, "League Cup final", "24 Feb 2013", "", 2], ["Wigan Athletic", "Manchester City", 1, 0, "FA Cup final", "11 May 2013", "", 2], ["Manchester City", "Watford", 6, 0, "FA Cup final", "18 May 2019", "", 2], ["Crystal Palace", "Manchester City", 1, 0, "FA Cup final", "17 May 2025", "", 2], ["Arsenal", "Hull City", 3, 2, "FA Cup final", "17 May 2014", "after extra time", 2], ["Atlético Madrid", "Fulham", 2, 1, "Europa League final", "12 May 2010", "after extra time", 2], ["Chelsea", "Arsenal", 4, 1, "Europa League final", "29 May 2019", "", 2], ["Fiorentina", "West Ham United", 1, 2, "Conference League final", "7 Jun 2023", "", 2], ["Tottenham", "Manchester United", 1, 0, "Europa League final", "21 May 2025", "", 2], ["Newcastle United", "Liverpool", 2, 1, "League Cup final", "16 Mar 2025", "", 2], ["Manchester United", "Southampton", 3, 2, "League Cup final", "26 Feb 2017", "", 2], ["Middlesbrough", "Sevilla", 0, 4, "UEFA Cup final", "10 May 2006", "", 2], ["Birmingham City", "Arsenal", 2, 1, "League Cup final", "27 Feb 2011", "", 2], ["Borussia Dortmund", "Juventus", 3, 1, "Champions League final", "28 May 1997", "", 1], ["Manchester United", "Bayern Munich", 2, 1, "Champions League final", "26 May 1999", "", 0], ["Juventus", "Milan", 0, 0, "Champions League final", "28 May 2003", "after extra time · Milan won 3–2 on penalties", 1], ["Monaco", "Porto", 0, 3, "Champions League final", "26 May 2004", "", 1], ["Barcelona", "Arsenal", 2, 1, "Champions League final", "17 May 2006", "", 0], ["PSG", "Arsenal", 1, 1, "Champions League final", "30 May 2026", "after extra time · PSG won 4–3 on penalties", 0], ["Celtic", "Porto", 2, 3, "UEFA Cup final", "21 May 2003", "after extra time", 2], ["Valencia", "Marseille", 2, 0, "UEFA Cup final", "19 May 2004", "", 2], ["Sporting CP", "CSKA Moscow", 1, 3, "UEFA Cup final", "18 May 2005", "", 2], ["Shakhtar Donetsk", "Werder Bremen", 2, 1, "UEFA Cup final", "20 May 2009", "after extra time", 2], ["Porto", "Braga", 1, 0, "Europa League final", "18 May 2011", "", 2], ["Atlético Madrid", "Athletic Bilbao", 3, 0, "Europa League final", "9 May 2012", "", 1], ["Sevilla", "Benfica", 0, 0, "Europa League final", "14 May 2014", "after extra time · Sevilla won 4–2 on penalties", 2], ["Sevilla", "Inter", 3, 2, "Europa League final", "21 Aug 2020", "", 1], ["Atalanta", "Bayer Leverkusen", 3, 0, "Europa League final", "22 May 2024", "", 1], ["France", "Brazil", 3, 0, "World Cup final", "12 Jul 1998", "", 0], ["Brazil", "Germany", 2, 0, "World Cup final", "30 Jun 2002", "", 0], ["Spain", "Argentina", 1, 0, "World Cup final", "19 Jul 2026", "after extra time", 0], ["Portugal", "Greece", 0, 1, "EURO 2004 final", "4 Jul 2004", "", 0], ["Egypt", "Ivory Coast", 0, 0, "Africa Cup of Nations final", "10 Feb 2006", "after extra time · Egypt won 4–2 on penalties", 1], ["Egypt", "Ghana", 1, 0, "Africa Cup of Nations final", "31 Jan 2010", "", 1], ["Senegal", "Egypt", 0, 0, "Africa Cup of Nations final", "6 Feb 2022", "after extra time · Senegal won 4–2 on penalties", 1], ["Ivory Coast", "Nigeria", 2, 1, "Africa Cup of Nations final", "11 Feb 2024", "", 1]];
 const fsList=lv=>FS.filter(x=>lv===0?x[7]===0:lv===1?x[7]<2:x[7]>0);
 const FSTRIES=[5,4,3];
@@ -1737,7 +1761,7 @@ const trPool=lv=>{const out=[];TR.forEach((x,i)=>{if(lv===2?x.d>0:lv===1?x.d<2:x
 const HG={wa:()=>T,tr:()=>TR};
 const RGAMES=["wa","cp","tr","mx","mf","fs","em","sn","sw","n5"];
 // Live Cup also plays Top 10 (in turns) and Rondo (solo); not in Daily Cup or Matchday
-const CUGAMES=[...RGAMES,"t7","ro"];
+const CUGAMES=[...RGAMES,"t7","ro"],CUSEL=[...CUGAMES,"bp"];
 // a seeded random source, so the Daily Cup is the same for everyone
 const seeded=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* ---------- Name 5: name any 5 from a list, against the clock ---------- */
@@ -1899,6 +1923,7 @@ const xrAnswer=it=>it.g==="t7"?TOP7[it.i].l.map(([n,r,v])=>`${r}. ${n} (${t10v(T
 let XICAP=0;
 function rItem(g,rand,lv=1,sec){
  const pick=(n,key,map)=>rand?Math.floor(rand()*n):rnd(n,-1,key,map);
+ if(g==="bp")return {g,lv,i:0};
  if(g==="t7")return {g,lv,i:pick(TOP7.length,"r-t7",v=>"t7:"+v)};
  if(g==="ro")return {g,lv,i:pick(roPool().length,"r-ro",v=>"ro:"+v)};
  if(g==="n5"){const pool=n5Pool(lv).filter(i=>!(rand&&XICAP)||i<28);return {g,lv,i:pool[pick(pool.length,"r-n5"+lv,k=>"n5:"+pool[k])]}}
@@ -1922,6 +1947,7 @@ function rItem(g,rand,lv=1,sec){
 // is a round item valid? (items can come from another phone)
 function rValid(x){
  if(x&&x.g==="n5"){const i=Number.isInteger(+x.i)?+x.i:-1,lv=[0,1,2].includes(x.lv)?x.lv:1;return i>=0&&i<N5.length?{g:"n5",lv,i}:null}
+ if(x&&x.g==="bp")return {g:"bp",lv:[0,1,2].includes(x.lv)?x.lv:1,i:0};
  if(x&&(x.g==="t7"||x.g==="ro")){const i=Number.isInteger(+x.i)?+x.i:-1,lv=[0,1,2].includes(x.lv)?x.lv:1;return i>=0&&i<(x.g==="t7"?TOP7.length:roPool().length)?{g:x.g,lv,i}:null}
  if(!x||!RGAMES.includes(x.g))return null;
  const int=v=>Number.isInteger(+v)?+v:-1,lv=[0,1,2].includes(x.lv)?x.lv:1;
@@ -2510,15 +2536,16 @@ function cuPeers(o){
   else if(st.pl.length<CUPMAX&&st.stage!=="over"){st.pl.push([sid,o[sid].name]);st.pts[sid]=0;changed=true;cuTurnJoin(sid)}
  });
  Object.keys(o).forEach(sid=>{const a=o[sid].prog&&o[sid].prog.act;
-  if(a&&typeof a==="object"&&+a.n>(CNET.lastAct[sid]|0)){CNET.lastAct[sid]=+a.n;if(a.mid===st.mid&&a.r===st.r&&(st.seq[st.r]&&st.seq[st.r].g==="ro"?cuRDApply(sid,a):cuTTApply(sid,a)))changed=true}});
+  if(a&&typeof a==="object"&&+a.n>(CNET.lastAct[sid]|0)){CNET.lastAct[sid]=+a.n;if(a.mid===st.mid&&a.r===st.r&&(st.seq[st.r]&&st.seq[st.r].g==="ro"?cuRDApply(sid,a):st.seq[st.r]&&st.seq[st.r].g==="bp"?cuBPApply(sid,a):cuTTApply(sid,a)))changed=true}});
  if(cuCheck()||changed)cuWrite();
+ cuBPSync();
  if(G.tab==="lc")renderLC(false);
 }
 // guest: the host's cup changed
 function cuHost(st){
  if(!CNET||CNET.host)return;
  const had=!!CNET.hostSt;CNET.hostSt=st;
- if(st&&st!==CNET.last){CNET.last=st;cuAdopt(st)}
+ if(st&&st!==CNET.last){CNET.last=st;cuAdopt(st);cuBPSync()}
  if(G.tab==="lc")renderLC(had!==!!st);
 }
 function cuAdopt(st){
@@ -2530,8 +2557,8 @@ function cuAdopt(st){
  const ids=pl.map(p=>p[0]),num=v=>Math.max(0,Math.min(999,Math.floor(+v)||0));
  const res=Array.isArray(st.res)?st.res.slice(0,10).map(r=>{if(!r||typeof r!=="object")return null;const o={};ids.forEach(id=>{if(r[id])o[id]=cleanRes(r[id])});return o}):[];
  const pts={},gain={};ids.forEach(id=>{pts[id]=num(st.pts&&st.pts[id]);gain[id]=num(st.gain&&st.gain[id])});
- G.cu.st={stage:["lobby","play","over"].includes(st.stage)?st.stage:"lobby",game:CUGAMES.includes(st.game)||st.game==="mix"?st.game:"mix",
-  mid:String(st.mid||"").slice(0,12),seq,r:int(st.r,0,Math.max(0,seq.length-1),0),pl,res,pts,gain,closed:!!st.closed,tot:cuTotClean(st.tot),cups:int(st.cups,0,999,0),tt:cuTTClean(st.tt,ids),rd:cuRDClean(st.rd,ids)};
+ G.cu.st={stage:["lobby","play","over"].includes(st.stage)?st.stage:"lobby",game:CUSEL.includes(st.game)||st.game==="mix"?st.game:"mix",
+  mid:String(st.mid||"").slice(0,12),seq,r:int(st.r,0,Math.max(0,seq.length-1),0),pl,res,pts,gain,closed:!!st.closed,tot:cuTotClean(st.tot),cups:int(st.cups,0,999,0),tt:cuTTClean(st.tt,ids),rd:cuRDClean(st.rd,ids),bpm:cuBPClean(st.bpm,ids)};
 }
 // lobby totals over every cup played with the same code: {id:[name, points, cups]}
 function cuTotClean(t){const o={};if(t&&typeof t==="object")Object.keys(t).slice(0,40).forEach(id=>{const v=t[id];if(Array.isArray(v))o[String(id).slice(0,12)]=[cleanName(v[0])||"Player",Math.max(0,Math.min(99999,Math.floor(+v[1])||0)),Math.max(0,Math.min(999,Math.floor(+v[2])||0))]});return o}
@@ -2608,7 +2635,7 @@ function renderLC(full){
   if(host){
    $("sub").innerHTML="Live Cup. Send your friends this code:";
    $("view").innerHTML=bpv(`<div class="code">${esc(CNET.code.toUpperCase())}</div><p class="turn">${st.pl.length} of ${CUPMAX} players</p>${list}${cuTotHTML(st,false)}
-    <div class="sel"><label>Game<select id="cg"><option value="mix">Mix of all games</option><optgroup label="Everyone takes turns"><option value="t7" ${S.game==="t7"?"selected":""}>Top 10 · take turns</option><option value="ro" ${S.game==="ro"?"selected":""}>Rondo · take turns, say it out loud</option></optgroup><optgroup label="Same puzzle for all at once">${RGAMES.map(g=>`<option value="${g}" ${S.game===g?"selected":""}>${GNAME[g]}</option>`).join("")}</optgroup></select></label>
+    <div class="sel"><label>Game<select id="cg"><option value="mix">Mix of all games</option><optgroup label="Everyone takes turns"><option value="t7" ${S.game==="t7"?"selected":""}>Top 10 · take turns</option><option value="ro" ${S.game==="ro"?"selected":""}>Rondo · take turns, say it out loud</option>${FB&&!ROOM?`<option value="bp" ${S.game==="bp"?"selected":""}>Bid &amp; Prove · 1 v 1 matches, drawn</option>`:""}</optgroup><optgroup label="Same puzzle for all at once">${RGAMES.map(g=>`<option value="${g}" ${S.game===g?"selected":""}>${GNAME[g]}</option>`).join("")}</optgroup></select></label>
     <label>Rounds<select id="cr">${[3,5,7,10].map(n=>`<option value="${n}" ${S.rounds===n?"selected":""}>${n} rounds</option>`).join("")}</select></label><label>Level<select id="cl">${LVN.map((n,i)=>`<option value="${i}" ${(S.lv??1)===i?"selected":""}>${n}</option>`).join("")}</select></label></div>`);
    if(S.game==="mix")$("cg").value="mix";
    $("cg").addEventListener("change",e=>{S.game=e.target.value});$("cr").addEventListener("change",e=>{S.rounds=+e.target.value});$("cl").addEventListener("change",e=>{S.lv=+e.target.value});
@@ -2640,6 +2667,7 @@ function renderLC(full){
  $("sub").innerHTML=`<span id="custat">${cuStatus()}</span>`;
  if(it.g==="t7"&&!st.closed){if(host&&cuTTEnsure())cuWrite();renderCuTT(st,host,gone);return}
  if(it.g==="ro"&&!st.closed){if(host&&cuRDEnsure())cuWrite();renderCuRD(st,host,gone);return}
+ if(it.g==="bp"&&!st.closed){if(host&&cuBPEnsure())cuWrite();renderCuBP(st,host,gone);return}
  if(!st.closed&&!L.done){
   $("view").innerHTML=bpv(gone)+`<div id="cuz" data-k="${st.mid}-${st.r}">${rView(it,L)}</div>`;
   $("play").innerHTML=rControls(it,L);
@@ -2825,10 +2853,108 @@ function renderCuRD(st,host,gone){
  $("cleave").addEventListener("click",cuLeave);
  cuRDTick();
 }
+/* ---------- Bid & Prove in the Live Cup: drawn 1 v 1 matches ----------
+   3 players: everyone plays everyone once, one match after the other (the third one watches).
+   2, 4, 6, 8: drawn pairs play at the same time. 5 or 7: drawn pairs, one sits out.
+   A match is one Bid & Prove round on its own room code; the match host reports the winner. */
+function cuBPClean(t,ids){
+ if(!t||typeof t!=="object")return null;
+ const int=(v,lo,hi,d)=>{v=Math.floor(+v);return v>=lo&&v<=hi?v:d};
+ const ms=Array.isArray(t.ms)?t.ms.slice(0,12).filter(m=>m&&ids.includes(m.a)&&ids.includes(m.b)&&/^[a-z0-9]{4}$/.test(m.code)).map(m=>({a:m.a,b:m.b,code:m.code,win:ids.includes(m.win)?m.win:m.win==="-"?"-":null})):[];
+ if(!ms.length)return null;
+ return {mid:String(t.mid||"").slice(0,12),r:int(t.r,0,9,0),seq:!!t.seq,ms,bye:ids.includes(t.bye)?t.bye:null,t0:+t.t0||0,done:!!t.done};
+}
+function cuBPEnsure(){
+ const st=G.cu.st,it=st&&st.seq[st.r];
+ if(!st||st.stage!=="play"||st.closed||!it||it.g!=="bp")return false;
+ if(st.bpm&&st.bpm.mid===st.mid&&st.bpm.r===st.r)return false;
+ const ids=st.pl.map(p=>p[0]),o=shuffled(ids.length).map(k=>ids[k]),ms=[];let bye=null,seq=false;
+ if(o.length===3){seq=true;[[0,1],[1,2],[2,0]].forEach(([x,y])=>ms.push({a:o[x],b:o[y]}))}
+ else{if(o.length%2)bye=o.pop();for(let k=0;k+1<o.length;k+=2)ms.push({a:o[k],b:o[k+1]})}
+ ms.forEach(m=>{m.code=rid(4);m.win=null});
+ st.bpm={mid:st.mid,r:st.r,seq,ms,bye,t0:Date.now()+DRAWMS+400,done:false};
+ return true;
+}
+// matches being played right now
+const cuBPActive=bpm=>{if(!bpm||bpm.done)return [];const open=bpm.ms.map((m,i)=>m.win?-1:i).filter(i=>i>=0);return bpm.seq?open.slice(0,1):open};
+function cuBPFinish(){
+ const st=G.cu.st,bpm=st.bpm;if(!bpm||bpm.done)return;
+ bpm.done=true;const res={};
+ st.pl.forEach(p=>{const x=p[0],w=bpm.ms.filter(m=>m.win===x).length,pl=bpm.ms.filter(m=>m.a===x||m.b===x).length;
+  res[x]={fail:!w,cost:10-w,time:0,label:pl?`${w} of ${pl} match${pl>1?"es":""} won`:"Sat out"}});
+ st.res[st.r]=res;cuCloseRound();
+}
+function cuBPApply(sid,a){
+ const st=G.cu.st,bpm=st&&st.bpm;
+ if(!bpm||bpm.done||st.closed||bpm.mid!==st.mid||bpm.r!==st.r||a.a!=="bpres")return false;
+ const m=bpm.ms[a.m|0];if(!m||m.win||m.a!==sid||!cuBPActive(bpm).includes(a.m|0))return false;
+ m.win=(a.w|0)===1?m.b:m.a;
+ if(!cuBPActive(bpm).length)cuBPFinish();
+ return true;
+}
+function cuBPReport(m,w){
+ if(!CNET||!G.cu||!G.cu.st)return;const st=G.cu.st;
+ if(CNET.host){if(cuBPApply(CNET.sid,{a:"bpres",m,w})){cuWrite();cuBPSync()}return}
+ G.cu.actN=(G.cu.actN|0)+1;G.cu.act={n:G.cu.actN,mid:st.mid,r:st.r,a:"bpres",m,w};cuWrite();
+}
+// go into my match, watch one, or come back to the cup when it's over
+let CUBPT=null;
+function cuBPSync(){
+ if(!CNET||!G.cu)return;
+ const st=G.cu.st,bpm=st&&st.bpm,me=CNET.sid,ok=st&&st.stage==="play"&&!st.closed&&st.seq[st.r]&&st.seq[st.r].g==="bp"&&bpm&&bpm.mid===st.mid&&bpm.r===st.r;
+ const back=()=>{if(NET&&NET.cup){leaveGame();G.tab="lc";render()}};
+ if(NET&&NET.cup){
+  const m=ok&&bpm.ms[NET.cup.m];
+  if(!m||m.code!==NET.code||m.win){if(!NET.cupLeaving){NET.cupLeaving=1;setTimeout(back,3500)}}
+  return;
+ }
+ if(!ok||NET||DNET)return;
+ if(Date.now()<bpm.t0){if(!CUBPT)CUBPT=setTimeout(()=>{CUBPT=null;cuBPSync()},bpm.t0-Date.now()+50);return}
+ const act=cuBPActive(bpm),mi=act.find(i=>bpm.ms[i].a===me||bpm.ms[i].b===me),key=k=>bpm.mid+":"+bpm.r+":"+k;
+ const name=G.cu.myName||(st.pl.find(p=>p[0]===me)||[0,"Player"])[1];
+ const enter=(i,seat)=>{const m=bpm.ms[i];G.bp=freshBP();G.bp.myName=name;G.bp.view="online";G.bp.cat=-1;G.bp.pool=null;G.bp.secs=30;G.bp.mode="typed";
+  if(seat===0){newGame(name,m.code);NET.auto=true}else if(seat===1)joinGame(name,m.code);else bpWatch(name,m.code);
+  NET.cup={m:i};G.tab="bp";render();window.scrollTo(0,0)};
+ if(mi!==undefined){if(G.cu.bpIn===key(mi))return;G.cu.bpIn=key(mi);enter(mi,bpm.ms[mi].a===me?0:1);return}
+ if(act.length&&G.cu.bpWatch!==key(act[0])&&G.cu.bpAutoWatch!==false){G.cu.bpWatch=key(act[0]);enter(act[0],2)}
+}
+function bpWatch(name,code){
+ if(DNET)duClose();
+ const S=G.bp;NET={code,seat:2,sid:rid(8),n:0,acts:[],lastN:0,partner:null,lastSt:null};
+ S.stage="setup";if(FB&&!ROOM)fbAttach();render();onRoom();
+}
+// on the Bid & Prove screen during a cup match: say whose match it is, no "next round"
+function cuBPDecor(){
+ if(!NET||!NET.cup||!G.cu||!G.cu.st)return;
+ const S=G.bp,st=G.cu.st;
+ if(!$("cupm"))$("sub").insertAdjacentHTML("afterbegin",`<b id="cupm">Live Cup match · ${NET.seat===2?"you're watching · ":""}</b>`);
+ if(S.stage==="result")$("play").innerHTML=`<p class="turn">${esc(S.names[S.score[0]>S.score[1]?0:1])} wins the match!</p><p class="msg">Back to the Live Cup…</p>`;
+ else if(NET.seat===2)$("play").insertAdjacentHTML("beforeend",`<button class="skip" id="bpcup">Back to the Live Cup</button>`);
+ $("bpcup")?.addEventListener("click",()=>{G.cu.bpAutoWatch=false;leaveGame();G.tab="lc";render()});
+}
+function renderCuBP(st,host,gone){
+ const bpm=st.bpm,me=CNET.sid,name=x=>(st.pl.find(p=>p[0]===x)||[0,"?"])[1];
+ if(!bpm||bpm.mid!==st.mid||bpm.r!==st.r){$("view").innerHTML=bpv(gone+`<p class="turn">Drawing the matches…</p>`);$("play").innerHTML=`<button class="skip" id="cleave">Leave</button>`;$("cleave").addEventListener("click",cuLeave);return}
+ if(G.cu.drawSeen!==bpm.mid+":"+bpm.r){G.cu.drawSeen=bpm.mid+":"+bpm.r;
+  if(Date.now()<bpm.t0)fxDraw(bpm.ms.map((m,i)=>[name(m.a),name(m.b),bpm.seq?`Match ${i+1}`:""]),bpm.seq?"Everyone plays everyone · in this order":bpm.bye?`${name(bpm.bye)} sits out`:"All matches at the same time")}
+ const act=cuBPActive(bpm),mine=act.find(i=>bpm.ms[i].a===me||bpm.ms[i].b===me);
+ const rows=bpm.ms.map((m,i)=>{const on=act.includes(i),w=m.win;
+  return `<li class="${w?"got":""}"><i>${i+1}</i><span>${esc(name(m.a))} vs ${esc(name(m.b))}</span><em>${w?"🏆 "+esc(name(w)):on?"🟢 playing":"⏳ next"}</em></li>`}).join("");
+ const wins=st.pl.map(p=>[p[1],bpm.ms.filter(m=>m.win===p[0]).length]).sort((a,b)=>b[1]-a[1]);
+ $("view").innerHTML=bpv(gone+`<div class="cat">Bid &amp; Prove · 1 v 1</div><ol class="t7">${rows}</ol>${bpm.bye?`<p class="msg">${esc(name(bpm.bye))} sits out this round.</p>`:""}<div class="got" style="margin-top:10px">${wins.map(w=>`<span>${esc(w[0])} · <b>${w[1]}</b> won</span>`).join("")}</div>`);
+ const wait=Date.now()<bpm.t0;
+ $("play").innerHTML=(wait?`<p class="msg">The draw…</p>`:mine!==undefined?`<button class="go big" id="bpgo">Go to my match</button>`:act.length?`<button class="go big" id="bpw">👀 Watch the match</button>`:"")
+  +(host?`<button class="go" id="cend">End round now</button>`:"")+`<button class="skip" id="cleave">Leave</button>`;
+ $("bpgo")?.addEventListener("click",()=>{G.cu.bpIn=null;cuBPSync()});
+ $("bpw")?.addEventListener("click",()=>{G.cu.bpAutoWatch=true;G.cu.bpWatch=null;cuBPSync()});
+ $("cend")?.addEventListener("click",()=>{bpm.ms.forEach(m=>{if(!m.win)m.win="-"});cuBPFinish();cuWrite();renderLC(true)});
+ $("cleave").addEventListener("click",cuLeave);
+ if(!wait)setTimeout(cuBPSync,50);else if(!CUBPT)cuBPSync();
+}
 function cuStatus(){
  const st=G.cu.st;let n=0,of=0;
  if(CNET.host){const r=st.res[st.r]||{};of=st.pl.filter(p=>p[0]===CNET.sid||CNET.peers[p[0]]).length;n=Object.keys(r).length}
- return `${esc(GNAME[st.seq[st.r].g])} · ${LVN[ilv(st.seq[st.r])]} · Round ${st.r+1} of ${st.seq.length}${CNET.host&&!["t7","ro"].includes(st.seq[st.r].g)?` · ${n} of ${of} finished`:""}`;
+ return `${esc(GNAME[st.seq[st.r].g])} · ${LVN[ilv(st.seq[st.r])]} · Round ${st.r+1} of ${st.seq.length}${CNET.host&&!["t7","ro","bp"].includes(st.seq[st.r].g)?` · ${n} of ${of} finished`:""}`;
 }
 
 /* ---------- Daily Cup: five puzzles a day, the same for everyone, one try ---------- */
@@ -3584,7 +3710,7 @@ function renderT7(){
 
 $("back").addEventListener("click",()=>{
  const t=G.tab;
- try{if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
+ try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});

@@ -244,7 +244,61 @@ h1 span{color:var(--card)}
 .lgt td{padding:7px 5px;text-align:center;font-size:14px}.lgt td:nth-child(2){text-align:left;font-weight:700}.lgt thead td{font-size:11px;font-weight:800;opacity:.6;border-top:0}
 .fx{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;padding:8px 12px;border:1px solid #ffffff33;border-radius:12px}
 .go.sm{min-height:36px;padding:0 14px;font-size:14px}
-.bset{margin:12px 0 0;padding:8px 12px;border:1px solid #ffffff33;border-radius:12px;text-align:left}.bset summary{cursor:pointer;font-weight:700}.bset .igrp{margin-top:8px}.lgl{display:grid;gap:8px}.lgi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:12px 14px;border:2px solid #ffffff33;border-radius:14px;background:#00000026;color:var(--chalk);font:inherit;cursor:pointer}.lgi b{font-size:17px}.lgi span{font-size:13px;opacity:.85}.lgi.hot{border-color:var(--card,#ffd21f)}.fx.mefx{border-color:var(--card,#ffd21f)}.lgw{margin-top:14px}.lgw summary{cursor:pointer;font-weight:700}
+.bset{margin:12px 0 0;padding:8px 12px;border:1px solid #ffffff33;border-radius:12px;text-align:left}.bset summary{cursor:pointer;font-weight:700}.bset .igrp{margin-top:8px}.wr{text-align:center}.wrt{display:inline-block;margin:0;padding:4px 12px;border-radius:99px;background:#ffd21f22;color:var(--card);font:400 13px/1.2 Anton,Impact,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.wrn{margin:8px 0 12px;font:400 30px/1.1 Anton,Impact,sans-serif;letter-spacing:.5px}
+.wrc{margin:0 auto 14px;padding:12px 14px 14px;border:2px dashed #ffd21f99;border-radius:16px;background:#00000026}.wrc span{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.75}.wrc b{display:block;font:400 46px/1.1 Anton,Impact,sans-serif;letter-spacing:.18em;color:var(--card);margin:2px 0 10px}.wrc .row{justify-content:center;gap:8px}
+.wrs{margin:4px 0 10px;font-size:15px}.wrs b{color:var(--card);font-size:20px}
+.dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}.dots i{width:5px;height:5px;border-radius:50%;background:var(--card);animation:wrd 1.2s infinite ease-in-out}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes wrd{0%,80%,100%{opacity:.2;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.wrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:0 0 12px}
+.wrp{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:14px;background:#0b3f24cc;border:1px solid #ffffff22;animation:wrin .35s ease-out}.wrp.me{border-color:var(--card)}
+.wrp i{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font:400 18px/1 Anton,Impact,sans-serif;font-style:normal;background:#ffffff14;border:3px solid var(--c,#ffd21f)}
+.wrp i em{position:absolute;top:-12px;right:-8px;font-style:normal;font-size:16px}.wrp b{font-size:13px;line-height:1.2;word-break:break-word}.wrp span{font-size:11px;opacity:.75}
+.wrp.off{background:transparent;border:1px dashed #ffffff40;opacity:.55;animation:none}.wrp.off i{border:2px dashed #ffffff60;background:none;font-size:24px}
+@keyframes wrin{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.wrm{font-size:14px;margin:0 0 12px;opacity:.95}
+.wrt2{display:flex;justify-content:center;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px;padding:10px;border-radius:14px;background:#ffd21f;color:#1b1400;font-weight:700}.wrt2 b{font:400 24px/1 Anton,Impact,sans-serif}.wrt2 span{font-weight:600}
+.wrk{margin:0 0 12px;padding:10px;border-radius:14px;background:#00000026}.wrk p{margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.75}.wrk .row{justify-content:center;gap:6px;flex-wrap:wrap}.wrk input{max-width:120px}
+.wrh{list-style:none;display:flex;gap:6px;margin:0;padding:0;justify-content:center;font-size:11px;opacity:.85}.wrh li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:10px;background:#00000022}.wrh li b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--card);color:#1b1400;font-size:12px}
+.wrgo{background:var(--ok,#2fbf6a)!important;color:#fff!important}.wrgo:disabled{background:#ffffff22!important;color:#ffffffaa!important}.wrl{display:flex;justify-content:space-between;margin-top:10px}.wrl .lnk{color:var(--chalk);opacity:.8;font-size:14px}
+@media(prefers-reduced-motion:reduce){.dots i,.wrp{animation:none}}
+.lgh{text-align:center;margin-bottom:12px}.lghs{margin:6px 0 0;font-size:13px;opacity:.8}
+.lgc{display:block;width:100%;text-align:left;padding:12px 14px;border:2px solid #ffffff26;border-radius:16px;background:#0b3f24cc;color:var(--chalk);font:inherit;cursor:pointer;animation:wrin .3s ease-out}
+.lgc:hover,.lgc:focus-visible{border-color:#ffffff66}.lgc.hot{border-color:var(--card);box-shadow:0 0 0 3px #ffd21f22}.lgc.win{border-color:var(--ok,#2fbf6a)}.lgc.loss{border-color:#e5342a99}.lgc.wait{border-style:dashed}
+.lgc1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.lgc1 b{font:400 21px/1.15 Anton,Impact,sans-serif;letter-spacing:.3px}.lgc1 em{font-style:normal;font-size:11px;letter-spacing:2px;padding:2px 8px;border-radius:99px;background:#ffffff14;opacity:.8}
+.lgc2{display:flex;align-items:center;gap:10px;margin:8px 0}.lgp{display:flex;flex-direction:column;align-items:center;min-width:38px;font:400 22px/1 Anton,Impact,sans-serif}.lgp small{font-family:Inter,system-ui,sans-serif;font-size:10px;font-weight:600;line-height:1;margin-top:4px;opacity:.75;white-space:nowrap}
+.lgs{flex:1;font-size:14px}.lgpill{padding:6px 12px;border-radius:99px;background:var(--card);color:#1b1400;font-weight:800;font-size:13px;white-space:nowrap}
+.lgc3{display:flex;align-items:center;justify-content:space-between;gap:8px}.lgc3 small{font-size:12px;opacity:.7}.lgav{display:flex}.lgav i{display:grid;place-items:center;width:26px;height:26px;margin-right:-6px;border-radius:50%;font:400 11px/1 Anton,Impact,sans-serif;font-style:normal;background:#0b3f24;border:2px solid var(--c,#ffd21f)}.lgav i.more{border-color:#ffffff55;font-size:10px}
+.lge{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px;border:2px dashed #ffffff33;border-radius:16px;text-align:center}.lge span{font-size:40px}.lge b{font:400 20px/1 Anton,Impact,sans-serif}.lge p{margin:0;font-size:13px;opacity:.8}
+.lgn2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.lgbox{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:#00000026}.lgbox p{margin:0;font-weight:800;font-size:14px}.lgbox input{width:100%;box-sizing:border-box;min-height:46px;border-radius:12px;border:2px solid transparent;padding:0 12px;font-size:15px;background:var(--chalk);color:#0d1a12}.lgbox input:focus{outline:none;border-color:var(--card)}.lgbox .go{min-height:44px}.lgbox .go{width:100%}
+.lgcode{text-transform:uppercase;letter-spacing:.3em;text-align:center;font:400 22px/1 Anton,Impact,sans-serif!important}
+@media(max-width:380px){.lgn2{grid-template-columns:1fr}}
+.packs{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:10px 0}
+.wpack{position:relative;width:118px;height:162px;border-radius:14px;border:0;cursor:pointer;color:#1b1400;font:400 18px/1.1 Anton,Impact,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 10px 18px #0006;transition:transform .2s;overflow:hidden}
+.wpack small{font:700 11px/1.2 Inter,system-ui,sans-serif;opacity:.8}.wpack:hover{transform:translateY(-4px) rotate(-1deg)}.wpack.done{opacity:.35;cursor:default;transform:none}
+.wpack.silver{background:linear-gradient(150deg,#f1f5f8,#8995a0)}.wpack.gold{background:linear-gradient(150deg,#fff0a0,#d6a400)}
+.wpack .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff88 45%,transparent 60%);background-size:250% 100%;animation:wshine 2.4s infinite;pointer-events:none}
+@keyframes wshine{from{background-position:120% 0}to{background-position:-120% 0}}
+.wopen{position:fixed;inset:0;background:#06140bee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:60;color:var(--chalk);padding:20px}
+.wopen .wpack{width:150px;height:206px;font-size:22px;cursor:default}.wpack.shake{animation:wshake .5s infinite}
+@keyframes wshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
+.burst{position:absolute;pointer-events:none;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#ffd21f88,transparent 65%);animation:wburst .7s ease-out forwards}
+@keyframes wburst{from{transform:scale(.2);opacity:1}to{transform:scale(2.2);opacity:0}}
+.reveal{display:grid;gap:10px;width:min(360px,100%)}
+.coll{display:grid;gap:6px;margin:8px 0}
+.wpl{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:14px;background:#0b3f24;border:2px solid #ffffff22;text-align:left;animation:wpop .45s cubic-bezier(.2,1.4,.4,1) both}
+.wpl.gold{border-color:#ffd21f;box-shadow:0 0 14px #ffd21f44}.wpl.silver{border-color:#c9d3da}.wpl.pick{background:#1f6b3f;border-color:var(--card)}
+@keyframes wpop{from{opacity:0;transform:scale(.6) rotateX(70deg)}to{opacity:1;transform:none}}
+.pos{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;font:400 13px/1 Anton,Impact,sans-serif;color:#1b1400;flex:none}
+.pos.GK{background:#ffd21f}.pos.DEF{background:#7fd1ff}.pos.MID{background:#9dff9d}.pos.FWD{background:#ff9d9d}
+.wpl b{display:block;font-size:15px}.wpl small{font-size:11px;opacity:.8}
+.cap{margin-left:6px;padding:2px 7px;border-radius:99px;background:var(--card);color:#1b1400;font:800 11px/1.3 Inter,system-ui,sans-serif}
+.capb{margin-left:auto;flex:none;white-space:nowrap;border:1px solid #ffffff66;background:none;color:var(--chalk);border-radius:99px;font:700 11px/1 Inter,system-ui,sans-serif;padding:6px 9px;cursor:pointer}.capb.on{background:var(--card);color:#1b1400;border-color:var(--card)}
+.lab{padding:3px 10px;border-radius:99px;background:#ffd21f22;color:var(--card);font:400 12px/1.3 Anton,Impact,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.box{background:#0b3f24cc;border:1px solid #ffffff22;border-radius:16px;padding:12px;margin:0 0 10px}
+.lpts{margin-left:auto;font:400 20px/1 Anton,Impact,sans-serif;color:var(--card);min-width:30px;text-align:right}
+.wst{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-bottom:1px solid #ffffff1f;font-size:13px}.wst b{flex-basis:100%}.wst input[type=number]{width:46px;margin-left:4px;border-radius:8px;border:0;padding:4px}
+.lgl{display:grid;gap:10px}.lgi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:12px 14px;border:2px solid #ffffff33;border-radius:14px;background:#00000026;color:var(--chalk);font:inherit;cursor:pointer}.lgi b{font-size:17px}.lgi span{font-size:13px;opacity:.85}.lgi.hot{border-color:var(--card,#ffd21f)}.fx.mefx{border-color:var(--card,#ffd21f)}.lgw{margin-top:14px}.lgw summary{cursor:pointer;font-weight:700}
 .inc{position:relative;margin:0 0 12px;padding:10px 0;border:2px solid var(--card);border-radius:14px}
 .lbn{display:block;font-size:12px;opacity:.65;font-weight:400}
 .lt .pt{text-align:right;font:400 22px/1 Anton,Impact,sans-serif;width:56px}
@@ -1190,7 +1244,7 @@ const isSingle=n=>n.split(" ").length===1;
 
 const BRAND="You Know Ball? Prove It.";
 // id, title (first part, highlighted part), icon, one line
-const GAMES=[["dc","Daily","Cup","📅","5 Pro puzzles a day, against the clock. One try. Leaderboard."],["md","","Matchday","⚡","Every weekend: up to 20 duels, live events, one table."],["lc","Live","Cup","🏆","Up to 8 friends, same puzzles, live table."],["du","Online","Duel","1v1","Any game 1 v 1 against a friend, online."],["lg","Online","League","🏟️","Leagues with your friends. Weekly draw, one match a day, play it when you like."],["lb","","Leaderboard","🏅","Daily Cup points: today, this week, all time."],["fc","Fan","Check","♥","Pick your club. 10 random rounds about it."],["n5","Name","5","5","Name any 5 from a list. Against the clock."],["tr","Forgotten","Transfers","⇄","Guess the player from a transfer you forgot."],["fs","Final","Score","2–1","Famous matches: guess the final score."],["mx","Missing","XI","XI","Line-ups with gaps. Names or flags, against the clock."],["wa","Who Am","I?","WHO","Facts and team-mates as clues. Two minutes."],["cp","Career","Path","→","Just the clubs, in order. One minute."],["bp","Bid &","Prove","VS","Bluff your mate, then prove it against the clock."],["ro","Rondo","Chain","⟳","Club, player, club… no player twice. Two players."],["t7","Top","10","10","Name the list. The lower the spot, the more points."],["sw","Swipe","It","⇆","A question, then swipe the cards. Against the clock."],["sn","Shirt","Numbers","#","Guess the number he wore."],["em","Emoji","Riddles","😈","Which club or player do the emojis stand for?"]];
+const GAMES=[["dc","Daily","Cup","📅","5 Pro puzzles a day, against the clock. One try. Leaderboard."],["md","","Matchday","⚡","Every weekend: up to 20 duels, live events, one table."],["lc","Live","Cup","🏆","Up to 8 friends, same puzzles, live table."],["du","Online","Duel","1v1","Any game 1 v 1 against a friend, online."],["lg","Online","League","🏟️","Leagues with your friends. Weekly draw, one match a day, play it when you like."],["wl","Weekend","League","⭐","Test: qualify in duels, open packs, pick a 5-a-side team for the real Premier League matchweek."],["lb","","Leaderboard","🏅","Daily Cup points: today, this week, all time."],["fc","Fan","Check","♥","Pick your club. 10 random rounds about it."],["n5","Name","5","5","Name any 5 from a list. Against the clock."],["tr","Forgotten","Transfers","⇄","Guess the player from a transfer you forgot."],["fs","Final","Score","2–1","Famous matches: guess the final score."],["mx","Missing","XI","XI","Line-ups with gaps. Names or flags, against the clock."],["wa","Who Am","I?","WHO","Facts and team-mates as clues. Two minutes."],["cp","Career","Path","→","Just the clubs, in order. One minute."],["bp","Bid &","Prove","VS","Bluff your mate, then prove it against the clock."],["ro","Rondo","Chain","⟳","Club, player, club… no player twice. Two players."],["t7","Top","10","10","Name the list. The lower the spot, the more points."],["sw","Swipe","It","⇆","A question, then swipe the cards. Against the clock."],["sn","Shirt","Numbers","#","Guess the number he wore."],["em","Emoji","Riddles","😈","Which club or player do the emojis stand for?"]];
 // modes switched off for now (Matchday stays in the code)
 const HIDDEN=["md"];
 let SPLASH=true;
@@ -1241,6 +1295,7 @@ function addLeave(){
  const t=G.tab,pl=$("play");
  if(SPLASH||!pl||G.onb||!GAMES.find(x=>x[0]===t)||t==="lb")return;
  if(t==="lg"&&!(saved.lgPlay&&saved.lgPlay.go&&saved.lgPlay.r<(saved.lgPlay.items||[]).length))return;
+ if(t==="wl"&&!(saved.wlPlay&&saved.wlPlay.go&&saved.wlPlay.r<(saved.wlPlay.items||[]).length))return;
  if(pl.querySelector("#dquit,#cleave,#lex,#dleave,#xleave,#lvgame,#mdback,#dlg,#igo,#dgo"))return;
  let live=false;
  if(INTRO.includes(t))live=!!(G.go&&G.go[t]);
@@ -1248,11 +1303,13 @@ function addLeave(){
  else if(t==="dc")live=!!(saved.dc&&saved.dc.day===utcDay()&&saved.dc.r<5&&saved.dc.L&&saved.dc.L.go);
  else if(t==="md")live=!!(saved.md&&saved.md.k);
  else if(t==="lg")live=true;
+ else if(t==="wl")live=!!(saved.wlPlay&&saved.wlPlay.go);
  else live=["mp","mx","wa","cp","hl","bp","ro","t7"].includes(t);
  if(!live)return;
  pl.insertAdjacentHTML("beforeend",`<button class="skip" id="lvgame">✕ Leave game</button>`);
  $("lvgame").addEventListener("click",()=>{
   if(t==="dc"&&!confirm("Leave the Daily Cup? Your run stays open, but the clock keeps running."))return;
+  if(t==="wl"){if(!confirm("Leave the duel for now? You can continue later, but the clock keeps running."))return;saved.wlPlay.go=false;store();render();window.scrollTo(0,0);return}
   if(t==="lg"){if(!confirm("Leave your match for now? You can continue it today, but the clock keeps running."))return;saved.lgPlay.go=false;store();render();window.scrollTo(0,0);return}
   if(t==="fc"){if(saved.fc&&saved.fc.r<saved.fc.items.length&&!confirm("Leave this Fan Check? This game ends."))return;saved.fc=null;store()}
   if(INTRO.includes(t)&&G.go){G.go[t]=false;if(G.solo&&G.solo[t]&&!G.solo[t].L.done)G.solo[t]=null}
@@ -1332,7 +1389,7 @@ function render0(){
  $("ttl").innerHTML=g?`${esc(g[1])} <span>${esc(g[2])}</span>`:`YOU KNOW <span>BALL?</span><small class="hks">PROVE IT.</small>`;
  document.title=g&&!SPLASH?`${g[1]} ${g[2]} · ${BRAND}`:BRAND;
  // only keep a Firebase connection open while an online screen is showing (free plan: 100 at once)
- if(FB&&typeof FB.goOnline==="function"){try{["bp","du","lc","dc","lb","lg","md","ro","t7"].includes(t)&&!SPLASH?FB.goOnline():FB.goOffline()}catch(e){}}
+ if(FB&&typeof FB.goOnline==="function"){try{["bp","du","lc","dc","lb","lg","wl","md","ro","t7"].includes(t)&&!SPLASH?FB.goOnline():FB.goOffline()}catch(e){}}
  if(SPLASH){renderSplash();return}
  if(!saved.name||!FAN[saved.fav]||G.onb){$("back").hidden=true;$("how").hidden=true;renderOnb();return}
  if(!g){renderHome();return}
@@ -1340,7 +1397,7 @@ function render0(){
  if(INTRO.includes(t)&&!(G.go&&G.go[t])){$("how").hidden=true;renderIntro(t);return}
  $("tMP").setAttribute("aria-pressed",t==="mp");$("tMX").setAttribute("aria-pressed",t==="mx");$("tWA").setAttribute("aria-pressed",t==="wa");$("tCP").setAttribute("aria-pressed",t==="cp");$("tBP").setAttribute("aria-pressed",t==="bp");$("tHL").setAttribute("aria-pressed",t==="hl");
  lvSync(t);
- if(t==="mp")renderMP();else if(t==="mx")renderMX();else if(t==="wa")renderWA();else if(t==="bp"){renderBP();cuBPDecor()}else if(t==="hl")renderHL();else if(t==="du")renderDU(true);else if(t==="lc")renderLC(true);else if(t==="dc")renderDC();else if(t==="lb")renderLB();else if(t==="fs")renderSolo("fs");else if(t==="tr")renderSolo("tr");else if(t==="lg")renderLG();else if(t==="md")renderMD();else if(t==="em"||t==="sn"||t==="sw"||t==="n5")renderSolo(t);else if(t==="ro")renderRO();else if(t==="t7")renderT7();else if(t==="fc")renderFC();else renderCP();
+ if(t==="mp")renderMP();else if(t==="mx")renderMX();else if(t==="wa")renderWA();else if(t==="bp"){renderBP();cuBPDecor()}else if(t==="hl")renderHL();else if(t==="du")renderDU(true);else if(t==="lc")renderLC(true);else if(t==="dc")renderDC();else if(t==="lb")renderLB();else if(t==="fs")renderSolo("fs");else if(t==="tr")renderSolo("tr");else if(t==="lg")renderLG();else if(t==="wl")renderWL();else if(t==="md")renderMD();else if(t==="em"||t==="sn"||t==="sw"||t==="n5")renderSolo(t);else if(t==="ro")renderRO();else if(t==="t7")renderT7();else if(t==="fc")renderFC();else renderCP();
  if(["mx","wa","cp","tr","fs","hl","em","sn","sw","n5"].includes(t))onlineLink(t);
 }
 
@@ -2145,7 +2202,7 @@ function loadFirebase(){
  const v="10.12.2",add=src=>new Promise((ok,no)=>{const el=document.createElement("script");el.src=src;el.onload=ok;el.onerror=no;document.head.appendChild(el)});
  add(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`)
   .then(()=>add(`https://www.gstatic.com/firebasejs/${v}/firebase-database-compat.js`))
-  .then(()=>{firebase.initializeApp(FBCFG);FB=firebase.database();ROOMWAIT=false;if(G&&["bp","du","lc","dc","lb","lg","md","ro","t7"].includes(G.tab))render()})
+  .then(()=>{firebase.initializeApp(FBCFG);FB=firebase.database();ROOMWAIT=false;if(G&&["bp","du","lc","dc","lb","lg","wl","md","ro","t7"].includes(G.tab))render()})
   .catch(()=>{ROOMWAIT=false;if(G&&["bp","du","lc","dc","ro","t7"].includes(G.tab))render()});
 }
 function fbAttach(){
@@ -2632,7 +2689,8 @@ const snTries=lv=>lv===2?2:3;
 const HOWTO={
  fc:"Pick your club and play 10 rounds about it: shirt numbers, results, scoreboards (who scored which goal), squads and career paths, in random order. Up to 100 points a round, 1000 is perfect. Your best score for each club is saved.",
  n5:"Name any 5 from the list: players, managers, clubs or countries. Surnames are enough. 75 seconds on Easy, 60 on Medium, 45 on Pro. Three wrong names and it's over.",
- lg:"Create a league or join one with a code. You can be in several leagues. When everyone is in, the creator starts the league: the draw for the rest of the week is made at once. After that every Monday there is a new draw with everyone who has joined: one match a day against one opponent, the whole week. Play your match any time that day, your opponent plays on his own. When you have both played you see who won. Each match is 5 rounds on Pro: four games that change every day plus one question about your own club. A win is 3 points, a draw 1. If only one of you plays, he wins. Same points? Rounds won minus rounds lost decides.",
+ wl:"Test of the Weekend League. Two players qualify in duels (5 rounds each, Pro): win 3, draw 1. 1st place opens a Gold and a Silver pack, 2nd a Gold pack. Each pack has 5 real Premier League players, one per position, picked from the season's top scorers, assisters and clean-sheet keepers with the easier fixtures in the next matchweek. Pick 1 goalkeeper, 1 defender, 2 midfielders and 1 forward plus a captain before the deadline. After the matches the creator enters the real results and the points are counted: plays 2, goal (forward 4, midfielder 5, defender or goalkeeper 6), assist 3, clean sheet (goalkeeper or defender 4, midfielder 1), captain double.",
+ lg:"Create a league or join one with a code. You can be in several leagues. The creator starts the league right away or sets a kick-off time; everyone who joins before then is in the first draw, made for the rest of the week. After that every Monday there is a new draw with everyone who has joined: one match a day against one opponent, the whole week. Play your match any time that day, your opponent plays on his own. When you have both played you see who won. Each match is 5 rounds on Pro: four games that change every day plus one question about your own club. A win is 3 points, a draw 1. If only one of you plays, he wins. Same points? Rounds won minus rounds lost decides.",
  lb:"Points come from the Daily Cup, where everyone gets the same puzzles. <b>Today</b> is today's cup, <b>Week</b> adds up the last 7 days, <b>All time</b> adds up every cup since the Pro reset on 27 December 2026. Same points? Fewer cups played wins, then the faster time.",
  md:"Every weekend from Friday 18:00 to Sunday 23:59 (Berlin time). Play up to 20 duels of 3 puzzles, whenever you like. Everyone gets the same puzzles in each duel, and you are matched with the player who played it just before you. Win more rounds than your opponent: win 3 points, draw 1. Live events at fixed times give one extra duel worth double. To qualify, solve 3 puzzles in a row, each from a different game. One miss and the attempt is over. You get 3 attempts per Matchday, and you can qualify from Monday. Ranks: Bronze 9, Silver 18, Gold 30, Elite 45 points.",
  dc:"Five puzzles, the same for everyone today. One try, up to 100 points each. Ties are split by total time.",
@@ -5109,7 +5167,12 @@ function lgUnchallenge(){}function lgReport(){}
 const lgHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const dayStart=day=>Date.UTC(+day.slice(0,4),+day.slice(4,6)-1,+day.slice(6));
 // the league starts when its creator taps "Start": the moment is kept in the members' entries (earliest one counts)
-const lgGo=D=>{const mem=D.m||{};let g=0;for(const id in mem){const v=+(mem[id]&&mem[id].go)||0;if(v&&(!g||v<g))g=v}return g};
+// the creator can also set a start time; until then everyone who joins is in the first draw
+const lgGoAt=D=>{const mem=D.m||{};let g=0;for(const id in mem){const v=+(mem[id]&&mem[id].go)||0;if(v&&(!g||v<g))g=v}return g};
+const lgGo=D=>{const g=lgGoAt(D);return g&&g<=Date.now()&&Object.keys(D.m||{}).filter(id=>(+(D.m[id]&&D.m[id].t)||0)<=g).length>=2?g:0};
+const hhmm=t=>new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+const lgLeft=t=>{const s=Math.max(0,Math.round((t-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`};
+setInterval(()=>{if(!G||G.tab!=="lg")return;const el=$("lgcd");if(!el)return;const t=+el.dataset.t;if(Date.now()>=t){render();return}el.textContent=lgLeft(t)},500);
 const tDay=t=>{const d=new Date(t);return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0")};
 // who is in the draw on a day: in the start week everyone who was in at the start, later everyone who joined before that Monday
 function lgMembers(D,day){
@@ -5174,15 +5237,28 @@ function renderLG(){
  if(G.lgv&&codes.includes(G.lgv)){renderLGOne(G.lgv);return}
  G.lgv=null;
  // my leagues
- $("sub").innerHTML="Your leagues. Every week a new draw: one match a day, play it any time that day.";
- const card=c=>{const D=LGALL[c];if(!D)return `<button class="lgi" data-lg="${c}"><b>Loading…</b><span>${c.toUpperCase()}</span></button>`;
-  const info=D.info||{},rows=lgTable(c,D,w),pos=rows.findIndex(r=>r.id===me)+1,fx=lgFixtures(c,D,today),op=lgOpp(fx,me);
-  let st="";if(!lgGo(D))st=(D.info&&D.info.by===me)?`⏳ ${rows.length} in · tap to start`:"⏳ Waiting for the start";else if(op===undefined)st="In the draw from Monday";else if(op===null)st="Bye today";
-  else{const R=lgResult(D,today,me,op),mine=lgRec(D,today,me,op,me);st=mine?(R&&!R.wait?`${R.sa!=null?"":""}Played ✓`:"Played ✓ · waiting"):`⚽ Play vs ${esc(cleanName(D.m[op]&&D.m[op].name)||"Player")}`}
-  return `<button class="lgi${st.startsWith("⚽")?" hot":""}" data-lg="${c}"><b>${esc(info.name||"League")}</b><span>${pos?pos+". of "+rows.length+" · ":""}${st}</span></button>`};
- $("view").innerHTML=bpv((codes.length?`<div class="lgl">${codes.map(card).join("")}</div>`:`<p class="msg">You're not in a league yet. Create one and send your friends the code, or join with a code.</p>`)+
-  `<div class="sel" style="margin-top:16px"><label>New league<div class="row"><input id="lgn" maxlength="24" placeholder="e.g. Sunday Ballers"><button class="go" id="lgnew">Create</button></div></label>
-   <label>Got a league code?<div class="row"><input id="jc" maxlength="5" autocapitalize="characters" placeholder="ABCDE" style="text-transform:uppercase"><button class="go" id="lgjoin">Join</button></div></label></div>
+ $("sub").innerHTML="";
+ const ini=x=>String(x||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
+ const card=c=>{const D=LGALL[c];if(!D)return `<button class="lgc" data-lg="${c}"><div class="lgc1"><b>Loading…</b><em>${c.toUpperCase()}</em></div></button>`;
+  const info=D.info||{},mem=D.m||{},rows=lgTable(c,D,w),pos=rows.findIndex(r=>r.id===me)+1,fx=lgFixtures(c,D,today),op=lgOpp(fx,me),at=lgGoAt(D),onm=id=>esc(cleanName(mem[id]&&mem[id].name)||"Player");
+  // what's up today: one clear line and, if there's something to do, a pill
+  let st="",cls="",pill="";
+  if(!lgGo(D)){cls="wait";st=at&&at>Date.now()?`⏳ Kick-off ${hhmm(at)}${tDay(at)!==utcDay()?" tomorrow":""}`:info.by===me?"⏳ Waiting room · start it when you're ready":"⏳ Waiting for the start";pill=info.by===me&&!(at&&at>Date.now())?"Open":""}
+  else if(op===undefined)st="🗓 In the draw from Monday";
+  else if(op===null)st="☕ No match today (odd number of players)";
+  else{const R=lgResult(D,today,me,op),mine=lgRec(D,today,me,op,me);
+   if(!mine){cls="hot";st=`⚽ Today vs <b>${onm(op)}</b>`;pill="Play"}
+   else if(R&&R.wait)st=`✓ Played · waiting for ${onm(op)}`;
+   else{const my=me<op?R.sa:R.sb,th=me<op?R.sb:R.sa;cls=my>th?"win":my<th?"loss":"";st=`${my>th?"🏆 Win":my<th?"❌ Loss":"🤝 Draw"} ${my}–${th} vs ${onm(op)}`}}
+  const ids=Object.keys(mem),avs=ids.slice(0,5).map(id=>{const f=FAN[mem[id]&&mem[id].fav];return `<i style="--c:${f?f.c:"#ffd21f"}">${esc(ini(cleanName(mem[id]&&mem[id].name)))}</i>`}).join("")+(ids.length>5?`<i class="more">+${ids.length-5}</i>`:"");
+  const medal=lgGo(D)&&pos?(pos===1?"🥇":pos===2?"🥈":pos===3?"🥉":pos+"."):"";
+  return `<button class="lgc ${cls}" data-lg="${c}"><div class="lgc1"><b>${esc(info.name||"League")}</b><em>${c.toUpperCase()}</em></div>
+   <div class="lgc2">${medal?`<span class="lgp">${medal}<small>${lgGo(D)?`of ${rows.length}`:""}</small></span>`:""}<span class="lgs">${st}</span>${pill?`<span class="lgpill">${pill} ›</span>`:""}</div>
+   <div class="lgc3"><span class="lgav">${avs}</span><small>${ids.length} player${ids.length===1?"":"s"}${lgGo(D)&&rows.find(r=>r.id===me)?` · ${rows.find(r=>r.id===me).pts} pts`:""}</small></div></button>`};
+ $("view").innerHTML=bpv(`<div class="lgh"><p class="wrt">My leagues</p><p class="lghs">One match a day, play it whenever you like that day. New draw every Monday.</p></div>`+
+  (codes.length?`<div class="lgl">${codes.map(card).join("")}</div>`:`<div class="lge"><span>🏟️</span><b>No league yet</b><p>Create one and send your friends the code, or join a friend's league.</p></div>`)+
+  `<div class="lgn2"><div class="lgbox"><p>＋ New league</p><input id="lgn" maxlength="24" placeholder="League name"><button class="go" id="lgnew">Create</button></div>
+   <div class="lgbox"><p>🔑 Join with a code</p><input id="jc" class="lgcode" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ABCDE"><button class="go" id="lgjoin">Join</button></div></div>
    <p class="msg" id="pmsg" role="status"></p>`);
  $("play").innerHTML="";
  document.querySelectorAll("[data-lg]").forEach(b=>b.addEventListener("click",()=>{G.lgv=b.dataset.lg;render();window.scrollTo(0,0)}));
@@ -5201,18 +5277,33 @@ function renderLGOne(code){
  const me=lgMe(),D=LGALL[code],today=utcDay(),w=lgWeek(today),prev=lgShift(w,-7);
  if(!D){$("sub").innerHTML="Online League";$("view").innerHTML=bpv(`<p class="msg">Loading the league…</p>`);$("play").innerHTML=`<button class="skip" id="lgback">← My leagues</button>`;$("lgback").addEventListener("click",()=>{G.lgv=null;render()});return}
  const info=D.info||{},mem=D.m||{},nm=id=>id?cleanName(mem[id]&&mem[id].name)||"Player":"Bye";
- const go=lgGo(D),mine0=mem[me]||null,rec=x=>Object.assign({name:cleanName(saved.name)||"Player",t:mine0&&+mine0.t||Date.now(),fav:saved.fav||""},go||mine0&&mine0.go?{go:+(mine0&&mine0.go)||go}:{},x||{});
+ const go=lgGo(D),goAt=lgGoAt(D),mine0=mem[me]||null,rec=x=>Object.assign({name:cleanName(saved.name)||"Player",t:mine0&&+mine0.t||Date.now(),fav:saved.fav||""},go||mine0&&mine0.go?{go:+(mine0&&mine0.go)||go}:{},x||{});
  // keep my entry up to date; once started, every member keeps the start time too (so it stays if the creator leaves)
  if(!mine0||(cleanName(saved.name)&&mine0.name!==cleanName(saved.name))||(go&&!mine0.go))FB.ref(`leagues/${code}/m/${me}`).set(rec()).catch(()=>{});
  if(!go){
-  const by=info.by,ids=Object.keys(mem),boss=by===me;
-  $("sub").innerHTML=`${esc(info.name||"League")} · code <b>${esc(code.toUpperCase())}</b>`;
-  $("view").innerHTML=bpv(`<p class="turn">Waiting room · ${ids.length} player${ids.length===1?"":"s"}</p><div class="got">${ids.map(id=>`<span>${esc(nm(id))}${id===me?" (you)":""}${id===by?" 👑":""}</span>`).join("")}</div>
-   <p class="msg">Send the code <b>${esc(code.toUpperCase())}</b> to everyone who should play. ${boss?"When everyone is in, start the league: the draw for the rest of this week is made at once, the first matchday is today. Anyone who joins later plays from next Monday.":`${esc(nm(by))} starts the league when everyone is in.`}</p>`);
-  $("play").innerHTML=(boss?`<button class="go big" id="lgstart" ${ids.length<2?"disabled":""}>Start the league</button>`:"")+`<button class="skip" id="lgshare">Share the code</button><button class="skip" id="lgback">← My leagues</button><button class="skip" id="lgleave">Leave this league</button>`;
-  $("lgstart")?.addEventListener("click",()=>{if(!confirm(`Start now with ${ids.length} players? Anyone who joins later plays from next Monday.`))return;FB.ref(`leagues/${code}/m/${me}`).set(rec({go:Date.now()})).catch(()=>{})});
+  const by=info.by,ids=Object.keys(mem).sort((x,y)=>(x===by?-1:y===by?1:(+mem[x].t||0)-(+mem[y].t||0))),boss=by===me,n=ids.length;
+  const ini=x=>String(x||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
+  const av=id=>{const f=FAN[mem[id]&&mem[id].fav];return `<div class="wrp${id===me?" me":""}"><i style="--c:${f?f.c:"#ffd21f"}">${esc(ini(nm(id)))}${id===by?"<em>👑</em>":""}</i><b>${esc(nm(id))}${id===me?" (you)":""}</b><span>${f?"♥ "+esc(f.s):"&nbsp;"}</span></div>`};
+  const free=Math.max(3,Math.ceil((n+1)/3)*3)-n,slots=Array.from({length:free},()=>`<div class="wrp off"><i>+</i><b>Free spot</b><span>&nbsp;</span></div>`).join("");
+  $("sub").innerHTML="";
+  $("view").innerHTML=bpv(`<div class="wr">
+   <p class="wrt">Waiting room</p><h3 class="wrn">${esc(info.name||"League")}</h3>
+   <div class="wrc"><span>League code</span><b>${esc(code.toUpperCase())}</b><div class="row"><button class="go sm" id="lgcopy">Copy code</button><button class="go sm" id="lgshare">Share invite</button></div></div>
+   <p class="wrs"><b>${n}</b> player${n===1?"":"s"} in<span class="dots"><i></i><i></i><i></i></span></p>
+   <div class="wrg">${ids.map(av).join("")}${slots}</div>
+   ${goAt&&goAt<=Date.now()?`<p class="wrm">⚠ Kick-off was at ${hhmm(goAt)}, but nobody else had joined. ${boss?"Set a new time or start as soon as someone is in.":`${esc(nm(by))} sets a new time.`}</p>`:goAt?`<div class="wrt2">Kick-off <b>${hhmm(goAt)}</b>${tDay(goAt)!==utcDay()?" tomorrow":""}<span>in <b id="lgcd" data-t="${goAt}">${lgLeft(goAt)}</b></span></div><p class="wrm">Everyone who joins before kick-off is in the first draw. After that, new players are in from next Monday.</p>`
+   :`<p class="wrm">${boss?"Start now, or set a kick-off time: everyone who joins until then is in the first draw. You don't have to wait here.":`Waiting for <b>${esc(nm(by))}</b> to start the league.`}</p>`}
+   ${boss?`<div class="wrk"><p>${goAt&&goAt>Date.now()?"Change kick-off":"Set a kick-off time"}</p><div class="row"><button class="go sm" data-ko="60">In 1 hour</button><button class="go sm" data-ko="180">In 3 hours</button><button class="go sm" data-ko="tomorrow">Tomorrow 18:00</button></div><div class="row" style="margin-top:6px"><input id="kot" type="time" value="${(d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"))(new Date(Date.now()+3600e3))}" aria-label="Kick-off time"><button class="go sm" id="koset">Set time</button></div></div>`:""}
+   <ol class="wrh"><li><b>1</b>Share the code</li><li><b>2</b>Friends join</li><li><b>3</b>Start: weekly draw, one match a day</li></ol></div>`);
+  $("play").innerHTML=(boss?`<button class="go big wrgo" id="lgstart" ${n<2?"disabled":""}>${n<2?"Start now: needs 2 players":`▶ Start now · ${n} players`}</button>`:"")+`<div class="wrl"><button class="lnk" id="lgback">← My leagues</button><button class="lnk" id="lgleave">Leave this league</button></div>`;
+  const inv=`Join my league "${info.name||"League"}" on ${BRAND}: code ${code.toUpperCase()}`;
+  $("lgcopy").addEventListener("click",()=>{navigator.clipboard.writeText(code.toUpperCase()).then(()=>{$("lgcopy").textContent="Copied ✓"}).catch(()=>{})});
+  $("lgshare").addEventListener("click",()=>{(navigator.share?navigator.share({text:inv}):navigator.clipboard.writeText(inv)).then(()=>{$("lgshare").textContent=navigator.share?"Shared ✓":"Copied ✓"}).catch(()=>{})});
+  $("lgstart")?.addEventListener("click",()=>{if(!confirm(`Start now with ${n} players? Anyone who joins later plays from next Monday.`))return;FB.ref(`leagues/${code}/m/${me}`).set(rec({go:Date.now()})).catch(()=>{})});
+  const kick=t=>{FB.ref(`leagues/${code}/m/${me}`).set(rec({go:Math.round(t)})).catch(()=>{})};
+  document.querySelectorAll("[data-ko]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.ko;if(v==="tomorrow"){const d=new Date();d.setDate(d.getDate()+1);d.setHours(18,0,0,0);kick(+d)}else kick(Date.now()+(+v)*60e3)}));
+  $("koset")?.addEventListener("click",()=>{const [h,m]=String($("kot").value||"").split(":").map(Number);if(!Number.isFinite(h)||!Number.isFinite(m))return;const d=new Date();d.setHours(h,m,0,0);if(+d<=Date.now()+30e3)d.setDate(d.getDate()+1);kick(+d)});
   $("lgback").addEventListener("click",()=>{G.lgv=null;render();window.scrollTo(0,0)});
-  $("lgshare").addEventListener("click",()=>{const t=`Join my league "${info.name||"League"}" on ${BRAND}: code ${code.toUpperCase()}`;(navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)).then(()=>{$("lgshare").textContent="Copied ✓"}).catch(()=>{})});
   $("lgleave").addEventListener("click",()=>{if(!confirm("Leave this league?"))return;FB.ref(`leagues/${code}/m/${me}`).remove().catch(()=>{});lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;render()});
   return;
  }
@@ -5267,6 +5358,161 @@ function renderLGPlay(P){
    $("view").innerHTML=bpv(`<p class="turn">${res.fail?"❌":"✅"} ${esc(rAnswer(it))}</p>`+rView(it,L));
    $("play").innerHTML=`<button class="go big" id="lnx">${P.r<items.length?"Next round":"Finish"}</button>`;
    $("lnx").addEventListener("click",()=>{render();window.scrollTo(0,0)});$("lnx").focus()},
+  redraw:()=>{store();render()}});
+}
+/* ---------- Weekend League (test): qualify in duels, open packs, pick a 5-a-side team for the next Premier League matchweek ---------- */
+// Matchweek 18, 2026/27. Fixtures: premierleague.com / sportingtribune.com (festive fixtures). Kick-off times in GMT.
+const WLGW={n:18,deadline:Date.UTC(2026,11,29,19,30),fx:[
+ ["Hull","Leeds",Date.UTC(2026,11,29,19,30)],["Tottenham","Brighton",Date.UTC(2026,11,29,19,30)],["Everton","Man City",Date.UTC(2026,11,29,20,15)],
+ ["Coventry","Brentford",Date.UTC(2026,11,30,19,30)],["Crystal Palace","Bournemouth",Date.UTC(2026,11,30,19,30)],["Fulham","Arsenal",Date.UTC(2026,11,30,19,30)],
+ ["Man Utd","Sunderland",Date.UTC(2026,11,30,19,30)],["Newcastle","Nott'm Forest",Date.UTC(2026,11,30,19,30)],["Aston Villa","Liverpool",Date.UTC(2026,11,30,20,15)],["Ipswich","Chelsea",Date.UTC(2026,11,30,20,15)]]};
+// Pack pools from the 2026/27 stat leaders (goals, assists, clean sheets; ESPN 26 Dec, plstats.uk 27 Dec), weighted to the easier matchweek-18 fixtures
+const WLPOOL={
+ gold:{GK:[["Bart Verbruggen","Brighton","Most clean sheets"],["David Raya","Arsenal","Top 3 clean sheets"]],
+  DEF:[["Joško Gvardiol","Man City","Top 5 assists"],["Maxim De Cuyper","Brighton","Top 5 assists"],["Ben White","Arsenal","Top 10 assists"]],
+  MID:[["Declan Rice","Arsenal","Top 5 assists"],["Martin Ødegaard","Arsenal","Goals and chances"],["Pascal Gross","Brighton","Goals and assists"],["Rayan Cherki","Man City","Goals"],["Pedro Neto","Chelsea","Top 10 assists"],["Cole Palmer","Chelsea","Goals and assists"],["Marcus Tavernier","Bournemouth","Goals"]],
+  FWD:[["Erling Haaland","Man City","Top scorer"],["João Pedro","Chelsea","Top 5 scorers"],["Kai Havertz","Arsenal","Goals"],["Evanilson","Bournemouth","Goals and assists"]]},
+ silver:{GK:[["Caoimhín Kelleher","Brentford","Top 5 clean sheets"],["Antonín Kinský","Tottenham","Top 5 clean sheets"],["James Trafford","Leeds","Top 5 clean sheets"]],
+  DEF:[["Trai Hume","Sunderland","Assists"],["Lewis Hall","Newcastle","Assists"],["James Hill","Bournemouth","Assists"],["Andy Robertson","Tottenham","Assists"],["Tarik Muharemovic","Leeds","Assists"]],
+  MID:[["Harvey Barnes","Newcastle","Goals"],["Jacob Murphy","Newcastle","Assists"],["Diego Gómez","Brighton","Goals and assists"],["Morgan Rogers","Chelsea","Goals"],["Jaidon Anthony","Brentford","Assists"],["Justin Kluivert","Bournemouth","Goals and assists"],["Morgan Gibbs-White","Nott'm Forest","Goals and assists"],["Johan Manzambi","Aston Villa","Most assists"],["Bryan Mbeumo","Man Utd","Goals"]],
+  FWD:[["Dominic Calvert-Lewin","Leeds","Top 3 scorers"],["Nicolas Jackson","Aston Villa","Top 3 scorers"],["Igor Thiago","Brentford","Goals and assists"],["Charalampos Kostoulas","Brighton","Goals"],["Thierno Barry","Everton","Goals"],["Oliver McBurnie","Hull","Goals"]]}};
+const WLSLOTS=["GK","DEF","MID","MID","FWD"],WLTIER={gold:"Gold",silver:"Silver"};
+let WLREF=null,WLD=null,WLCODE=null;
+function wlListen(code){if(WLCODE===code&&WLREF)return;if(WLREF)WLREF.off();WLCODE=code;WLD=null;if(!code||!FB)return;WLREF=FB.ref("leagues/"+code);WLREF.on("value",s=>{WLD=s.val()||{};if(G.tab==="wl")render()},()=>{WLD={};if(G.tab==="wl")render()})}
+const wlFix=club=>{for(const [h,a,t] of WLGW.fx){if(h===club)return {opp:a,ha:"H",t};if(a===club)return {opp:h,ha:"A",t}}return null};
+const wlTime=t=>new Date(t).toLocaleString([],{weekday:"short",hour:"2-digit",minute:"2-digit"});
+function wlRng(seed){let h=lgHash(seed)||1;return ()=>{h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296}}
+// a pack: one player per slot, drawn from the tier's pool, the same on every phone (seeded by league, player and pack)
+function wlPack(code,uid,tier,k){const r=wlRng(code+uid+tier+k),used=new Set();return WLSLOTS.map(pos=>{const pool=WLPOOL[tier][pos].filter(p=>!used.has(p[0]));const p=pool[Math.floor(r()*pool.length)];used.add(p[0]);return {n:p[0],c:p[1],why:p[2],pos,tier}})}
+const wlMine=(D,id)=>{try{return JSON.parse((D.m||{})[id]&&D.m[id].wl||"{}")||{}}catch(e){return {}}};
+function wlSave(code,patch){const me=lgMe(),D=WLD||{},m=(D.m||{})[me]||{},cur=wlMine(D,me);FB.ref(`leagues/${code}/m/${me}`).set(Object.assign({name:cleanName(saved.name)||"Player",t:+m.t||Date.now(),fav:saved.fav||""},m.ws?{ws:m.ws}:{},{wl:JSON.stringify(Object.assign(cur,patch))})).catch(()=>{})}
+const wlWeek=D=>tDay(+(D.info&&D.info.t)||Date.now());
+const wlN=D=>[1,3,5].includes(+(D.info&&D.info.n))?+D.info.n:5;
+function wlRec(D,k,a,b,uid){const w=D.r&&D.r[wlWeek(D)],x=w&&w[`W${k}q_${lgPair(a,b)}_${uid}`];if(!x)return null;try{const r=JSON.parse(x.res);return Array.isArray(r)?r.map(cleanRes):null}catch(e){return null}}
+// standings after the qualifying duels: 3 points a win, 1 a draw, then rounds won minus lost, then rounds won
+function wlTable(code,D){
+ const ids=Object.keys(D.m||{}).filter(id=>/^[a-z0-9]{10}$/.test(id)).slice(0,2),n=wlN(D),rows=ids.map(id=>({id,name:cleanName(D.m[id].name)||"Player",p:0,w:0,d:0,l:0,f:0,a:0,done:0}));
+ if(ids.length<2)return rows;
+ const [A,B]=rows;
+ for(let k=1;k<=n;k++){const ra=wlRec(D,k,A.id,B.id,A.id),rb=wlRec(D,k,A.id,B.id,B.id);if(ra)A.done++;if(rb)B.done++;if(!ra||!rb)continue;
+  let sa=0,sb=0;for(let i=0;i<5;i++){const w=duWinner(ra[i]||{fail:true,cost:99,time:0},rb[i]||{fail:true,cost:99,time:0});if(w===0)sa++;else if(w===1)sb++}
+  A.p++;B.p++;A.f+=sa;A.a+=sb;B.f+=sb;B.a+=sa;if(sa>sb){A.w++;B.l++}else if(sb>sa){B.w++;A.l++}else{A.d++;B.d++}}
+ rows.forEach(r=>r.pts=r.w*3+r.d);
+ return rows.sort((x,y)=>y.pts-x.pts||(y.f-y.a)-(x.f-x.a)||y.f-x.f||lgHash(code+x.id)-lgHash(code+y.id));
+}
+const wlPacksFor=rank=>rank===1?["gold","silver"]:["gold"];
+const WLPTS={GK:6,DEF:6,MID:5,FWD:4};
+function wlPoints(p,st){if(!st||!st.pl)return 0;return 2+(st.g||0)*WLPTS[p.pos]+(st.a||0)*3+(st.cs?(p.pos==="GK"||p.pos==="DEF"?4:p.pos==="MID"?1:0):0)}
+function wlStats(D){const by=D.info&&D.info.by;try{return JSON.parse((D.m||{})[by]&&D.m[by].ws||"{}")||{}}catch(e){return {}}}
+function renderWL(){
+ const me=lgMe();$("meta").innerHTML="";
+ if(ROOM||!FB){$("sub").innerHTML="Weekend League";$("view").innerHTML=bpv(`<p class="msg">${typeof ROOMWAIT!=="undefined"&&ROOMWAIT?"Connecting…":"Only on the public site."}</p>`);$("play").innerHTML="";return}
+ const code=saved.wlCode&&/^[a-z0-9]{5}$/.test(saved.wlCode)?saved.wlCode:null;
+ if(!code){wlListen(null);
+  $("sub").innerHTML="Weekend League · test";
+  $("view").innerHTML=bpv(`<div class="wr"><p class="wrt">Test mode</p><h3 class="wrn">Weekend League</h3>
+   <ol class="wrh" style="margin-bottom:12px"><li><b>1</b>Qualify: duels against each other</li><li><b>2</b>Open packs by your place</li><li><b>3</b>Pick 5 + captain for Matchweek ${WLGW.n}</li></ol>
+   <p class="wrm">Real Premier League players, picked from the season's top scorers, assisters and clean-sheet keepers with the easier fixtures this matchweek. Deadline: ${wlTime(WLGW.deadline)}.</p></div>
+   <div class="lgn2"><div class="lgbox"><p>＋ New test</p><select id="wln"><option value="5">5 qualifying duels</option><option value="3">3 qualifying duels</option><option value="1">1 qualifying duel</option></select><button class="go" id="wlnew">Create</button></div>
+   <div class="lgbox"><p>🔑 Join with a code</p><input id="wlj" class="lgcode" maxlength="5" autocomplete="off" placeholder="ABCDE"><button class="go" id="wljoin">Join</button></div></div><p class="msg" id="pmsg" role="status"></p>`);
+  $("play").innerHTML="";
+  const join=c=>{saved.wlCode=c;store();FB.ref(`leagues/${c}/m/${me}`).set({name:cleanName(saved.name)||"Player",t:Date.now(),fav:saved.fav||"",wl:"{}"}).catch(()=>{});render()};
+  $("wlnew").addEventListener("click",()=>{const c=rid(5);FB.ref(`leagues/${c}/info`).set({name:"Weekend League test",by:me,t:Date.now(),wl:1,n:+$("wln").value}).then(()=>join(c)).catch(()=>{$("pmsg").textContent="Couldn't create it. Try again."})});
+  $("wljoin").addEventListener("click",()=>{const c=$("wlj").value.trim().toLowerCase();if(!/^[a-z0-9]{5}$/.test(c)){$("pmsg").textContent="The code has 5 characters.";return}
+   FB.ref("leagues/"+c).once("value").then(s=>{const D=s.val();if(!D||!D.info||!D.info.wl){$("pmsg").textContent="No Weekend League test with that code.";return}
+    const ids=Object.keys(D.m||{});if(ids.length>=2&&!ids.includes(me)){$("pmsg").textContent="This test already has 2 players.";return}join(c)}).catch(()=>{$("pmsg").textContent="Couldn't reach it. Try again."})});
+  return}
+ wlListen(code);const D=WLD;
+ const leave=`<div class="wrl"><button class="lnk" id="wlleave">Leave this test</button></div>`;
+ const bindLeave=()=>$("wlleave")?.addEventListener("click",()=>{if(!confirm("Leave this Weekend League test?"))return;saved.wlCode=null;saved.wlPlay=null;store();wlListen(null);render()});
+ if(!D){$("sub").innerHTML="Weekend League";$("view").innerHTML=bpv(`<p class="msg">Loading…</p>`);$("play").innerHTML=leave;bindLeave();return}
+ const mem=D.m||{},ids=Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)).slice(0,2),nm=id=>cleanName(mem[id]&&mem[id].name)||"Player",opp=ids.find(id=>id!==me),n=wlN(D);
+ if(!mem[me])FB.ref(`leagues/${code}/m/${me}`).set({name:cleanName(saved.name)||"Player",t:Date.now(),fav:saved.fav||"",wl:"{}"}).catch(()=>{});
+ // playing a qualifying duel
+ const P=saved.wlPlay&&saved.wlPlay.code===code?saved.wlPlay:null;
+ if(P&&P.go){renderWLPlay(P,D,nm(P.opp));return}
+ // 1 waiting for the second player
+ if(!opp){$("sub").innerHTML="Weekend League · test";
+  $("view").innerHTML=bpv(`<div class="wr"><p class="wrt">Waiting room</p><h3 class="wrn">Weekend League</h3><div class="wrc"><span>Code</span><b>${esc(code.toUpperCase())}</b><div class="row"><button class="go sm" id="wlcopy">Copy code</button></div></div><p class="wrs"><b>1</b> of 2 players<span class="dots"><i></i><i></i><i></i></span></p><p class="wrm">Send the code to your mate. ${n} qualifying duel${n>1?"s":""}, 5 rounds each, Pro.</p></div>`);
+  $("play").innerHTML=leave;bindLeave();$("wlcopy").addEventListener("click",()=>{navigator.clipboard.writeText(code.toUpperCase()).then(()=>{$("wlcopy").textContent="Copied ✓"}).catch(()=>{})});return}
+ const rows=wlTable(code,D),mine=rows.find(r=>r.id===me),theirs=rows.find(r=>r.id===opp),allDone=mine.done>=n&&theirs.done>=n;
+ const tableH=`<table class="lt lgt"><thead><tr><td></td><td>Player</td><td>P</td><td>W</td><td>D</td><td>L</td><td>+/-</td><td>Pts</td></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===me?"me":""}"><td class="md">${i?"🥈":"🥇"}</td><td>${esc(r.name)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.f-r.a>0?"+":""}${r.f-r.a}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table>`;
+ // 2 qualifying duels
+ if(!allDone){
+  $("sub").innerHTML=`Weekend League · qualifying · ${esc(nm(me))} vs ${esc(nm(opp))}`;
+  const k=mine.done+1;
+  $("view").innerHTML=bpv(`<span class="lab" style="display:inline-block;margin-bottom:6px">Qualifying · Monday to Friday, squeezed into tonight</span>
+   <div class="got">${Array.from({length:n},(_,i)=>{const ra=wlRec(D,i+1,me,opp,me),rb=wlRec(D,i+1,me,opp,opp);return `<span>Duel ${i+1}: ${ra?"✓ you":"– you"} · ${rb?"✓ "+esc(nm(opp)):"– "+esc(nm(opp))}</span>`}).join("")}</div>
+   ${tableH}<p class="msg">Win 3, draw 1. Place 1 gets a Gold and a Silver pack, place 2 a Gold pack.</p>`);
+  $("play").innerHTML=(mine.done<n?`<button class="go big" id="wlplay">${P&&P.k===k&&P.r?"Continue":"Play"} duel ${k} of ${n}</button>`:`<p class="msg">You've played all ${n}. Waiting for ${esc(nm(opp))}.</p>`)+leave;
+  $("wlplay")?.addEventListener("click",()=>{let Q=saved.wlPlay;if(!Q||Q.code!==code||Q.k!==k)Q=saved.wlPlay={code,k,opp,items:lgItems(lgShift(utcDay(),k)),r:0,res:[],L:null};Q.go=true;store();render();window.scrollTo(0,0)});
+  bindLeave();return}
+ // 3 packs and team
+ const rank=rows.findIndex(r=>r.id===me)+1,packs=wlPacksFor(rank).map((t,i)=>({tier:t,pl:wlPack(code,me,t,i)})),W=wlMine(D,me),opened=W.open||[],locked=Date.now()>=WLGW.deadline;
+ const plRow=(p,extra="")=>{const f=wlFix(p.c);return `<div class="wpl ${p.tier}" ${extra}><span class="pos ${p.pos}">${p.pos}</span><div><b>${esc(p.n)}</b><small>${esc(p.c)} · ${esc(p.why)}${f?` · ${f.ha==="H"?"vs":"at"} ${esc(f.opp)}`:""}</small></div></div>`};
+ if(opened.length<packs.length&&!locked){
+  $("sub").innerHTML=`Weekend League · you finished ${rank===1?"1st 🥇":"2nd 🥈"}`;
+  $("view").innerHTML=bpv(`${tableH}<p class="turn" style="text-align:center;margin-top:10px">Your reward: ${packs.map(p=>WLTIER[p.tier]).join(" + ")}</p>
+   <div class="packs">${packs.map((p,i)=>`<button class="wpack ${p.tier} ${opened.includes(i)?"done":""}" data-p="${i}" ${opened.includes(i)?"disabled":""}>${opened.includes(i)?"":'<span class="shine"></span>'}${WLTIER[p.tier].toUpperCase()}<small>${opened.includes(i)?"opened":"tap to open"}</small></button>`).join("")}</div>
+   ${opened.length?`<div class="coll">${opened.flatMap(i=>packs[i].pl).map(p=>plRow(p)).join("")}</div>`:""}`);
+  $("play").innerHTML=leave;bindLeave();
+  document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>wlOpen(packs[+b.dataset.p],()=>wlSave(code,{open:[...new Set([...opened,+b.dataset.p])]}))));
+  return}
+ const own=packs.flatMap(p=>p.pl),team=Array.isArray(W.team)?W.team.filter(i=>own[i]):[],cap=Number.isInteger(W.cap)&&team.includes(W.cap)?W.cap:null;
+ const need={GK:1,DEF:1,MID:2,FWD:1},have=pos=>team.filter(i=>own[i].pos===pos).length,full=team.length===5,ready=full&&cap!==null&&W.lock;
+ const st=wlStats(D),by=D.info&&D.info.by,theirW=wlMine(D,opp),theirPacks=wlPacksFor(rank===1?2:1).map((t,i)=>({tier:t,pl:wlPack(code,opp,t,i)})),theirOwn=theirPacks.flatMap(p=>p.pl);
+ // 4 matchweek: both teams, points
+ if(ready||locked){
+  const teamOf=(o,w)=>(Array.isArray(w.team)?w.team:[]).filter(i=>o[i]).map(i=>Object.assign({},o[i],{cap:w.cap===i}));
+  const T1=teamOf(own,W),T2=teamOf(theirOwn,theirW),tot=T=>T.reduce((s,p)=>s+wlPoints(p,st[p.n])*(p.cap?2:1),0);
+  const show=Date.now()>=WLGW.deadline||(theirW.lock&&W.lock);
+  const side=(T,who)=>`<div class="box"><p class="msg" style="margin:0 0 6px">${esc(who)} · <b style="color:var(--card)">${tot(T)} pts</b></p><div class="coll">${T.length?T.map(p=>{const s=st[p.n],f=wlFix(p.c);return `<div class="wpl ${p.tier}" style="animation:none"><span class="pos ${p.pos}">${p.pos}</span><div><b>${esc(p.n)}${p.cap?'<span class="cap">C</span>':""}</b><small>${esc(p.c)}${f?` · ${f.ha==="H"?"vs":"at"} ${esc(f.opp)} · ${wlTime(f.t)}`:""}${s&&s.pl?` · ${s.g?"⚽".repeat(s.g):""}${s.a?"🅰️".repeat(s.a):""}${s.cs?"🧤":""}`:""}</small></div><span class="lpts">${wlPoints(p,s)*(p.cap?2:1)}</span></div>`}).join(""):'<p class="msg">No team yet.</p>'}</div></div>`;
+  $("sub").innerHTML=`Weekend League · Matchweek ${WLGW.n}`;
+  $("view").innerHTML=bpv(`${side(T1,nm(me)+" (you)")}${show?side(T2,nm(opp)):`<p class="msg">${esc(nm(opp))}'s team shows when he has locked it in, or at the deadline (${wlTime(WLGW.deadline)}).</p>`}
+   <p class="msg">Points: plays 2 · goal FWD 4, MID 5, DEF/GK 6 · assist 3 · clean sheet GK/DEF 4, MID 1 · captain × 2.</p>
+   ${by===me?`<details class="bset" id="wlst"><summary>⚙ Enter real results (after the matches)</summary><p class="msg">Played, goals, assists, clean sheet for every player in both teams.</p>${[...T1,...T2].filter((p,i,a)=>a.findIndex(q=>q.n===p.n)===i).map(p=>{const s=st[p.n]||{};return `<div class="wst" data-n="${esc(p.n)}"><b>${esc(p.n)}</b><label><input type="checkbox" data-k="pl" ${s.pl?"checked":""}> played</label><label>⚽<input type="number" min="0" max="5" data-k="g" value="${s.g||0}"></label><label>🅰️<input type="number" min="0" max="5" data-k="a" value="${s.a||0}"></label><label><input type="checkbox" data-k="cs" ${s.cs?"checked":""}> clean sheet</label></div>`}).join("")}<button class="go" id="wlsave">Save results</button></details>`:`<p class="msg">${esc(nm(by))} enters the real results after the matches.</p>`}`);
+  $("play").innerHTML=(locked?"":`<button class="skip" id="wledit">Change my team (until ${wlTime(WLGW.deadline)})</button>`)+leave;bindLeave();
+  $("wledit")?.addEventListener("click",()=>wlSave(code,{lock:false}));
+  $("wlsave")?.addEventListener("click",()=>{const o={};document.querySelectorAll(".wst").forEach(r=>{const g=k=>r.querySelector(`[data-k="${k}"]`);o[r.dataset.n]={pl:g("pl").checked,g:Math.max(0,Math.min(5,+g("g").value||0)),a:Math.max(0,Math.min(5,+g("a").value||0)),cs:g("cs").checked}});
+   const m=mem[me]||{};FB.ref(`leagues/${code}/m/${me}`).set({name:m.name||cleanName(saved.name)||"Player",t:+m.t||Date.now(),fav:m.fav||"",wl:m.wl||"{}",ws:JSON.stringify(o)}).catch(()=>{})});
+  return}
+ // pick 1 GK, 1 DEF, 2 MID, 1 FWD + captain
+ $("sub").innerHTML=`Weekend League · pick your 5 · deadline ${wlTime(WLGW.deadline)}`;
+ $("view").innerHTML=bpv(`<p class="turn" style="margin-top:0">${team.length}/5 · ${["GK","DEF","MID","FWD"].map(p=>`${p} ${have(p)}/${need[p]}`).join(" · ")}</p><p class="msg">Tap to pick, then choose a captain (double points).</p>
+  <div class="coll">${own.map((p,i)=>{const on=team.includes(i),f=wlFix(p.c);return `<div class="wpl ${p.tier} ${on?"pick":""}" data-i="${i}" style="cursor:pointer;animation:none"><span class="pos ${p.pos}">${p.pos}</span><div><b>${esc(p.n)}${cap===i?'<span class="cap">C</span>':""}</b><small>${esc(p.c)} · ${esc(p.why)}${f?` · ${f.ha==="H"?"vs":"at"} ${esc(f.opp)} · ${wlTime(f.t)}`:""}</small></div>${on?`<button class="capb ${cap===i?"on":""}" data-c="${i}">Captain</button>`:""}</div>`}).join("")}</div>`);
+ $("play").innerHTML=`<button class="go big" id="wllock" ${full&&cap!==null?"":"disabled"}>${!full?`Pick ${5-team.length} more`:cap===null?"Choose a captain":"Lock in my team"}</button>`+leave;bindLeave();
+ document.querySelectorAll("[data-i]").forEach(r=>r.addEventListener("click",e=>{if(e.target.dataset.c)return;const i=+r.dataset.i,t=[...team];const k=t.indexOf(i);
+  if(k>=0){t.splice(k,1);wlSave(code,{team:t,cap:cap===i?null:cap});return}
+  if(t.length>=5||t.filter(j=>own[j].pos===own[i].pos).length>=need[own[i].pos])return;t.push(i);wlSave(code,{team:t,cap})}));
+ document.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>wlSave(code,{team,cap:+b.dataset.c})));
+ $("wllock").addEventListener("click",()=>wlSave(code,{team,cap,lock:true}));
+}
+function wlOpen(pack,done){
+ const ov=document.createElement("div");ov.className="wopen";
+ ov.innerHTML=`<div class="wpack ${pack.tier} shake"><span class="shine"></span>${WLTIER[pack.tier].toUpperCase()}<small>opening…</small></div>`;document.body.appendChild(ov);
+ setTimeout(()=>{ov.innerHTML=`<div class="burst"></div><p class="big" style="color:var(--card);font:400 28px/1 Anton,Impact,sans-serif">${WLTIER[pack.tier]} pack</p><div class="reveal" id="wrv"></div><button class="go big" id="wok" style="max-width:360px;visibility:hidden">Add to my squad</button>`;
+  pack.pl.forEach((p,k)=>setTimeout(()=>{const f=wlFix(p.c);$("wrv").insertAdjacentHTML("beforeend",`<div class="wpl ${p.tier}"><span class="pos ${p.pos}">${p.pos}</span><div><b>${esc(p.n)}</b><small>${esc(p.c)} · ${esc(p.why)}${f?` · ${f.ha==="H"?"vs":"at"} ${esc(f.opp)}`:""}</small></div></div>`);if(k===pack.pl.length-1)$("wok").style.visibility="visible"},500+k*650));
+  $("wok").addEventListener("click",()=>{ov.remove();done()})},1500);
+}
+function renderWLPlay(P,D,opn){
+ const items=P.items;
+ const post=()=>{const me=lgMe(),k=`W${P.k}q_${lgPair(me,P.opp)}_${me}`,res=P.res.map(x=>x?{fail:!!x.fail,cost:x.cost,time:Math.round(x.time||0),label:String(x.label||"").slice(0,30)}:null);
+  if(!P.posted){P.posted=true;store();FB.ref(`leagues/${P.code}/r/${wlWeek(D)}/${k}`).set({a:me,b:P.opp,sa:res.filter(x=>x&&!x.fail).length,sb:0,res:JSON.stringify(res),t:Date.now()}).catch(()=>{P.posted=false;store()})}};
+ if(P.r>=items.length){post();
+  $("sub").innerHTML=`Qualifying duel ${P.k} vs ${esc(opn)}`;
+  $("view").innerHTML=bpv(`<div class="got">${P.res.map((r,i)=>`<span>${i+1}. ${esc(items[i].own?"♥ "+FCN[items[i].g==="cp"?"cp":items[i].g]:GNAME[items[i].g])}: ${r?esc(r.label):"–"}</span>`).join("")}</div><p class="msg">Saved. The table counts the duel once ${esc(opn)} has played it too.</p>`);
+  $("play").innerHTML=`<button class="go big" id="wldone">Back to the table</button>`;
+  $("wldone").addEventListener("click",()=>{saved.wlPlay=null;store();render();window.scrollTo(0,0)});return}
+ const it=items[P.r];
+ if(!P.L||P.L.r!==P.r){P.L=Object.assign(rLocal(it),{r:P.r});store()}
+ const L=P.L,lab=it.own?`♥ ${FAN[it.ck]?FAN[it.ck].s:""} · ${FCN[it.g==="cp"?"cp":it.g]}`:GNAME[it.g];
+ $("sub").innerHTML=`Duel ${P.k} vs ${esc(opn)} · ${esc(lab)} · ${P.r+1} of ${items.length}`;
+ $("view").innerHTML=bpv(rView(it,L));$("play").innerHTML=rControls(it,L);
+ rBind({it,L,label:`Round ${P.r+1} of ${items.length} · ${lab}`,intro:P.r===0?{t:`Qualifying duel ${P.k}`,a:cleanName(saved.name)||"You",b:opn,s:"Pro · 5 rounds · against the clock"}:null,
+  finish:res=>{if(L.done)return;L.done=true;P.res[P.r]={fail:!!res.fail,cost:res.cost,label:res.label,time:Date.now()-(L.t0||Date.now())};P.r++;P.L=null;store();
+   $("view").innerHTML=bpv(`<p class="turn">${res.fail?"❌":"✅"} ${esc(rAnswer(it))}</p>`+rView(it,L));
+   $("play").innerHTML=`<button class="go big" id="wnx">${P.r<items.length?"Next round":"Finish"}</button>`;
+   $("wnx").addEventListener("click",()=>{render();window.scrollTo(0,0)});$("wnx").focus()},
   redraw:()=>{store();render()}});
 }
 /* ---------- Leaderboard: built from the Daily Cup results (daily/{day}/{uid}) ---------- */

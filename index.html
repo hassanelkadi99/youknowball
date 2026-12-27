@@ -244,6 +244,7 @@ h1 span{color:var(--card)}
 .lgt td{padding:7px 5px;text-align:center;font-size:14px}.lgt td:nth-child(2){text-align:left;font-weight:700}.lgt thead td{font-size:11px;font-weight:800;opacity:.6;border-top:0}
 .fx{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;padding:8px 12px;border:1px solid #ffffff33;border-radius:12px}
 .go.sm{min-height:36px;padding:0 14px;font-size:14px}
+.bset{margin:12px 0 0;padding:8px 12px;border:1px solid #ffffff33;border-radius:12px;text-align:left}.bset summary{cursor:pointer;font-weight:700}.bset .igrp{margin-top:8px}.lgl{display:grid;gap:8px}.lgi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:12px 14px;border:2px solid #ffffff33;border-radius:14px;background:#00000026;color:var(--chalk);font:inherit;cursor:pointer}.lgi b{font-size:17px}.lgi span{font-size:13px;opacity:.85}.lgi.hot{border-color:var(--card,#ffd21f)}.fx.mefx{border-color:var(--card,#ffd21f)}.lgw{margin-top:14px}.lgw summary{cursor:pointer;font-weight:700}
 .inc{position:relative;margin:0 0 12px;padding:10px 0;border:2px solid var(--card);border-radius:14px}
 .lbn{display:block;font-size:12px;opacity:.65;font-weight:400}
 .lt .pt{text-align:right;font:400 22px/1 Anton,Impact,sans-serif;width:56px}
@@ -1150,7 +1151,21 @@ function freshMX(not){
  return {i,lv,hide:pick.sort((a,b)=>a-b),found:[],lives:3,tries:[],done:false,msg:""};
 }
 const waPool=lv=>{const out=[];T.forEach((x,i)=>{const d=x.d|0;if(lv===2?d===2:lv===1?d<2:d===0)out.push(i)});return out};
-const freshWA=not=>{const lv=LV(),pool=waPool(lv),k=rnd(pool.length,pool.indexOf(not),"wa"+lv,k=>"wa:"+pool[k]);return {i:pool[k],lv,start:3-lv,shown:3-lv,tries:[],done:false,won:false,msg:""}};
+// Who Am I by league: a player counts for a league if he played for a club from it (career data, otherwise these clubs)
+const WALG={pl:["Premier League","Arsenal|Chelsea|Manchester City|Manchester United|Liverpool|Tottenham|Tottenham Hotspur|Everton|Aston Villa|Leicester City|West Ham United|West Ham|Crystal Palace|Sunderland|Burnley|Southampton|Birmingham City|Fulham|Brentford|Reading|Derby County|Bolton Wanderers|Stoke City|Watford|West Brom|West Bromwich Albion|Cardiff City|Blackburn Rovers|Blackpool|Wolverhampton Wanderers|Bournemouth|Brighton & Hove Albion|Sheffield United|Norwich City|Hull City|Swansea City|Newcastle United|Nottingham Forest|Wigan Athletic|Ipswich Town|Charlton Athletic|Middlesbrough|Queens Park Rangers|Portsmouth|Leeds United"],
+ ll:["La Liga","Real Madrid|Barcelona|Atlético Madrid|Sevilla|Valencia|Real Sociedad|Celta Vigo|Málaga|Athletic Bilbao|Eibar|Real Betis|Betis|Girona|Valladolid|Getafe|Real Oviedo|Rayo Vallecano|Levante|Huesca|Leganés|Zaragoza|Real Zaragoza|Espanyol|Villarreal|Deportivo La Coruña|Elche|Osasuna|Mallorca|Granada"],
+ sa:["Serie A","Inter|Juventus|Roma|Milan|AC Milan|Napoli|Fiorentina|Udinese|Palermo|Como|Lazio|Atalanta|Torino|Parma|Cremonese|Lecce|Benevento|Cagliari|Salernitana|Genoa|Sampdoria|Reggina|Brescia"],
+ bl:["Bundesliga","Bayern Munich|Bayer Leverkusen|Wolfsburg|Borussia Dortmund|Werder Bremen|VfB Stuttgart|Stuttgart|Hamburger SV|RB Leipzig|Schalke 04|Hoffenheim|Eintracht Frankfurt|Mainz|Hannover 96|Borussia Mönchengladbach|Karlsruher SC|Kaiserslautern|Freiburg"],
+ l1:["Ligue 1","Paris Saint-Germain|Monaco|Lyon|Marseille|Lille|Metz|Rennes|Nice|Le Havre|Caen|Grenoble|Montpellier|Istres|Auxerre|Saint-Étienne|Brest|Boulogne|Guingamp|Le Mans"]};
+const WAEX={"Bukayo Saka":"Arsenal","Alexander Isak":"Borussia Dortmund|Real Sociedad|Newcastle United|Liverpool","Bruno Fernandes":"Udinese|Sampdoria|Manchester United","Cole Palmer":"Manchester City|Chelsea","Moisés Caicedo":"Brighton & Hove Albion|Chelsea","Didier Drogba":"Guingamp|Marseille|Chelsea","Andrea Pirlo":"Brescia|Inter|Reggina|Milan|Juventus","Frank Lampard":"West Ham United|Chelsea|Manchester City","Stephen Ireland":"Manchester City|Aston Villa|Newcastle United|Stoke City","Nwankwo Kanu":"Inter|Arsenal|West Bromwich Albion|Portsmouth","Maxi Rodríguez":"Espanyol|Atlético Madrid|Liverpool","Steven Pienaar":"Borussia Dortmund|Everton|Tottenham|Sunderland","Lucas Leiva":"Liverpool|Lazio","Rory Delap":"Derby County|Southampton|Sunderland|Stoke City","Rickie Lambert":"Southampton|Liverpool|West Bromwich Albion|Cardiff City","Papiss Cissé":"Metz|Freiburg|Newcastle United","Yakubu":"Portsmouth|Middlesbrough|Everton|Blackburn Rovers"};
+let WALGM=null;
+function waLgs(i){
+ if(!WALGM){const club={};for(const k in WALG)WALG[k][1].split("|").forEach(c=>club[c]=k);const pm=new Map(P.filter(p=>p.c).map(p=>[p.n,p]));
+  WALGM=T.map(t=>{const p=pm.get(t.n),cl=p?[].concat(p.c,p.l||[]).map(x=>String(x).replace(/\*$/,"")):(WAEX[t.n]||"").split("|");return new Set(cl.map(c=>club[c]).filter(Boolean))})}
+ return WALGM[i]||new Set();
+}
+const waPoolLg=lv=>{const g=saved.waLg,p=waPool(lv);if(!WALG[g])return p;const f=p.filter(i=>waLgs(i).has(g));return f.length?f:p};
+const freshWA=not=>{const lv=LV(),pool=waPoolLg(lv),k=rnd(pool.length,pool.indexOf(not),"wa"+lv+(WALG[saved.waLg]?saved.waLg:""),k=>"wa:"+pool[k]);return {i:pool[k],lv,start:3-lv,shown:3-lv,tries:[],done:false,won:false,msg:""}};
 const freshCP=not=>({i:cpPick(),lv:LV(),tries:[],done:false,won:false,msg:"",hint:false});
 const cpPick=()=>CPPOOL[rnd(CPPOOL.length,-1,CPPOOL.length,k=>"p:"+CPPOOL[k])];
 const cpMax=lv=>lv===2?2:3,cpHint=lv=>lv===0?1:lv===1?2:99;
@@ -1175,7 +1190,7 @@ const isSingle=n=>n.split(" ").length===1;
 
 const BRAND="You Know Ball? Prove It.";
 // id, title (first part, highlighted part), icon, one line
-const GAMES=[["dc","Daily","Cup","📅","5 Pro puzzles a day, against the clock. One try. Leaderboard."],["md","","Matchday","⚡","Every weekend: up to 20 duels, live events, one table."],["lc","Live","Cup","🏆","Up to 8 friends, same puzzles, live table."],["du","Online","Duel","1v1","Any game 1 v 1 against a friend, online."],["lg","Online","League","🏟️","Your own league with friends. A matchday every day, one table."],["lb","","Leaderboard","🏅","Daily Cup points: today, this week, all time."],["fc","Fan","Check","♥","Pick your club. 10 random rounds about it."],["n5","Name","5","5","Name any 5 from a list. Against the clock."],["tr","Forgotten","Transfers","⇄","Guess the player from a transfer you forgot."],["fs","Final","Score","2–1","Famous matches: guess the final score."],["mx","Missing","XI","XI","Line-ups with gaps. Names or flags, against the clock."],["wa","Who Am","I?","WHO","Facts and team-mates as clues. Two minutes."],["cp","Career","Path","→","Just the clubs, in order. One minute."],["bp","Bid &","Prove","VS","Bluff your mate, then prove it against the clock."],["ro","Rondo","Chain","⟳","Club, player, club… no player twice. Two players."],["t7","Top","10","10","Name the list. The lower the spot, the more points."],["sw","Swipe","It","⇆","A question, then swipe the cards. Against the clock."],["sn","Shirt","Numbers","#","Guess the number he wore."],["em","Emoji","Riddles","😈","Which club or player do the emojis stand for?"]];
+const GAMES=[["dc","Daily","Cup","📅","5 Pro puzzles a day, against the clock. One try. Leaderboard."],["md","","Matchday","⚡","Every weekend: up to 20 duels, live events, one table."],["lc","Live","Cup","🏆","Up to 8 friends, same puzzles, live table."],["du","Online","Duel","1v1","Any game 1 v 1 against a friend, online."],["lg","Online","League","🏟️","Leagues with your friends. Weekly draw, one match a day, play it when you like."],["lb","","Leaderboard","🏅","Daily Cup points: today, this week, all time."],["fc","Fan","Check","♥","Pick your club. 10 random rounds about it."],["n5","Name","5","5","Name any 5 from a list. Against the clock."],["tr","Forgotten","Transfers","⇄","Guess the player from a transfer you forgot."],["fs","Final","Score","2–1","Famous matches: guess the final score."],["mx","Missing","XI","XI","Line-ups with gaps. Names or flags, against the clock."],["wa","Who Am","I?","WHO","Facts and team-mates as clues. Two minutes."],["cp","Career","Path","→","Just the clubs, in order. One minute."],["bp","Bid &","Prove","VS","Bluff your mate, then prove it against the clock."],["ro","Rondo","Chain","⟳","Club, player, club… no player twice. Two players."],["t7","Top","10","10","Name the list. The lower the spot, the more points."],["sw","Swipe","It","⇆","A question, then swipe the cards. Against the clock."],["sn","Shirt","Numbers","#","Guess the number he wore."],["em","Emoji","Riddles","😈","Which club or player do the emojis stand for?"]];
 // modes switched off for now (Matchday stays in the code)
 const HIDDEN=["md"];
 let SPLASH=true;
@@ -1224,18 +1239,21 @@ function render(){
 // every game can be left at any time, not only after the last round
 function addLeave(){
  const t=G.tab,pl=$("play");
- if(SPLASH||!pl||G.onb||!GAMES.find(x=>x[0]===t)||["lb","lg"].includes(t))return;
+ if(SPLASH||!pl||G.onb||!GAMES.find(x=>x[0]===t)||t==="lb")return;
+ if(t==="lg"&&!(saved.lgPlay&&saved.lgPlay.go&&saved.lgPlay.r<(saved.lgPlay.items||[]).length))return;
  if(pl.querySelector("#dquit,#cleave,#lex,#dleave,#xleave,#lvgame,#mdback,#dlg,#igo,#dgo"))return;
  let live=false;
  if(INTRO.includes(t))live=!!(G.go&&G.go[t]);
  else if(t==="fc")live=!!saved.fc;
  else if(t==="dc")live=!!(saved.dc&&saved.dc.day===utcDay()&&saved.dc.r<5&&saved.dc.L&&saved.dc.L.go);
  else if(t==="md")live=!!(saved.md&&saved.md.k);
+ else if(t==="lg")live=true;
  else live=["mp","mx","wa","cp","hl","bp","ro","t7"].includes(t);
  if(!live)return;
  pl.insertAdjacentHTML("beforeend",`<button class="skip" id="lvgame">✕ Leave game</button>`);
  $("lvgame").addEventListener("click",()=>{
   if(t==="dc"&&!confirm("Leave the Daily Cup? Your run stays open, but the clock keeps running."))return;
+  if(t==="lg"){if(!confirm("Leave your match for now? You can continue it today, but the clock keeps running."))return;saved.lgPlay.go=false;store();render();window.scrollTo(0,0);return}
   if(t==="fc"){if(saved.fc&&saved.fc.r<saved.fc.items.length&&!confirm("Leave this Fan Check? This game ends."))return;saved.fc=null;store()}
   if(INTRO.includes(t)&&G.go){G.go[t]=false;if(G.solo&&G.solo[t]&&!G.solo[t].L.done)G.solo[t]=null}
   $("back").click();
@@ -1323,7 +1341,7 @@ function render0(){
  $("tMP").setAttribute("aria-pressed",t==="mp");$("tMX").setAttribute("aria-pressed",t==="mx");$("tWA").setAttribute("aria-pressed",t==="wa");$("tCP").setAttribute("aria-pressed",t==="cp");$("tBP").setAttribute("aria-pressed",t==="bp");$("tHL").setAttribute("aria-pressed",t==="hl");
  lvSync(t);
  if(t==="mp")renderMP();else if(t==="mx")renderMX();else if(t==="wa")renderWA();else if(t==="bp"){renderBP();cuBPDecor()}else if(t==="hl")renderHL();else if(t==="du")renderDU(true);else if(t==="lc")renderLC(true);else if(t==="dc")renderDC();else if(t==="lb")renderLB();else if(t==="fs")renderSolo("fs");else if(t==="tr")renderSolo("tr");else if(t==="lg")renderLG();else if(t==="md")renderMD();else if(t==="em"||t==="sn"||t==="sw"||t==="n5")renderSolo(t);else if(t==="ro")renderRO();else if(t==="t7")renderT7();else if(t==="fc")renderFC();else renderCP();
- if(["mx","wa","cp","tr","fs","hl","em","sn","sw"].includes(t))onlineLink(t);
+ if(["mx","wa","cp","tr","fs","hl","em","sn","sw","n5"].includes(t))onlineLink(t);
 }
 
 // a puzzle that hasn't been touched yet follows a level change made in another game
@@ -1342,14 +1360,19 @@ function lvSync(t){
 const INTRO=["mx","wa","cp","tr","fs","sw","sn","em","n5"];
 const WAL=["Team-mates 🧠","Achievement 🏆","Fun fact 🕵️","Easier ⚽","Giveaway 🔥"];
 const TAG={tr:"Guess the player from the transfer",fs:"Guess the final score",mx:"Line-ups with gaps",wa:"Guess the player from the clues",cp:"Guess the player from his clubs",sw:"Swipe the cards that fit",sn:"Guess the shirt number",em:"Decode the emojis"};
-function renderIntro(t){
+function introSet(t){
  const swSec=[10,15,20].includes(saved.swSec)?saved.swSec:15;
  const grp=(label,html)=>`<div class="igrp"><p class="ilab">${label}</p>${html}</div>`;
  let set="";
  if(t==="mx")set+=grp("Mode",modeSeg());
  set+=grp("Level",lvSeg());
  if(t==="mx"||t==="wa"||t==="cp")set+=grp("Time limit",timeSeg(t));
+ if(t==="wa")set+=grp("League",`<div class="three seg lvseg" role="group" aria-label="League">${[["","All"],...Object.keys(WALG).map(k=>[k,WALG[k][0]])].map(([k,n])=>`<button data-wlg="${k}" aria-pressed="${(WALG[saved.waLg]?saved.waLg:"")===k}">${esc(n)}</button>`).join("")}</div><p class="msg" style="margin:6px 0 0">Players who played for a club from that league.</p>`);
  if(t==="sw")set+=grp("Time per question",`<div class="three seg lvseg" role="group" aria-label="Time">${[10,15,20].map(n=>`<button data-sec="${n}" aria-pressed="${swSec===n}">${n} s</button>`).join("")}</div>`);
+ return set;
+}
+function renderIntro(t){
+ const set=introSet(t);
  $("sub").innerHTML=esc(TAG[t]||"");
  $("meta").innerHTML="";
  $("view").innerHTML=`<div class="intro"><p class="ilab">How to play</p><p class="itxt">${HOWTO[t]||""}</p></div>`+set;
@@ -1358,6 +1381,7 @@ function renderIntro(t){
  bindLv(()=>{});
  if(t==="mx"||t==="wa"||t==="cp")bindTime(()=>{});
  document.querySelectorAll("[data-sec]").forEach(b=>b.addEventListener("click",()=>{saved.swSec=+b.dataset.sec;store();render()}));
+ document.querySelectorAll("[data-wlg]").forEach(b=>b.addEventListener("click",()=>{saved.waLg=b.dataset.wlg;store();render()}));
  $("igo").addEventListener("click",()=>{
   if(t==="mx"){if(G.mxMode==="flags")G.mxf=freshMXF(G.mxf&&G.mxf.i);else G.mx=freshMX(G.mx&&G.mx.i)}
   else if(t==="wa")G.wa=freshWA(G.wa&&G.wa.i);
@@ -1370,9 +1394,25 @@ function renderIntro(t){
 function onlineLink(t){
  const g=t==="mx"?(G.mxMode==="flags"?"mf":"mx"):t;
  if(!RGAMES.includes(g)||!$("play"))return;
- $("play").insertAdjacentHTML("beforeend",`<button class="skip" id="goOnline">⚔ Play ${esc(GNAME[g])} online</button>`+(G.go&&G.go[t]?`<button class="skip" id="goSet">⚙ Level &amp; time</button>`:""));
- $("goSet")?.addEventListener("click",()=>{G.go[t]=false;render();window.scrollTo(0,0)});
+ $("play").insertAdjacentHTML("beforeend",`<button class="skip" id="goOnline">⚔ Play ${esc(GNAME[g])} online</button>`+(G.go&&G.go[t]?`<details class="bset" id="gset" ${G.setOpen===t?"open":""}><summary>⚙ Settings: level, time${t==="mx"?", mode":t==="wa"?", league":""}</summary>${introSet(t)}<p class="msg">Changes count from the next puzzle (or now, if you haven't started this one).</p></details>`:""));
+ if($("gset"))bindGameSet(t);
  $("goOnline").addEventListener("click",()=>{if(!G.du)G.du=freshDU();G.du.game=g;G.tab="du";render();window.scrollTo(0,0)});
+}
+// change level, time, mode or league during a game, without leaving it
+function bindGameSet(t){
+ const box=$("gset");box.addEventListener("toggle",()=>{G.setOpen=box.open?t:null});
+ const fresh=()=>{ // a puzzle that hasn't been touched follows the change at once
+  if(t==="wa"&&G.wa&&!G.wa.tries.length&&!G.wa.done)G.wa=freshWA(G.wa.i);
+  if(t==="cp"&&G.cp&&!G.cp.tries.length&&!G.cp.done)G.cp={...freshCP(),i:cpPick()};
+  if(t==="mx"&&G.mx&&!G.mx.tries.length&&!(G.mx.found||[]).length&&!G.mx.done)G.mx=freshMX(G.mx.i);
+  if(t==="mx"&&G.mxf&&!G.mxf.tries.length&&!G.mxf.done)G.mxf=freshMXF(G.mxf.i);
+  if(G.solo&&G.solo[t]){const S=G.solo[t];if(!(S.L.tries||[]).length&&!S.L.done&&!((S.L.found||[]).length)&&!((S.L.marks||[]).length))G.solo[t]=null}};
+ box.querySelectorAll("[data-lv]").forEach(b=>b.addEventListener("click",()=>{const v=+b.dataset.lv;if(v===LV())return;saved.lvl=v;store();fresh();render()}));
+ box.querySelectorAll("[data-tm]").forEach(b=>b.addEventListener("click",()=>{const v=+b.dataset.tm,tt=b.dataset.tt;saved.tm=saved.tm||{};saved.tm[tt]=v;store();fresh();render()}));
+ box.querySelectorAll("[data-sec]").forEach(b=>b.addEventListener("click",()=>{saved.swSec=+b.dataset.sec;store();fresh();render()}));
+ box.querySelectorAll("[data-wlg]").forEach(b=>b.addEventListener("click",()=>{saved.waLg=b.dataset.wlg;store();fresh();render()}));
+ box.querySelector("#mxn")?.addEventListener("click",()=>{G.mxMode="names";render()});
+ box.querySelector("#mxfl")?.addEventListener("click",()=>{G.mxMode="flags";render()});
 }
 function endBlock(lead,who,pts,txt,nextLabel){
  return `<div class="end"><div>${esc(lead)}</div><div class="who">${esc(who)}</div><div class="pts">${esc(pts)}</div>
@@ -1814,7 +1854,7 @@ function renderBP(){
   $("sub").innerHTML=`Round ${S.round}${c.l?"":" · own topic: the other player judges every answer"}`;
   $("view").innerHTML=bpv(lost+board+`<div class="cat">${esc(c.t)}</div>`
    +(S.bid?`<div class="bid"><b>${S.bid}</b><span>bid by ${nm(S.by)}</span></div>`:`<p class="msg">No bid yet.</p>`)
-   +`<p class="turn">${can(who)?(mine===null?esc(S.names[who])+", your move.":"Your move."):"Waiting for "+esc(S.names[who])+"…"} ${S.secs} seconds to prove it if called out.</p>`);
+   +`<p class="turn">${can(who)?(mine===null?esc(S.names[who])+", your move.":"Your move."):"Waiting for "+esc(S.names[who])+"…"} ${S.secs} seconds to prove it if called out.</p><p class="rot" id="bidt" style="text-align:center">${S.bend?`⏱ ${Math.max(0,Math.ceil((S.bend-Date.now())/1000))} s`:""}</p><p class="msg" style="text-align:center">10 seconds per bid. No bid in time: ${S.bid?"that means “prove it”":"the bid is 1"}.</p>`);
   if(can(who)){
    const min=S.bid+1;
    $("play").innerHTML=`<form class="row" id="f"><input id="g" type="number" inputmode="numeric" min="${min}" max="99" value="${min}" aria-label="Your bid"><button class="go">Bid</button></form>`
@@ -1868,15 +1908,28 @@ function renderBP(){
  $("play").innerHTML=endBlock(won?`${S.names[pv]} proved it: ${yes} of ${S.bid}`:`Busted: only ${yes} of ${S.bid}`,`Point to ${S.names[winner]}`,`${S.names[0]} ${S.score[0]}–${S.score[1]} ${S.names[1]}`,txt,"Next round")
   +(can(0)?`<button class="skip" id="bset">${NET?"Change settings":"Change players or settings"}</button>`:"")+(NET?`<button class="skip" id="bleave2">Leave game</button>`:"");
  if(can(0)){
-  $("play").insertAdjacentHTML("afterbegin",`<div class="sel" style="margin-bottom:10px"><label>Next topic (optional)<select id="nct"><option value="-1" ${S.cat===-1?"selected":""}>Spin the wheel</option>${CATS.map((x,i)=>`<option value="${i}" ${S.cat===i?"selected":""}>${esc(x.t)}</option>`).join("")}<option value="-2" ${S.cat===-2?"selected":""}>Your own topic</option></select></label><label id="nownl" ${S.cat===-2?"":"hidden"}>Your topic<input id="nown" value="${esc(S.own)}" maxlength="80" placeholder="e.g. Brazilians who played for Barcelona"></label></div>`);
+  $("play").insertAdjacentHTML("afterbegin",`<div class="sel" style="margin-bottom:10px"><label>Next topic (optional)<select id="nct"><option value="-1" ${S.cat===-1?"selected":""}>Spin the wheel</option>${CATS.map((x,i)=>`<option value="${i}" ${S.cat===i?"selected":""}>${esc(x.t)}</option>`).join("")}<option value="-2" ${S.cat===-2?"selected":""}>Your own topic</option></select></label><label id="nownl" ${S.cat===-2?"":"hidden"}>Your topic<input id="nown" value="${esc(S.own)}" maxlength="80" placeholder="e.g. Brazilians who played for Barcelona"></label><label>Time to prove it<select id="nsec">${[20,30,45,60].map(n=>`<option value="${n}" ${S.secs===n?"selected":""}>${n} seconds</option>`).join("")}</select></label></div>`);
   $("nct").addEventListener("change",e=>{$("nownl").hidden=e.target.value!=="-2"});
  }else $("play").insertAdjacentHTML("afterbegin",`<p class="msg">${esc(S.names[0])} picks the next topic.</p>`);
- bindEnd(txt,()=>{const sel=$("nct");if(sel&&sel.value==="-2"&&!$("nown").value.trim()){$("nown").focus();return}act(sel?{a:"next",cat:+sel.value,own:$("nown").value}:{a:"next"})});
+ bindEnd(txt,()=>{const sel=$("nct");if(sel&&sel.value==="-2"&&!$("nown").value.trim()){$("nown").focus();return}if($("nsec")&&+$("nsec").value!==S.secs)act({a:"cfg",secs:+$("nsec").value});act(sel?{a:"next",cat:+sel.value,own:$("nown").value}:{a:"next"})});
  $("bset")?.addEventListener("click",()=>act({a:"settings"}));
  $("bleave2")?.addEventListener("click",leaveGame);
  bindLeave();
 }
-function bindLeave(){$("bleave")?.addEventListener("click",leaveGame)}
+function bindLeave(){$("bleave")?.addEventListener("click",leaveGame);bpSetPanel()}
+// ⚙ topic and time, always at hand while playing (the host decides online)
+function bpSetPanel(){
+ const S=G.bp,pl=$("play");if(!S||!pl||$("bpset")||!["spin","bid","result"].includes(S.stage)||S.stage==="result")return;
+ if(NET&&NET.seat!==0)return;
+ pl.insertAdjacentHTML("beforeend",`<details class="bset" id="bpset" ${G.bpSetOpen?"open":""}><summary>⚙ Change topic or time</summary><div class="sel">
+  <label>Topic<select id="bct"><option value="-1" ${S.cat===-1?"selected":""}>Spin the wheel</option>${CATS.map((x,i)=>`<option value="${i}" ${S.cat===i?"selected":""}>${esc(x.t)}</option>`).join("")}<option value="-2" ${S.cat===-2?"selected":""}>Your own topic</option></select></label>
+  <label id="bownl" ${S.cat===-2?"":"hidden"}>Your topic<input id="bown" value="${esc(S.own||"")}" maxlength="80" placeholder="e.g. Brazilians who played for Barcelona"></label>
+  <label>Time to prove it<select id="bsec">${[20,30,45,60].map(n=>`<option value="${n}" ${S.secs===n?"selected":""}>${n} seconds</option>`).join("")}</select></label></div>
+  <button class="go" id="bcfg">Apply</button><p class="msg">${S.bid?"A new topic starts with the next round.":"A new topic starts this round right away."}</p></details>`);
+ const box=$("bpset");box.addEventListener("toggle",()=>{G.bpSetOpen=box.open});
+ $("bct").addEventListener("change",e=>{$("bownl").hidden=e.target.value!=="-2"});
+ $("bcfg").addEventListener("click",()=>{const k=+$("bct").value;if(k===-2&&!$("bown").value.trim()){$("bown").focus();return}G.bpSetOpen=false;act({a:"cfg",cat:k,own:$("bown").value,secs:+$("bsec").value})});
+}
 // 3-2-1 before the proving clock starts, so both know the bid was called
 const bpCounting=()=>{const S=G.bp;return !!S.ends&&S.ends-Date.now()>S.secs*1000};
 function proveLive(){
@@ -1994,9 +2047,12 @@ function apply(o,seat){
   case "start": if(seat===1||S.stage!=="setup")return; S.score=[0,0];S.round=0;S.first=0;S.used=[];bpRound();break;
   case "spin": if(S.stage!=="spin"||S.spun||!ok(S.turn))return;
    {const pl=wheelOrder(S),n=pl.length,mid=(pl.indexOf(S.ci)+.5)*360/n,jit=(Math.random()-.5)*(360/n)*.6;S.rot=360*6+((360-mid-jit)%360+360)%360;S.spun=true}break;
-  case "startbid": if(S.stage!=="spin"||!S.spun||!ok(S.turn))return; S.stage="bid";break;
-  case "bid": {const v=Math.floor(+o.v);if(S.stage!=="bid"||!ok(S.turn)||!(v>S.bid)||v>99)return;S.bid=v;S.by=S.turn;S.turn=1-S.turn}break;
-  case "liar": if(S.stage!=="bid"||!S.bid||!ok(S.turn))return; S.stage="prove";S.got=[];S.ends=Date.now()+3000+S.secs*1000;break;
+  case "startbid": if(S.stage!=="spin"||!S.spun||!ok(S.turn))return; S.stage="bid";S.bend=Date.now()+BIDSEC*1000;break;
+  case "bid": {const v=Math.floor(+o.v);if(S.stage!=="bid"||!ok(S.turn)||!(v>S.bid)||v>99)return;S.bid=v;S.by=S.turn;S.turn=1-S.turn;S.bend=Date.now()+BIDSEC*1000}break;
+  // 10 seconds per bid: no bid yet = 1, otherwise not raising means "prove it"
+  case "btime": if(seat===1||S.stage!=="bid"||!S.bend||Date.now()<S.bend)return;
+   if(!S.bid){S.bid=1;S.by=S.turn;S.turn=1-S.turn;S.bend=Date.now()+BIDSEC*1000}else{S.stage="prove";S.got=[];S.ends=Date.now()+3000+S.secs*1000;S.bend=null}break;
+  case "liar": if(S.stage!=="bid"||!S.bid||!ok(S.turn))return; S.stage="prove";S.got=[];S.ends=Date.now()+3000+S.secs*1000;S.bend=null;break;
   case "add": if(S.stage!=="prove"||S.mode!=="typed"||!ok(pv)||bpCounting())return; if(!addAnswer(String(o.t||"").slice(0,40)))return;break;
   case "tap": if(S.stage!=="prove"||S.mode!=="spoken"||!ok(ch)||S.got.length>=60||bpCounting())return; S.got.push({t:o.ok?"✓":"✗",ok:!!o.ok});break;
   case "stop": if(S.stage!=="prove"||!ok(S.mode==="spoken"?ch:pv))return; finishProve();break;
@@ -2008,6 +2064,11 @@ function apply(o,seat){
     if(k===-2){if(ow){S.cat=-2;S.own=ow}}else if(k>=-1&&k<CATS.length){if(k!==S.cat)S.used=[];S.cat=k}}
    bpRound();break;
   case "settings": if(seat===1||S.stage!=="result")return; S.stage="setup";break;
+  // topic and proving time during the game: time from the next proof, a new topic at once if nobody has bid yet
+  case "cfg": {if(seat===1)return;const sc=Math.floor(+o.secs);if([20,30,45,60].includes(sc)&&S.stage!=="prove")S.secs=sc;
+   if(o.cat!==undefined){const k=Math.floor(+o.cat),ow=String(o.own||"").trim().slice(0,80);
+    if(k===-2&&!ow)return;if(k>=-2&&k<CATS.length){if(k!==S.cat)S.used=[];S.cat=k;if(k===-2)S.own=ow;
+     if(S.stage==="spin"&&!S.spun||S.stage==="bid"&&!S.bid||S.stage==="spin"){S.round--;S.first=1-S.first;bpRound()}}}}break;
   default: return;
  }
  if(S.stage==="prove"&&S.got.filter(g=>g.ok===true).length>=S.bid)finishProve();
@@ -2025,7 +2086,7 @@ function bpRound(){
   const others=shuffled(pl.length).map(k=>pl[k]).filter(i=>i!==S.ci).slice(0,11),w=[S.ci,...others];
   S.wo=shuffled(w.length).map(k=>w[k]);
  }else S.ci=S.cat;
- S.turn=S.first;S.first=1-S.first;S.bid=0;S.by=null;S.got=[];S.scored=false;S.spun=false;S.rot=0;S.ends=null;S.stage=S.cat===-1?"spin":"bid";
+ S.turn=S.first;S.first=1-S.first;S.bid=0;S.by=null;S.got=[];S.scored=false;S.spun=false;S.rot=0;S.ends=null;S.stage=S.cat===-1?"spin":"bid";S.bend=S.stage==="bid"?Date.now()+BIDSEC*1000:null;
 }
 function finishProve(){
  const S=G.bp;S.ends=null;
@@ -2057,6 +2118,13 @@ function answerNote(t){
 }
 const answerOK=t=>{const m=answerNote(t);return m===""||m.startsWith("Not on")};
 // the clock: runs out on the host (or the one phone); everyone redraws it
+const BIDSEC=10;
+setInterval(()=>{
+ if(!G||!G.bp||G.bp.stage!=="bid"||!G.bp.bend)return;
+ const S=G.bp,left=Math.max(0,Math.ceil((S.bend-Date.now())/1000)),el=$("bidt");
+ if(el&&G.tab==="bp"){el.textContent=`⏱ ${left} s`;el.classList.toggle("fxhot",left<=3)}
+ if((!NET||NET.seat===0)&&Date.now()>=S.bend)apply({a:"btime"},NET?0:null);
+},250);
 setInterval(()=>{
  if(!G||!G.bp||G.bp.stage!=="prove")return;
  const S=G.bp;
@@ -2115,7 +2183,7 @@ function pres(patch){
 }
 function publish(){
  const st={};GAMEKEYS.forEach(k=>st[k]=G.bp[k]);
- st.rem=G.bp.ends?Math.max(0,G.bp.ends-Date.now()):null;
+ st.rem=G.bp.ends?Math.max(0,G.bp.ends-Date.now()):null;st.brem=G.bp.bend?Math.max(0,G.bp.bend-Date.now()):null;delete st.bend;
  lastPub=Date.now();pres({st});
 }
 function newGame(name,code){
@@ -2172,6 +2240,7 @@ function adopt(st){
  S.got=Array.isArray(st.got)?st.got.slice(0,60).map(g=>({t:String(g&&g.t||"").slice(0,40),ok:g&&g.ok===true?true:g&&g.ok===false?false:null,...(g&&typeof g.v==="boolean"?{v:g.v}:{})})):[];
  S.scored=!!st.scored;S.spun=!!st.spun;S.rot=Number.isFinite(+st.rot)?+st.rot:0;
  S.ends=st.rem==null?null:Date.now()+Math.min(Math.max(+st.rem||0,0),125000);
+ S.bend=st.brem==null?null:Date.now()+Math.min(Math.max(+st.brem||0,0),BIDSEC*1000);
  if(S.stage==="spin"&&!S.spun)ANIM=-1;
 }
 (function getRoom(tries){
@@ -2563,7 +2632,7 @@ const snTries=lv=>lv===2?2:3;
 const HOWTO={
  fc:"Pick your club and play 10 rounds about it: shirt numbers, results, scoreboards (who scored which goal), squads and career paths, in random order. Up to 100 points a round, 1000 is perfect. Your best score for each club is saved.",
  n5:"Name any 5 from the list: players, managers, clubs or countries. Surnames are enough. 75 seconds on Easy, 60 on Medium, 45 on Pro. Three wrong names and it's over.",
- lg:"Make a league and share the code. Each season lasts one week (Monday to Sunday). Every day is a matchday: play every other player once a day in a 5-round duel on Pro level, every round against the clock, so you can collect points all week. A win is 3 points, a draw 1. Same points? Rounds won minus rounds lost decides. Challenge someone and they accept from the league page.",
+ lg:"Create a league or join one with a code. You can be in several leagues. Every Monday there is a new draw: one match a day against one opponent, the whole week. Play your match any time that day, your opponent plays on his own. When you have both played you see who won. Each match is 5 rounds on Pro: four games that change every day plus one question about your own club. A win is 3 points, a draw 1. If only one of you plays, he wins. Same points? Rounds won minus rounds lost decides.",
  lb:"Points come from the Daily Cup, where everyone gets the same puzzles. <b>Today</b> is today's cup, <b>Week</b> adds up the last 7 days, <b>All time</b> adds up every cup since the Pro reset on 27 December 2026. Same points? Fewer cups played wins, then the faster time.",
  md:"Every weekend from Friday 18:00 to Sunday 23:59 (Berlin time). Play up to 20 duels of 3 puzzles, whenever you like. Everyone gets the same puzzles in each duel, and you are matched with the player who played it just before you. Win more rounds than your opponent: win 3 points, draw 1. Live events at fixed times give one extra duel worth double. To qualify, solve 3 puzzles in a row, each from a different game. One miss and the attempt is over. You get 3 attempts per Matchday, and you can qualify from Monday. Ranks: Bronze 9, Silver 18, Gold 30, Elite 45 points.",
  dc:"Five puzzles, the same for everyone today. One try, up to 100 points each. Ties are split by total time.",
@@ -5020,95 +5089,168 @@ function lgSeq(L,gp){
  seq.splice(d%5,0,Object.assign(mine,{alt:theirs}));
  return seq;
 }
-let LGREF=null,LGDATA=null,LGCODE=null;
+let LGREFS={},LGALL={};
 const lgWeek=(day=utcDay())=>{const d=new Date(Date.UTC(+day.slice(0,4),+day.slice(4,6)-1,+day.slice(6)));d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0")};
 const lgShift=(day,n)=>{const d=new Date(Date.UTC(+day.slice(0,4),+day.slice(4,6)-1,+day.slice(6)));d.setUTCDate(d.getUTCDate()+n);return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0")};
-const lgDays=w=>{const out=[];for(let i=0;i<7;i++){const k=lgShift(w,i);if(k>utcDay())break;out.push(k)}return out};
 const lgFmt=d=>`${+d.slice(6)}.${+d.slice(4,6)}.`;
+const LGDAY=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 const lgPair=(a,b)=>a<b?a+"_"+b:b+"_"+a;
+const LGMAX=100,LGMINE=20;
 function lgMe(){if(!saved.uid||!/^[a-z0-9]{10}$/.test(saved.uid)){saved.uid=rid(10);store()}return saved.uid}
+function lgCodes(){if(!Array.isArray(saved.lgCodes))saved.lgCodes=saved.lgCode?[saved.lgCode]:[];return saved.lgCodes.filter(c=>/^[a-z0-9]{5}$/.test(c))}
 function lgListen(code){
- if(LGCODE===code&&LGREF)return;
- if(LGREF)LGREF.off();
- LGCODE=code;LGDATA=null;LGREF=FB.ref("leagues/"+code);
- LGREF.on("value",snap=>{LGDATA=snap.val()||{};if(G.tab==="lg")render()},()=>{LGDATA={};if(G.tab==="lg")render()});
+ if(LGREFS[code]||!FB)return;
+ const ref=FB.ref("leagues/"+code);LGREFS[code]=ref;
+ ref.on("value",snap=>{LGALL[code]=snap.val()||{};if(G.tab==="lg")render()},()=>{LGALL[code]={};if(G.tab==="lg")render()});
 }
-// results since the Pro reset (27 Dec 2026) carry "p_" in their key; older ones no longer count
-const LGK=(day,pr)=>day+"p_"+pr,lgMd=(w,day)=>Math.round((Date.UTC(+day.slice(0,4),+day.slice(4,6)-1,+day.slice(6))-Date.UTC(+w.slice(0,4),+w.slice(4,6)-1,+w.slice(6)))/864e5)+1;
-function lgTable(D,w){
- const mem=D.m||{},ids=Object.keys(mem),rows={};
- ids.forEach(id=>rows[id]={id,name:cleanName(mem[id]&&mem[id].name)||"Player",p:0,w:0,d:0,l:0,f:0,a:0,bonus:0});
- const res=(D.r&&D.r[w])||{};
- Object.keys(res).filter(k=>k.includes("p_")).map(k=>res[k]).forEach(m=>{if(!m||!rows[m.a]||!rows[m.b])return;const A=rows[m.a],B=rows[m.b],sa=+m.sa||0,sb=+m.sb||0;
-  A.p++;B.p++;A.f+=sa;A.a+=sb;B.f+=sb;B.a+=sa;if(sa>sb){A.w++;B.l++}else if(sb>sa){B.w++;A.l++}else{A.d++;B.d++}});
+function lgUnlisten(code){if(LGREFS[code]){LGREFS[code].off();delete LGREFS[code]}delete LGALL[code]}
+function lgUnchallenge(){}function lgReport(){}
+// a fixed order per league and week, so the draw is the same on every phone
+const lgHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const dayStart=day=>Date.UTC(+day.slice(0,4),+day.slice(4,6)-1,+day.slice(6));
+// who is in the draw on a day: everyone who joined before that day (a brand-new league plays from day one)
+function lgMembers(D,day){
+ const mem=D.m||{},all=Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)),t0=dayStart(day);
+ const old=all.filter(id=>(+(mem[id]&&mem[id].t)||0)<t0);
+ return old.length>=2?old:all;
+}
+// the draw: round-robin (circle method). Every day of the week is one round, one match per player, odd number = one has a bye
+function lgFixtures(code,D,day){
+ if(D.info&&+D.info.t&&dayStart(day)+864e5<=+D.info.t)return [];
+ const w=lgWeek(day),ids=lgMembers(D,day).sort((a,b)=>lgHash(a+code+w)-lgHash(b+code+w)||(a<b?-1:1));
+ if(ids.length<2)return [];
+ const arr=ids.length%2?[...ids,null]:[...ids],n=arr.length,R=n-1;
+ const r=(Math.round(lgDayNo(w)/7)*7+Math.round((dayStart(day)-dayStart(w))/864e5))%R;
+ const rot=[arr[0],...arr.slice(1).map((_,i)=>arr[1+((i+r)%R)])],out=[];
+ for(let i=0;i<n/2;i++){const a=rot[i],b=rot[n-1-i];out.push([a,b])}
+ return out;
+}
+const lgOpp=(fx,me)=>{const f=fx.find(p=>p[0]===me||p[1]===me);return f?(f[0]===me?f[1]:f[0]):undefined};
+const lgRecKey=(day,a,b,uid)=>`${day}q_${lgPair(a,b)}_${uid}`;
+function lgRec(D,day,a,b,uid){const x=D.r&&D.r[lgWeek(day)]&&D.r[lgWeek(day)][lgRecKey(day,a,b,uid)];if(!x)return null;let res=null;try{res=JSON.parse(x.res)}catch(e){}return Array.isArray(res)?res.map(cleanRes):null}
+// the result of a match: round by round (fewer clues / faster wins). Someone who didn't play in time loses
+function lgResult(D,day,a,b){
+ const ra=lgRec(D,day,a,b,a),rb=lgRec(D,day,a,b,b),over=day<utcDay();
+ if(!ra&&!rb)return over?{none:1}:null;
+ if(!ra||!rb){if(!over)return {wait:ra?a:b};const has=ra||rb,s=has.filter(x=>x&&!x.fail).length;return ra?{sa:s,sb:0,wo:1}:{sa:0,sb:s,wo:1}}
+ let sa=0,sb=0;for(let i=0;i<Math.max(ra.length,rb.length);i++){const x=ra[i]||{fail:true,cost:99,time:0},y=rb[i]||{fail:true,cost:99,time:0},w=duWinner(x,y);if(w===0)sa++;else if(w===1)sb++}
+ return {sa,sb};
+}
+function lgTable(code,D,w){
+ const mem=D.m||{},rows={};
+ Object.keys(mem).forEach(id=>rows[id]={id,name:cleanName(mem[id]&&mem[id].name)||"Player",p:0,w:0,d:0,l:0,f:0,a:0});
+ for(let k=0;k<7;k++){const day=lgShift(w,k);if(day>utcDay())break;
+  lgFixtures(code,D,day).forEach(([a,b])=>{if(!a||!b||!rows[a]||!rows[b])return;const R=lgResult(D,day,a,b);if(!R||R.none||R.wait)return;
+   const A=rows[a],B=rows[b],sa=R.sa,sb=R.sb,aw=R.wo?sa>=sb&&!!lgRec(D,day,a,b,a):sa>sb,bw=R.wo?!!lgRec(D,day,a,b,b):sb>sa;
+   A.p++;B.p++;A.f+=sa;A.a+=sb;B.f+=sb;B.a+=sa;if(aw){A.w++;B.l++}else if(bw){B.w++;A.l++}else{A.d++;B.d++}})}
  return Object.values(rows).map(r=>Object.assign(r,{pts:r.w*3+r.d})).sort((x,y)=>y.pts-x.pts||(y.f-y.a)-(x.f-x.a)||y.f-x.f||x.name.localeCompare(y.name));
 }
-function lgChallenge(code,opp,oppName){
- const me=lgMe(),room=rid(4),name=saved.lgName||"Player";
- FB.ref(`leagues/${code}/c/${opp}`).set({from:me,name,room,t:Date.now()}).catch(()=>{});
- G.du=freshDU();G.du.myName=name;G.du.league={code,week:lgWeek(),day:utcDay(),a:me,b:opp,oppName};
- G.du.st={stage:"lobby",names:[name,oppName||"Player 2"],game:"mix",rounds:5,mid:"",seq:[],r:0,res:[],score:[0,0],hp:null};G.du.loc=null;
- duOpen(0,room,name);G.tab="du";render();window.scrollTo(0,0);
+// my puzzles for a matchday: today's four games plus one question about my club, all Pro and none I've seen
+function lgItems(day){
+ const d=lgDayNo(day),cats=lgCats(day),fav=FAN[saved.fav]?saved.fav:FCK[0];
+ const items=cats.map(g=>rItem(g,null,2));
+ const ok=FCTYPES.map((_,n)=>FCTYPES[(d+n)%FCTYPES.length]).filter(x=>fcHas(fav,x)),t=ok.find(x=>!cats.includes(x))||ok[0]||"fs";
+ items.splice(d%5,0,fcOne(fav,t,k=>seenHas(k)));
+ return items;
 }
-function lgUnchallenge(L){if(FB&&L)FB.ref(`leagues/${L.code}/c/${L.b}`).remove().catch(()=>{})}
-function lgAccept(code,c){
- const me=lgMe(),name=saved.lgName||"Player";
- FB.ref(`leagues/${code}/c/${me}`).remove().catch(()=>{});
- G.du=freshDU();G.du.myName=name;G.du.league={code,week:lgWeek(),day:utcDay(),a:c.from,b:me,oppName:c.name,guest:true};G.du.st=null;G.du.loc=null;
- duOpen(1,c.room,name);G.tab="du";render();window.scrollTo(0,0);
+function lgJoin(c,ln){
+ const me=lgMe(),n=cleanName(saved.name)||"Player",codes=lgCodes();
+ if(!codes.includes(c))codes.push(c);saved.lgCodes=codes;delete saved.lgCode;store();
+ FB.ref(`leagues/${c}/m/${me}`).set({name:n,t:Date.now(),fav:saved.fav||""}).catch(()=>{});
+ G.lgv=c;render();window.scrollTo(0,0);
 }
-function lgReport(L,st){
- if(!FB||L.guest)return;
- const ref=FB.ref(`leagues/${L.code}/r/${L.week}/${LGK(L.day||utcDay(),lgPair(L.a,L.b))}`);
- ref.set({a:L.a,b:L.b,sa:st.score[0],sb:st.score[1],t:Date.now()}).catch(()=>{});
-}
+function lgPlayKey(code,day){return code+":"+day}
 function renderLG(){
- const me=lgMe(),code=saved.lgCode;
+ const me=lgMe(),codes=lgCodes(),today=utcDay(),w=lgWeek(today);
  $("meta").innerHTML="";
  if(ROOM||!FB){$("sub").innerHTML="Online League";$("view").innerHTML=bpv(`<p class="msg">${typeof ROOMWAIT!=="undefined"&&ROOMWAIT?"Connecting…":"The league is only on the public site."}</p>`);$("play").innerHTML="";return}
- if(!code){
-  $("sub").innerHTML="Your own league with friends. One week, one table.";
-  $("view").innerHTML=bpv(`<div class="sel"><label>Your name<input id="myn" value="${esc(saved.lgName||saved.name||"")}" maxlength="16" placeholder="Your name"></label>
-   <label>League name<input id="lgn" maxlength="24" placeholder="e.g. Sunday Ballers"></label></div>
-   <button class="go big" id="lgnew">Create a league</button>
-   <div class="sel" style="margin-top:14px"><label>Got a league code?<div class="row"><input id="jc" maxlength="5" autocapitalize="characters" placeholder="ABCDE" style="text-transform:uppercase"><button class="go" id="lgjoin">Join</button></div></label></div>
+ codes.forEach(lgListen);
+ const P=saved.lgPlay&&saved.lgPlay.code&&saved.lgPlay.day===today&&codes.includes(saved.lgPlay.code)?saved.lgPlay:null;
+ if(P&&G.lgv===P.code&&P.go){renderLGPlay(P);return}
+ if(G.lgv&&codes.includes(G.lgv)){renderLGOne(G.lgv);return}
+ G.lgv=null;
+ // my leagues
+ $("sub").innerHTML="Your leagues. Every week a new draw: one match a day, play it any time that day.";
+ const card=c=>{const D=LGALL[c];if(!D)return `<button class="lgi" data-lg="${c}"><b>Loading…</b><span>${c.toUpperCase()}</span></button>`;
+  const info=D.info||{},rows=lgTable(c,D,w),pos=rows.findIndex(r=>r.id===me)+1,fx=lgFixtures(c,D,today),op=lgOpp(fx,me);
+  let st="";if(op===undefined)st=rows.length<2?"Waiting for players":"In the draw from tomorrow";else if(op===null)st="Bye today";
+  else{const R=lgResult(D,today,me,op),mine=lgRec(D,today,me,op,me);st=mine?(R&&!R.wait?`${R.sa!=null?"":""}Played ✓`:"Played ✓ · waiting"):`⚽ Play vs ${esc(cleanName(D.m[op]&&D.m[op].name)||"Player")}`}
+  return `<button class="lgi${st.startsWith("⚽")?" hot":""}" data-lg="${c}"><b>${esc(info.name||"League")}</b><span>${pos?pos+". of "+rows.length+" · ":""}${st}</span></button>`};
+ $("view").innerHTML=bpv((codes.length?`<div class="lgl">${codes.map(card).join("")}</div>`:`<p class="msg">You're not in a league yet. Create one and send your friends the code, or join with a code.</p>`)+
+  `<div class="sel" style="margin-top:16px"><label>New league<div class="row"><input id="lgn" maxlength="24" placeholder="e.g. Sunday Ballers"><button class="go" id="lgnew">Create</button></div></label>
+   <label>Got a league code?<div class="row"><input id="jc" maxlength="5" autocapitalize="characters" placeholder="ABCDE" style="text-transform:uppercase"><button class="go" id="lgjoin">Join</button></div></label></div>
    <p class="msg" id="pmsg" role="status"></p>`);
-  $("play").innerHTML="";
-  const nm=()=>{const n=cleanName($("myn").value);if(!n){$("pmsg").textContent=nameMsg();$("myn").focus()}return n};
-  $("lgnew").addEventListener("click",()=>{const n=nm();if(!n)return;const ln=String($("lgn").value||"").trim().slice(0,24)||(n+"'s league"),c=rid(5);
-   saved.lgName=n;saved.lgCode=c;store();
-   FB.ref(`leagues/${c}/info`).set({name:ln,by:me,t:Date.now()}).catch(()=>{});
-   FB.ref(`leagues/${c}/m/${me}`).set({name:n}).catch(()=>{});render()});
-  $("lgjoin").addEventListener("click",()=>{const n=nm();if(!n)return;const c=$("jc").value.trim().toLowerCase();
-   if(!/^[a-z0-9]{5}$/.test(c)){$("pmsg").textContent="The code has 5 characters.";$("jc").focus();return}
-   FB.ref("leagues/"+c+"/info").once("value").then(snap=>{if(!snap.val()){$("pmsg").textContent="No league with that code.";return}
-    saved.lgName=n;saved.lgCode=c;store();FB.ref(`leagues/${c}/m/${me}`).set({name:n}).catch(()=>{});render()}).catch(()=>{$("pmsg").textContent="Couldn't reach the league. Try again."})});
-  return;
- }
- lgListen(code);
- const w=lgWeek(),prev=lgShift(w,-7);
- if(!LGDATA){$("sub").innerHTML="Online League";$("view").innerHTML=bpv(`<p class="msg">Loading the league…</p>`);$("play").innerHTML="";return}
- const D=LGDATA,info=D.info||{},mem=D.m||{};
- if(!mem[me]&&saved.lgName)FB.ref(`leagues/${code}/m/${me}`).set({name:saved.lgName}).catch(()=>{});
- const rows=lgTable(D,w),res=(D.r&&D.r[w])||{},inc=D.c&&D.c[me],left=8-lgDays(w).length;
- const prevRows=D.r&&D.r[prev]?lgTable(D,prev):null;
+ $("play").innerHTML="";
+ document.querySelectorAll("[data-lg]").forEach(b=>b.addEventListener("click",()=>{G.lgv=b.dataset.lg;render();window.scrollTo(0,0)}));
+ $("lgnew").addEventListener("click",()=>{if(codes.length>=LGMINE){$("pmsg").textContent=`You're in ${LGMINE} leagues already.`;return}
+  const ln=String($("lgn").value||"").trim().slice(0,24)||((cleanName(saved.name)||"My")+"'s league"),c=rid(5);
+  FB.ref(`leagues/${c}/info`).set({name:ln,by:me,t:Date.now()}).then(()=>lgJoin(c)).catch(()=>{$("pmsg").textContent="Couldn't create the league. Try again."})});
+ $("lgjoin").addEventListener("click",()=>{const c=$("jc").value.trim().toLowerCase();
+  if(!/^[a-z0-9]{5}$/.test(c)){$("pmsg").textContent="The code has 5 characters.";$("jc").focus();return}
+  if(codes.includes(c)){G.lgv=c;render();return}
+  if(codes.length>=LGMINE){$("pmsg").textContent=`You're in ${LGMINE} leagues already.`;return}
+  FB.ref("leagues/"+c).once("value").then(snap=>{const D=snap.val();if(!D||!D.info){$("pmsg").textContent="No league with that code.";return}
+   if(Object.keys(D.m||{}).length>=LGMAX){$("pmsg").textContent=`This league is full (${LGMAX} players).`;return}
+   lgJoin(c)}).catch(()=>{$("pmsg").textContent="Couldn't reach the league. Try again."})});
+}
+function renderLGOne(code){
+ const me=lgMe(),D=LGALL[code],today=utcDay(),w=lgWeek(today),prev=lgShift(w,-7);
+ if(!D){$("sub").innerHTML="Online League";$("view").innerHTML=bpv(`<p class="msg">Loading the league…</p>`);$("play").innerHTML=`<button class="skip" id="lgback">← My leagues</button>`;$("lgback").addEventListener("click",()=>{G.lgv=null;render()});return}
+ const info=D.info||{},mem=D.m||{},nm=id=>id?cleanName(mem[id]&&mem[id].name)||"Player":"Bye";
+ if(!mem[me])FB.ref(`leagues/${code}/m/${me}`).set({name:cleanName(saved.name)||"Player",t:Date.now(),fav:saved.fav||""}).catch(()=>{});
+ else if(cleanName(saved.name)&&mem[me].name!==cleanName(saved.name))FB.ref(`leagues/${code}/m/${me}`).set({name:cleanName(saved.name),t:+mem[me].t||Date.now(),fav:saved.fav||""}).catch(()=>{});
+ const rows=lgTable(code,D,w),prevRows=lgTable(code,D,prev).filter(r=>r.p),fx=lgFixtures(code,D,today),op=lgOpp(fx,me);
+ // the weekly draw, shown once per week
+ const dk=code+":"+w;if(rows.length>=2&&(saved.lgDraw||{})[code]!==w){saved.lgDraw=Object.assign(saved.lgDraw||{},{[code]:w});store();
+  const mine=[];for(let k=0;k<7;k++){const day=lgShift(w,k);if(day<today)continue;const o=lgOpp(lgFixtures(code,D,day),me);if(o!==undefined)mine.push([nm(me),nm(o),`${LGDAY[k]} ${lgFmt(day)}`])}
+  if(mine.length)setTimeout(()=>fxDraw(mine,`${info.name||"League"} · your week`),50)}
  $("sub").innerHTML=`${esc(info.name||"League")} · code <b>${esc(code.toUpperCase())}</b>`;
+ // today
+ let todayH="";
+ if(op===undefined)todayH=`<p class="msg">${rows.length<2?`Send your friends the code <b>${esc(code.toUpperCase())}</b> so they can join.`:"You're in the draw from tomorrow."}</p>`;
+ else if(op===null)todayH=`<p class="turn">Today: bye. No match for you today.</p>`;
+ else{const mine=lgRec(D,today,me,op,me),R=lgResult(D,today,me,op),P=saved.lgPlay&&saved.lgPlay.code===code&&saved.lgPlay.day===today?saved.lgPlay:null;
+  if(!mine)todayH=`<div class="inc"><p class="turn">Today: <b>${esc(nm(me))}</b> vs <b>${esc(nm(op))}</b></p><p class="msg">5 rounds on Pro: today's games plus one question about your club. Play any time today (until ${new Date(dayStart(lgShift(today,1))).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}). Your opponent plays on his own; when you've both played you see who won.</p><button class="go big" id="lgplay">${P&&P.r?"Continue your match":"Play now"}</button></div>`;
+  else if(R&&R.wait)todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: you've played ✓</p><p class="msg">Waiting for ${esc(nm(op))}. The result shows as soon as he has played.</p>`;
+  else{const a=lgPair(me,op).startsWith(me)?0:1,my=me<op?R.sa:R.sb,th=me<op?R.sb:R.sa;todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: <b>${my}–${th}</b> ${my>th?"🏆 Win":my<th?"Loss":"Draw"}</p>`}}
  const table=`<table class="lt lgt"><thead><tr><td></td><td>Player</td><td>P</td><td>W</td><td>D</td><td>L</td><td title="Rounds won minus rounds lost">+/-</td><td>Pts</td></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===me?"me":""}"><td class="${i<3?"md":""}">${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</td><td>${esc(r.name)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.f-r.a>0?"+":""}${r.f-r.a}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table>`;
- const today=utcDay(),tDay=t=>{const d=new Date(+t||0);return d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0")};
- const fx=rows.filter(r=>r.id!==me).map(r=>{const pr=lgPair(me,r.id),m=res[LGK(today,pr)],nW=Object.keys(res).filter(k=>k.endsWith("p_"+pr)).length;
-  if(m){const mine=m.a===me?[m.sa,m.sb]:[m.sb,m.sa];return `<div class="fx"><span>vs ${esc(r.name)}<small> · ${nW} this week</small></span><b>${mine[0]}–${mine[1]} ${mine[0]>mine[1]?"W":mine[0]<mine[1]?"L":"D"}</b></div>`}
-  return `<div class="fx"><span>vs ${esc(r.name)}<small> · ${nW} this week</small></span><button class="go sm" data-ch="${esc(r.id)}">Challenge</button></div>`}).join("");
- $("view").innerHTML=bpv(
-  (inc&&inc.from&&mem[inc.from]?`<div class="inc"><p class="turn">⚔ ${esc(cleanName(inc.name)||"Someone")} challenges you!</p><button class="go big" id="lgacc">Accept</button><button class="skip" id="lgdec">Decline</button></div>`:"")+
-  `<p class="turn">Season ${lgFmt(w)}–${lgFmt(lgShift(w,6))} · ${left>1?left+" days left":"last day"}</p>${table}`+
-  (rows.length<2?`<p class="msg">Send your friends the code <b>${esc(code.toUpperCase())}</b> so they can join.</p>`:`<p class="turn" style="margin-top:14px">Today's matches · new matchday every day</p>${fx}`)+
-  (prevRows&&prevRows.length?`<p class="msg">Last week's champion: 🏆 <b>${esc(prevRows[0].name)}</b> (${prevRows[0].pts} pts)</p>`:""));
- $("play").innerHTML=`<button class="skip" id="lgshare">Share the code</button><button class="skip" id="lgleave">Leave this league</button>`;
+ // the whole week
+ const lo=(a,b)=>a<b?[a,b]:[b,a];
+ let week="";for(let k=0;k<7;k++){const day=lgShift(w,k),f=lgFixtures(code,D,day);if(!f.length)continue;
+  week+=`<p class="ilab" style="margin-top:10px">${LGDAY[k]} ${lgFmt(day)}${day===today?" · today":day>today?"":""}</p>`+f.map(([a,b])=>{if(!a||!b){const x=a||b;return `<div class="fx"><span>${esc(nm(x))}</span><b>bye</b></div>`}
+   const [x,y]=lo(a,b),R=day<=today?lgResult(D,day,x,y):null,res=!R?(day>today?"":"–"):R.none?"not played":R.wait?"1 of 2 played":`${R.sa}–${R.sb}${R.wo?" w.o.":""}`;
+   return `<div class="fx${a===me||b===me?" mefx":""}"><span>${esc(nm(x))} – ${esc(nm(y))}</span><b>${esc(res)}</b></div>`}).join("")}
+ $("view").innerHTML=bpv(todayH+`<p class="turn" style="margin-top:14px">Week ${lgFmt(w)}–${lgFmt(lgShift(w,6))}</p>${table}`+
+  (prevRows.length?`<p class="msg">Last week's champion: 🏆 <b>${esc(prevRows[0].name)}</b> (${prevRows[0].pts} pts)</p>`:"")+
+  `<details class="lgw" ${rows.length<=8?"open":""}><summary>This week's draw</summary>${week||`<p class="msg">No matches yet.</p>`}</details>`);
+ $("play").innerHTML=`<button class="skip" id="lgback">← My leagues</button><button class="skip" id="lgshare">Share the code</button><button class="skip" id="lgleave">Leave this league</button>`;
+ $("lgplay")?.addEventListener("click",()=>{let P=saved.lgPlay;if(!P||P.code!==code||P.day!==today||P.opp!==op)P=saved.lgPlay={code,day:today,opp:op,items:lgItems(today),r:0,res:[],L:null};P.go=true;store();render();window.scrollTo(0,0)});
+ $("lgback").addEventListener("click",()=>{G.lgv=null;render();window.scrollTo(0,0)});
  $("lgshare").addEventListener("click",()=>{const t=`Join my league "${info.name||"League"}" on ${BRAND}: code ${code.toUpperCase()}`;(navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)).then(()=>{$("lgshare").textContent="Copied ✓"}).catch(()=>{})});
- $("lgleave").addEventListener("click",()=>{if(!confirm("Leave this league?"))return;FB.ref(`leagues/${code}/m/${me}`).remove().catch(()=>{});if(LGREF)LGREF.off();LGREF=null;LGCODE=null;LGDATA=null;delete saved.lgCode;store();render()});
- document.querySelectorAll("[data-ch]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.ch;lgChallenge(code,id,(rows.find(r=>r.id===id)||{}).name)}));
- $("lgacc")?.addEventListener("click",()=>lgAccept(code,inc));
- $("lgdec")?.addEventListener("click",()=>{FB.ref(`leagues/${code}/c/${me}`).remove().catch(()=>{})});
+ $("lgleave").addEventListener("click",()=>{if(!confirm("Leave this league?"))return;FB.ref(`leagues/${code}/m/${me}`).remove().catch(()=>{});lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;render()});
+}
+// playing my match of the day: the round flow of the Daily Cup
+function renderLGPlay(P){
+ const D=LGALL[P.code]||{},mem=D.m||{},items=P.items,opn=cleanName(mem[P.opp]&&mem[P.opp].name)||"your opponent";
+ const done=()=>{const me=lgMe(),k=lgRecKey(P.day,me,P.opp,me),res=P.res.map(x=>x?{fail:!!x.fail,cost:x.cost,time:Math.round(x.time||0),label:String(x.label||"").slice(0,30)}:null);
+  if(!P.posted){P.posted=true;store();FB.ref(`leagues/${P.code}/r/${lgWeek(P.day)}/${k}`).set({a:me,b:P.opp,sa:res.filter(x=>x&&!x.fail).length,sb:0,res:JSON.stringify(res),t:Date.now()}).catch(()=>{P.posted=false;store()})}};
+ if(P.r>=items.length){done();
+  $("sub").innerHTML=`League match vs ${esc(opn)}`;
+  $("view").innerHTML=bpv(`<div class="got">${P.res.map((r,i)=>`<span>${i+1}. ${esc(items[i].own?"♥ "+FCN[items[i].g==="cp"?"cp":items[i].g]:GNAME[items[i].g])}: ${r?esc(r.label):"–"}</span>`).join("")}</div><p class="msg">Saved. You'll see who won as soon as ${esc(opn)} has played too.</p>`);
+  $("play").innerHTML=`<button class="go big" id="lgdone">Back to the league</button>`;
+  $("lgdone").addEventListener("click",()=>{P.go=false;store();render();window.scrollTo(0,0)});return}
+ const it=items[P.r];
+ if(!P.L||P.L.r!==P.r){P.L=Object.assign(rLocal(it),{r:P.r});store()}
+ const L=P.L,lab=it.own?`♥ ${FAN[it.ck]?FAN[it.ck].s:""} · ${FCN[it.g==="cp"?"cp":it.g]}`:GNAME[it.g];
+ $("sub").innerHTML=`League vs ${esc(opn)} · ${esc(lab)} · ${P.r+1} of ${items.length}`;
+ $("view").innerHTML=bpv(rView(it,L));
+ $("play").innerHTML=rControls(it,L);
+ rBind({it,L,label:`Round ${P.r+1} of ${items.length} · ${lab}`,intro:P.r===0?{t:"League match",a:cleanName(saved.name)||"You",b:opn,s:"Pro · 5 rounds · against the clock"}:null,
+  finish:res=>{if(L.done)return;L.done=true;P.res[P.r]={fail:!!res.fail,cost:res.cost,label:res.label,time:Date.now()-(L.t0||Date.now())};P.r++;P.L=null;store();
+   $("view").innerHTML=bpv(`<p class="turn">${res.fail?"❌":"✅"} ${esc(rAnswer(it))}</p>`+rView(it,L));
+   $("play").innerHTML=`<button class="go big" id="lnx">${P.r<items.length?"Next round":"Finish"}</button>`;
+   $("lnx").addEventListener("click",()=>{render();window.scrollTo(0,0)});$("lnx").focus()},
+  redraw:()=>{store();render()}});
 }
 /* ---------- Leaderboard: built from the Daily Cup results (daily/{day}/{uid}) ---------- */
 const LBSTART="20261227";

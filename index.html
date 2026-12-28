@@ -120,6 +120,7 @@ body.playing #view>.lvseg,body.playing #view>.mxseg{display:none}
 @media(prefers-reduced-motion:reduce){.splash .kick,.pulse{animation:none}}
 h1 span{color:var(--card)}
 .meta{text-align:right;font-size:13px;opacity:.9;line-height:1.3}
+.meta .hs{display:block;font-size:11px;opacity:.85;white-space:nowrap}
 .meta b{display:block;font:400 26px/1 Anton,Impact,sans-serif;color:var(--card)}
 .tabs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:12px 28px 0}
 @media(min-width:560px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -190,6 +191,9 @@ h1 span{color:var(--card)}
 .tried s{background:#ffffff1f;border-radius:999px;padding:2px 10px;font-size:13px;text-decoration-color:var(--red)}
 .bpv{position:relative;padding:10px 28px 0}
 .cat{font:400 28px/1.1 Anton,Impact,sans-serif;color:var(--card);margin:2px 0 10px}
+.bpbid{display:block;font:400 92px/1 Anton,Impact,sans-serif;color:#ffd21f;text-shadow:0 0 24px #ffd21f88;animation:bpz .5s ease-out}.bpbl{display:block;font-size:15px;margin-top:4px}.bpy{color:#ffd21f;font-size:1.25em}
+@keyframes bpz{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.bpkey{margin-top:12px;text-align:left}.bpkey summary{cursor:pointer;font-weight:700;padding:8px 0}.bpmore summary{font-size:13px;opacity:.8}
 .bid{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}.bid b{font:400 56px/1 Anton,Impact,sans-serif;color:var(--chalk)}
 .turn{font-weight:700;margin:6px 0 10px}
 .sel{display:grid;gap:10px;margin:4px 0 12px}
@@ -254,6 +258,7 @@ h1 span{color:var(--card)}
 .wrp{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:14px;background:#0b3f24cc;border:1px solid #ffffff22;animation:wrin .35s ease-out}.wrp.me{border-color:var(--card)}
 .wrp i{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font:400 18px/1 Anton,Impact,sans-serif;font-style:normal;background:#ffffff14;border:3px solid var(--c,#ffd21f)}
 .wrp i em{position:absolute;top:-12px;right:-8px;font-style:normal;font-size:16px}.wrp b{font-size:13px;line-height:1.2;word-break:break-word}.wrp span{font-size:11px;opacity:.75}
+.wrx{margin-top:6px;background:#ff4d4d22;color:#ff8080;border:1px solid #ff4d4d66;border-radius:8px;font:inherit;font-size:11px;font-weight:700;padding:3px 8px;cursor:pointer}
 .wrp.off{background:transparent;border:1px dashed #ffffff40;opacity:.55;animation:none}.wrp.off i{border:2px dashed #ffffff60;background:none;font-size:24px}
 @keyframes wrin{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .wrm{font-size:14px;margin:0 0 12px;opacity:.95}
@@ -806,7 +811,27 @@ const P=[
 {"n":"Junior Ajayi","a":["ajayi"],"h":["Started his senior career at CS Sfaxien","Last club in his career path: Al-Wehdat","6 permanent clubs","0 loan spells","Nigerian striker"],"c":["CS Sfaxien","Al Ahly","Al-Nasr","Smouha","Al-Hilal","Al-Wehdat"]},
 {"n":"Amr El Solia","a":["el solia","solia","soleya"],"h":["Started his senior career at Ismaily","Last club in his career path: Ceramica Cleopatra","4 permanent clubs","0 loan spells","Egyptian midfielder"],"c":["Ismaily","Al Shaab","Al Ahly","Ceramica Cleopatra"]},
 {"n":"Akram Tawfik","a":["tawfik","akram tawfik"],"h":["Started his senior career at ENPPI","Last club in his career path: Al Ahly","4 permanent clubs","1 loan spells","Egyptian right-back"],"c":["ENPPI","Al Ahly","Al-Shamal","Al Ahly"],"l":["ENPPI","Al Ahly","El Gouna*","Al-Shamal","Al Ahly"]},
-{"n":"Taher Mohamed","a":["taher","taher mohamed"],"h":["Started his senior career at Al Mokawloon","Last club in his career path: Al Ahly","2 permanent clubs","1 loan spells","Egyptian forward"],"c":["Al Mokawloon","Al Ahly"],"l":["Al Mokawloon","Le Havre*","Al Ahly"]}
+{"n":"Taher Mohamed","a":["taher","taher mohamed"],"h":["Started his senior career at Al Mokawloon","Last club in his career path: Al Ahly","2 permanent clubs","1 loan spells","Egyptian forward"],"c":["Al Mokawloon","Al Ahly"],"l":["Al Mokawloon","Le Havre*","Al Ahly"]},
+{"n": "Alan Shearer", "a": ["shearer"], "h": ["Started his senior career at Southampton", "Last club in his career path: Newcastle United", "3 permanent clubs", "0 loan spells", "English striker"], "c": ["Southampton", "Blackburn Rovers", "Newcastle United"]},
+{"n": "Didier Drogba", "a": ["drogba"], "h": ["Started his senior career at Le Mans", "Last club in his career path: Phoenix Rising", "8 permanent clubs", "0 loan spells", "Ivorian striker"], "c": ["Le Mans", "Guingamp", "Marseille", "Chelsea", "Shanghai Shenhua", "Galatasaray", "Montreal Impact", "Phoenix Rising"], "l": ["Le Mans", "Guingamp", "Marseille", "Chelsea", "Shanghai Shenhua", "Galatasaray", "Chelsea", "Montreal Impact", "Phoenix Rising"]},
+{"n": "Ronaldinho", "a": ["ronaldinho gaucho"], "h": ["Started his senior career at Grêmio", "Last club in his career path: Fluminense", "8 permanent clubs", "0 loan spells", "Brazilian playmaker"], "c": ["Grêmio", "Paris Saint-Germain", "Barcelona", "AC Milan", "Flamengo", "Atlético Mineiro", "Querétaro", "Fluminense"]},
+{"n": "Andrea Pirlo", "a": ["pirlo"], "h": ["Started his senior career at Brescia", "Last club in his career path: New York City FC", "5 permanent clubs", "2 loan spells", "Italian midfielder"], "c": ["Brescia", "Inter", "AC Milan", "Juventus", "New York City FC"], "l": ["Brescia", "Inter", "Reggina*", "Brescia*", "AC Milan", "Juventus", "New York City FC"]},
+{"n": "Clarence Seedorf", "a": ["seedorf"], "h": ["Started his senior career at Ajax", "Last club in his career path: Botafogo", "6 permanent clubs", "0 loan spells", "Dutch midfielder"], "c": ["Ajax", "Sampdoria", "Real Madrid", "Inter", "AC Milan", "Botafogo"]},
+{"n": "Patrick Vieira", "a": ["vieira"], "h": ["Started his senior career at Cannes", "Last club in his career path: Manchester City", "6 permanent clubs", "0 loan spells", "French midfielder"], "c": ["Cannes", "AC Milan", "Arsenal", "Juventus", "Inter", "Manchester City"]},
+{"n": "Emmanuel Petit", "a": ["petit", "manu petit"], "h": ["Started his senior career at Monaco", "Last club in his career path: Chelsea", "4 permanent clubs", "0 loan spells", "French midfielder"], "c": ["Monaco", "Arsenal", "Barcelona", "Chelsea"]},
+{"n": "Marc Overmars", "a": ["overmars"], "h": ["Started his senior career at Go Ahead Eagles", "Last club in his career path: Go Ahead Eagles", "5 permanent clubs", "0 loan spells", "Dutch winger"], "c": ["Go Ahead Eagles", "Willem II", "Ajax", "Arsenal", "Barcelona"], "l": ["Go Ahead Eagles", "Willem II", "Ajax", "Arsenal", "Barcelona", "Go Ahead Eagles"]},
+{"n": "Gheorghe Hagi", "a": ["hagi"], "h": ["Started his senior career at Farul Constanța", "Last club in his career path: Galatasaray", "7 permanent clubs", "0 loan spells", "Romanian playmaker"], "c": ["Farul Constanța", "Sportul Studențesc", "Steaua Bucharest", "Real Madrid", "Brescia", "Barcelona", "Galatasaray"]},
+{"n": "Patrick Kluivert", "a": ["kluivert"], "h": ["Started his senior career at Ajax", "Last club in his career path: Lille", "7 permanent clubs", "0 loan spells", "Dutch striker"], "c": ["Ajax", "AC Milan", "Barcelona", "Newcastle United", "Valencia", "PSV", "Lille"]},
+{"n": "Javier Zanetti", "a": ["zanetti", "pupi"], "h": ["Started his senior career at Talleres", "Last club in his career path: Inter", "3 permanent clubs", "0 loan spells", "Argentine full-back"], "c": ["Talleres", "Banfield", "Inter"]},
+{"n": "Juan Román Riquelme", "a": ["riquelme"], "h": ["Started his senior career at Boca Juniors", "Last club in his career path: Argentinos Juniors", "4 permanent clubs", "2 loan spells", "Argentine playmaker"], "c": ["Boca Juniors", "Barcelona", "Villarreal", "Argentinos Juniors"], "l": ["Boca Juniors", "Barcelona", "Villarreal*", "Villarreal", "Boca Juniors*", "Boca Juniors", "Argentinos Juniors"]},
+{"n": "Pavel Nedvěd", "a": ["nedved"], "h": ["Started his senior career at Dukla Prague", "Last club in his career path: Juventus", "4 permanent clubs", "0 loan spells", "Czech midfielder"], "c": ["Dukla Prague", "Sparta Prague", "Lazio", "Juventus"]},
+{"n": "Marcel Desailly", "a": ["desailly"], "h": ["Started his senior career at Nantes", "Last club in his career path: Qatar SC", "6 permanent clubs", "0 loan spells", "French defender"], "c": ["Nantes", "Marseille", "AC Milan", "Chelsea", "Al-Gharafa", "Qatar SC"]},
+{"n": "Lilian Thuram", "a": ["thuram"], "h": ["Started his senior career at Monaco", "Last club in his career path: Barcelona", "4 permanent clubs", "0 loan spells", "French defender"], "c": ["Monaco", "Parma", "Juventus", "Barcelona"]},
+{"n": "Fabio Cannavaro", "a": ["cannavaro"], "h": ["Started his senior career at Napoli", "Last club in his career path: Al-Ahli", "6 permanent clubs", "0 loan spells", "Italian centre-back"], "c": ["Napoli", "Parma", "Inter", "Juventus", "Real Madrid", "Al-Ahli"], "l": ["Napoli", "Parma", "Inter", "Juventus", "Real Madrid", "Juventus", "Al-Ahli"]},
+{"n": "Alessandro Nesta", "a": ["nesta"], "h": ["Started his senior career at Lazio", "Last club in his career path: Chennaiyin", "4 permanent clubs", "0 loan spells", "Italian centre-back"], "c": ["Lazio", "AC Milan", "Montreal Impact", "Chennaiyin"]},
+{"n": "Gabriel Batistuta", "a": ["batistuta", "batigol"], "h": ["Started his senior career at Newell's Old Boys", "Last club in his career path: Al-Arabi", "6 permanent clubs", "1 loan spell", "Argentine striker"], "c": ["Newell's Old Boys", "River Plate", "Boca Juniors", "Fiorentina", "Roma", "Al-Arabi"], "l": ["Newell's Old Boys", "River Plate", "Boca Juniors", "Fiorentina", "Roma", "Inter*", "Al-Arabi"]},
+{"n": "Luís Figo", "a": ["figo"], "h": ["Started his senior career at Sporting CP", "Last club in his career path: Inter", "4 permanent clubs", "0 loan spells", "Portuguese winger"], "c": ["Sporting CP", "Barcelona", "Real Madrid", "Inter"]},
+{"n": "Rui Costa", "a": ["rui costa"], "h": ["Started his senior career at Benfica", "Last club in his career path: Benfica", "3 permanent clubs", "1 loan spell", "Portuguese playmaker"], "c": ["Benfica", "Fiorentina", "AC Milan"], "l": ["Benfica", "Fafe*", "Fiorentina", "AC Milan", "Benfica"]}
 ];
 
 const ORDER=[0,16,6,11,20,3,27,9,14,1,25,7,18,22,4,13,28,10,2,24,15,19,5,26,12,23,17,8,21,29,30,35,32,41,37,31,39,34,36,33,40,38,44,49,42,52,46,54,43,50,47,55,45,51,48,53];
@@ -946,7 +971,13 @@ const XI=[
 {"n":[16,2,22,3,20,5,6,8,10,19,18],"t":"Senegal","m":"vs Egypt · Africa Cup of Nations final (0–0, won on pens), Yaoundé · 6 Feb 2022","h":["Saliou Ciss","Abdou Diallo","Bouna Sarr","Nampalys Mendy","Famara Diédhiou"],"r":[["Édouard Mendy"],["Saliou Ciss","Abdou Diallo","Kalidou Koulibaly","Bouna Sarr"],["Idrissa Gueye","Nampalys Mendy","Cheikhou Kouyaté"],["Sadio Mané","Famara Diédhiou","Ismaïla Sarr"]]},
 {"n":[16,13,15,2,4,17,5,8,22,14,10],"t":"Egypt","m":"vs Senegal · Africa Cup of Nations final (0–0, lost on pens), Yaoundé · 6 Feb 2022","h":["Mohamed Abou Gabal","Ahmed Abou El Fotouh","Mahmoud Hamdy","Hamdy Fathy","Emam Ashour"],"r":[["Mohamed Abou Gabal"],["Ahmed Abou El Fotouh","Mahmoud Hamdy","Mohamed Abdelmonem"],["Amr El Solia","Mohamed Elneny","Hamdy Fathy","Emam Ashour"],["Omar Marmoush","Mostafa Mohamed","Mohamed Salah"]]},
 {"n":[1,3,21,7,17,6,4,8,24,22,15],"t":"Ivory Coast","m":"vs Nigeria · Africa Cup of Nations final (2–1), Abidjan · 11 Feb 2024","h":["Ghislain Konan","Odilon Kossounou","Jean Michaël Seri","Max-Alain Gradel","Simon Adingra"],"r":[["Yahia Fofana"],["Ghislain Konan","Evan Ndicka","Odilon Kossounou","Serge Aurier"],["Seko Fofana","Jean Michaël Seri","Franck Kessié"],["Simon Adingra","Sébastien Haller","Max-Alain Gradel"]]},
-{"n":[23,21,5,6,3,17,8,2,18,9,11],"t":"Nigeria","m":"vs Ivory Coast · Africa Cup of Nations final (1–2), Abidjan · 11 Feb 2024","h":["Stanley Nwabali","Semi Ajayi","Zaidu Sanusi","Frank Onyeka","Calvin Bassey"],"r":[["Stanley Nwabali"],["Calvin Bassey","William Troost-Ekong","Semi Ajayi"],["Zaidu Sanusi","Alex Iwobi","Frank Onyeka","Ola Aina"],["Ademola Lookman","Victor Osimhen","Samuel Chukwueze"]]}
+{"n":[23,21,5,6,3,17,8,2,18,9,11],"t":"Nigeria","m":"vs Ivory Coast · Africa Cup of Nations final (1–2), Abidjan · 11 Feb 2024","h":["Stanley Nwabali","Semi Ajayi","Zaidu Sanusi","Frank Onyeka","Calvin Bassey"],"r":[["Stanley Nwabali"],["Calvin Bassey","William Troost-Ekong","Semi Ajayi"],["Zaidu Sanusi","Alex Iwobi","Frank Onyeka","Ola Aina"],["Ademola Lookman","Victor Osimhen","Samuel Chukwueze"]]},
+{"n": [1, 12, 4, 5, 2, 8, 14, 10, 22, 7, 9], "t": "Real Madrid", "m": "vs Liverpool · Champions League final (3–1), Kyiv · 26 May 2018", "h": ["Isco", "Raphaël Varane", "Dani Carvajal", "Casemiro"], "r": [["Keylor Navas"], ["Marcelo", "Sergio Ramos", "Raphaël Varane", "Dani Carvajal"], ["Toni Kroos", "Casemiro", "Luka Modrić"], ["Isco"], ["Cristiano Ronaldo", "Karim Benzema"]]},
+{"n": [1, 26, 4, 6, 66, 5, 14, 7, 19, 9, 11], "t": "Liverpool", "m": "vs Real Madrid · Champions League final (1–3), Kyiv · 26 May 2018", "h": ["Dejan Lovren", "James Milner", "Georginio Wijnaldum", "Loris Karius"], "r": [["Loris Karius"], ["Andrew Robertson", "Virgil van Dijk", "Dejan Lovren", "Trent Alexander-Arnold"], ["Georginio Wijnaldum", "Jordan Henderson", "James Milner"], ["Sadio Mané", "Roberto Firmino", "Mohamed Salah"]]},
+{"n": [1, 22, 14, 3, 2, 8, 16, 6, 7, 10, 17], "t": "Barcelona", "m": "vs Manchester United · Champions League final (3–1), Wembley · 28 May 2011", "h": ["Éric Abidal", "Javier Mascherano", "Sergio Busquets", "Pedro"], "r": [["Víctor Valdés"], ["Éric Abidal", "Javier Mascherano", "Gerard Piqué", "Dani Alves"], ["Andrés Iniesta", "Sergio Busquets", "Xavi"], ["David Villa", "Lionel Messi", "Pedro"]]},
+{"n": [1, 3, 15, 5, 20, 13, 11, 16, 25, 10, 14], "t": "Manchester United", "m": "vs Barcelona · Champions League final (1–3), Wembley · 28 May 2011", "h": ["Fábio", "Park Ji-sung", "Michael Carrick", "Antonio Valencia"], "r": [["Edwin van der Sar"], ["Patrice Evra", "Nemanja Vidić", "Rio Ferdinand", "Fábio"], ["Park Ji-sung", "Ryan Giggs", "Michael Carrick", "Antonio Valencia"], ["Wayne Rooney"], ["Javier Hernández"]]},
+{"n": [1, 33, 19, 15, 26, 6, 21, 8, 23, 9, 10], "t": "Juventus", "m": "vs Barcelona · Champions League final (1–3), Berlin · 6 Jun 2015", "h": ["Andrea Barzagli", "Stephan Lichtsteiner", "Claudio Marchisio", "Arturo Vidal"], "r": [["Gianluigi Buffon"], ["Patrice Evra", "Leonardo Bonucci", "Andrea Barzagli", "Stephan Lichtsteiner"], ["Paul Pogba", "Andrea Pirlo", "Claudio Marchisio"], ["Arturo Vidal"], ["Álvaro Morata", "Carlos Tevez"]]},
+{"n": [1, 18, 14, 3, 22, 8, 5, 4, 11, 9, 10], "t": "Barcelona", "m": "vs Juventus · Champions League final (3–1), Berlin · 6 Jun 2015", "h": ["Marc-André ter Stegen", "Javier Mascherano", "Jordi Alba", "Ivan Rakitić"], "r": [["Marc-André ter Stegen"], ["Jordi Alba", "Javier Mascherano", "Gerard Piqué", "Dani Alves"], ["Andrés Iniesta", "Sergio Busquets", "Ivan Rakitić"], ["Neymar", "Luis Suárez", "Lionel Messi"]]}
 ];
 const T=[
  {d:1,n:"Romelu Lukaku",a:["lukaku"],h:["I played with Leighton Baines, Paul Pogba, Lautaro Martínez and Kevin De Bruyne.", "Named Serie A Most Valuable Player for 2020/21 after scoring 24 league goals.", "Made my senior debut at 16 and finished as top scorer of the Belgian league in my first full season.", "Won Serie A with Inter in 2021 and again with Napoli in 2025.", "Belgium's all-time record goalscorer, known as 'Big Rom'."]},
@@ -1119,7 +1150,28 @@ const T=[
 {"d":0,"n":"Miroslav Klose","a":["klose"],"h":["I played with Diego, Franck Ribéry, Hernanes and Mesut Özil.","My senior career started at FC 08 Homburg.","I also played for Kaiserslautern, Werder Bremen and Bayern Munich.","I wore number 11 for Germany.","German striker who is the World Cup's all-time top scorer."]},
 {"d":2,"n":"Deco","a":["deco"],"h":["I played with Ricardo Carvalho, Ronaldinho, Frank Lampard and Cristiano Ronaldo.","My senior career started at Corinthians.","I went out on loan to Alverca.","I wore number 20 for Barcelona.","Playmaker who won the Champions League with Porto and Barcelona."]},
 {"d":2,"n":"Lúcio","a":["lucio"],"h":["I played with Michael Ballack, Franck Ribéry, Samuel Eto'o and Ronaldo.","My senior career started at Internacional.","I went out on loan to Guará.","I wore number 6 for Inter.","Brazilian defender who won the 2002 World Cup."]},
-{"d":1,"n":"Alisson","a":["alisson becker","alisson"],"h":["I played with Mohamed Salah, Virgil van Dijk, Neymar and Edin Džeko.","My senior career started at Internacional.","I also played for Roma.","I wore number 1 for Liverpool.","Brazilian goalkeeper who scored a Premier League goal for Liverpool."]}
+{"d":1,"n":"Alisson","a":["alisson becker","alisson"],"h":["I played with Mohamed Salah, Virgil van Dijk, Neymar and Edin Džeko.","My senior career started at Internacional.","I also played for Roma.","I wore number 1 for Liverpool.","Brazilian goalkeeper who scored a Premier League goal for Liverpool."]},
+{"d": 0, "n": "Steven Gerrard", "a": ["gerrard", "stevie g"], "h": ["I played with Xabi Alonso, Luis Suárez, Robbie Keane and Ashley Cole.", "Scored in the 2005 Champions League final and twice in the 2006 FA Cup final.", "I also played for LA Galaxy.", "I wore number 8 for my boyhood club.", "England captain who never won the Premier League."]},
+{"d": 0, "n": "Ryan Giggs", "a": ["giggs"], "h": ["I played with Cristiano Ronaldo, Wayne Rooney, Paul Scholes and Robin van Persie.", "Won 13 Premier League titles, a record.", "Played for only one club in 24 seasons as a professional.", "I wore number 11.", "Welsh winger who later managed Wales."]},
+{"d": 1, "n": "Rio Ferdinand", "a": ["ferdinand"], "h": ["I played with Nemanja Vidić, Cristiano Ronaldo, Joey Barton and Charlie Austin.", "My senior career started at West Ham United.", "I also played for Leeds United and Queens Park Rangers.", "I wore number 5 for Manchester United.", "English centre-back who twice became the world's most expensive defender."]},
+{"d": 1, "n": "Nemanja Vidić", "a": ["vidic"], "h": ["I played with Rio Ferdinand, Patrice Evra, Mauro Icardi and Rodrigo Palacio.", "My senior career started at Red Star Belgrade.", "I also played for Spartak Moscow and Inter.", "I wore number 15 for Manchester United.", "Serbian centre-back, twice Premier League Player of the Season."]},
+{"d": 1, "n": "John Terry", "a": ["terry"], "h": ["I played with Frank Lampard, Didier Drogba, Jack Grealish and Robert Snodgrass.", "My senior career started at Chelsea.", "I also played for Nottingham Forest on loan and for Aston Villa.", "I wore number 26 for Chelsea.", "Captained Chelsea to five Premier League titles."]},
+{"d": 0, "n": "Fernando Torres", "a": ["torres", "el nino"], "h": ["I played with Steven Gerrard, Didier Drogba, Antoine Griezmann and Koke.", "My senior career started at Atlético Madrid.", "I also played for AC Milan and Sagan Tosu in Japan.", "I wore number 9 for Liverpool.", "Spanish striker who scored the winner in the Euro 2008 final."]},
+{"d": 1, "n": "Xavi", "a": ["xavi hernandez"], "h": ["I played with Lionel Messi, Andrés Iniesta, Ronaldinho and Baghdad Bounedjah.", "My senior career started at Barcelona.", "I also played for Al Sadd in Qatar.", "I wore number 6 for Barcelona.", "Spanish midfielder, player of the tournament at Euro 2008, who later coached Barcelona."]},
+{"d": 1, "n": "Iker Casillas", "a": ["casillas"], "h": ["I played with Sergio Ramos, Cristiano Ronaldo, Raúl and Pepe.", "My senior career started at Real Madrid.", "I also played for Porto.", "I wore number 1 for Real Madrid.", "Spain's goalkeeper and captain when they won the 2010 World Cup."]},
+{"d": 1, "n": "Raúl", "a": ["raul gonzalez", "raul"], "h": ["I played with Zinedine Zidane, Cristiano Ronaldo, Klaas-Jan Huntelaar and Manuel Neuer.", "My senior career started at Real Madrid.", "I also played for Schalke 04, Al Sadd and the New York Cosmos.", "I wore number 7 for Real Madrid.", "Spanish striker who later coached Real Madrid Castilla."]},
+{"d": 0, "n": "Francesco Totti", "a": ["totti"], "h": ["I played with Daniele De Rossi, Edin Džeko, Mohamed Salah and Alisson.", "Spent 25 seasons at the only club I ever played for.", "Won the World Cup in 2006.", "I wore number 10.", "Italian forward and captain of Roma."]},
+{"d": 1, "n": "Thomas Müller", "a": ["muller", "thomas muller"], "h": ["I played with Robert Lewandowski, Arjen Robben, Miroslav Klose and Ryan Gauld.", "My senior career started at Bayern Munich.", "Joined Vancouver Whitecaps in 2025.", "I wore number 25 for Bayern Munich.", "German forward who called himself the 'Raumdeuter'."]},
+{"d": 1, "n": "Manuel Neuer", "a": ["neuer"], "h": ["I played with Raúl, Thomas Müller, Philipp Lahm and Harry Kane.", "My senior career started at Schalke 04.", "Moved to Bayern Munich in 2011.", "I wore number 1 for Bayern Munich.", "German goalkeeper, world champion in 2014."]},
+{"d": 1, "n": "Bastian Schweinsteiger", "a": ["schweinsteiger", "schweini"], "h": ["I played with Philipp Lahm, Franck Ribéry, Wayne Rooney and Nemanja Nikolić.", "My senior career started at Bayern Munich.", "I also played for Manchester United and Chicago Fire.", "I wore number 31 for Bayern Munich.", "German midfielder, world champion in 2014."]},
+{"d": 1, "n": "Kaká", "a": ["kaka"], "h": ["I played with Andrea Pirlo, Andriy Shevchenko, Cristiano Ronaldo and Cyle Larin.", "My senior career started at São Paulo.", "I also played for Real Madrid and Orlando City.", "I wore number 22 for AC Milan.", "Brazilian playmaker, Ballon d'Or winner in 2007."]},
+{"d": 2, "n": "Clarence Seedorf", "a": ["seedorf"], "h": ["I played with Kaká, Andrea Pirlo, Paolo Maldini and Zlatan Ibrahimović.", "My senior career started at Ajax.", "I also played for Sampdoria, Real Madrid, Inter and Botafogo.", "I wore number 10 for AC Milan.", "Dutch midfielder who won the Champions League with three different clubs."]},
+{"d": 1, "n": "Fabio Cannavaro", "a": ["cannavaro"], "h": ["I played with Gianluigi Buffon, Zlatan Ibrahimović, Sergio Ramos and Pavel Nedvěd.", "My senior career started at Napoli.", "I also played for Parma, Inter, Real Madrid and Al-Ahli in Dubai.", "I wore number 5 for Real Madrid.", "Italian centre-back, Ballon d'Or winner in 2006."]},
+{"d": 2, "n": "Alessandro Nesta", "a": ["nesta"], "h": ["I played with Paolo Maldini, Kaká, Andrea Pirlo and Marco Di Vaio.", "My senior career started at Lazio.", "I also played for AC Milan, Montreal Impact and Chennaiyin.", "I wore number 13 for AC Milan.", "Italian centre-back, world champion in 2006."]},
+{"d": 0, "n": "Lionel Messi", "a": ["messi", "leo messi"], "h": ["I played with Xavi, Neymar, Kylian Mbappé and Luis Suárez.", "My senior career started at Barcelona.", "I also played for Paris Saint-Germain and Inter Miami.", "I wore number 10 for Barcelona and Argentina.", "Argentine forward who has won the Ballon d'Or eight times."]},
+{"d": 0, "n": "Ronaldinho", "a": ["ronaldinho gaucho"], "h": ["I played with Samuel Eto'o, Lionel Messi, Kaká and Andrea Pirlo.", "My senior career started at Grêmio.", "I also played for Paris Saint-Germain, AC Milan and Querétaro.", "I wore number 10 for Barcelona.", "Brazilian playmaker, Ballon d'Or winner in 2005."]},
+{"d": 1, "n": "Eden Hazard", "a": ["hazard"], "h": ["I played with Didier Drogba, Frank Lampard, Karim Benzema and Yohan Cabaye.", "My senior career started at Lille.", "Moved to Real Madrid in 2019.", "I wore number 10 for Chelsea.", "Belgian winger, Premier League Player of the Season in 2014/15."]},
+{"d": 1, "n": "Sergio Busquets", "a": ["busquets"], "h": ["I played with Xavi, Lionel Messi, Jordi Alba and Luis Suárez.", "My senior career started in Barcelona's B team.", "Joined Inter Miami in 2023.", "I wore number 5 for Barcelona.", "Spanish defensive midfielder, world champion in 2010."]}
 ];
 const ALIAS={"kolo toure":["kolo","toure"],"gilberto silva":["gilberto"],"fredrik ljungberg":["freddie ljungberg","ljungberg"],"keylor navas":["navas"],"alex sandro":["sandro"],"miralem pjanic":["pjanic"],"dida":["nelson dida"],"takis fyssas":["fysas","panagiotis fyssas"],"giourkas seitaridis":["giorgos seitaridis","seitaridis"],"antonios nikopolidis":["nikopolidis"],"kostas katsouranis":["konstantinos katsouranis"],"theodoros zagorakis":["theo zagorakis"],"jeremy doku":["doku"],"marc-andre ter stegen":["ter stegen"],"cedric":["cedric soares"],"william carvalho":["william"],"wojciech szczesny":["szczesny"],"david de gea":["de gea"],"robert sanchez":["sanchez"],"emiliano martinez":["dibu","dibu martinez"],"khvicha kvaratskhelia":["kvara"],"kevin grosskreutz":["grosskreutz","grosskreuz"],"jakub blaszczykowski":["kuba"],"xavi":["xavi hernandez"],"pedro":["pedro rodriguez"],"zlatan ibrahimovic":["zlatan","ibra"],"lionel messi":["leo messi"],"cristiano ronaldo":["cr7","ronaldo","cristiano"],"alisson":["alisson becker"],"fabinho":["fabinho"],"david luiz":["luiz"],"mohamed abou gabal":["gabaski"],"mohamed aboutrika":["abou trika","aboutreika"]};
 const START=new Date(2026,11,26);
@@ -1193,6 +1245,13 @@ const LV=()=>[0,1,2].includes(saved.lvl)?saved.lvl:1;
 const lvSeg=()=>`<div class="three seg lvseg" role="group" aria-label="Level">${LVN.map((n,i)=>`<button data-lv="${i}" aria-pressed="${LV()===i}">${n}</button>`).join("")}</div>`;
 // level buttons: save the choice and start a fresh puzzle at that level
 function bindLv(restart){document.querySelectorAll(".lvseg button[data-lv]").forEach(b=>b.addEventListener("click",()=>{const v=+b.dataset.lv;if(v===LV())return;saved.lvl=v;store();restart();render()}))}
+// personal highscore in every single-player game: the longest run of puzzles solved in a row
+function hsMark(g,S,done,won){
+ if(!S||!done||S.hsRec)return;S.hsRec=1;
+ const h=saved.hs=saved.hs&&typeof saved.hs==="object"?saved.hs:{},o=h[g]=h[g]||{run:0,best:0};
+ o.run=won?(o.run|0)+1:0;o.best=Math.max(o.best|0,o.run);try{store()}catch(e){}
+}
+const hsMeta=(g,n,label)=>{const o=(saved.hs||{})[g]||{};return `<b>${n|0}</b>${label}<span class="hs">🔥 ${o.run|0} in a row · 🏆 Best ${o.best|0}</span>`};
 const freshMP=(idx,lv=1)=>({idx,lv,shown:lv===0?2:1,max:lv===2?4:5,tries:[],done:false,won:false,msg:"",train:false});
 const V=3;
 function dailyMP(){const k=dateKey();return saved.day&&saved.day.key===k&&saved.day.v===V?saved.day.S:freshMP(ORDER[dayNo()%ORDER.length])}
@@ -1235,7 +1294,14 @@ function start(d){
 }
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({G}));
-const CPPOOL=P.map((p,i)=>i).filter(i=>P[i].c);
+// careers that only run through the Egyptian league (no club from the top five leagues) stay out of the games; Al Ahly lives on in Fan Check
+const EGRX=/^(Al Ahly|Zamalek|Ismaily|ENPPI|Pyramids|Al Masry|Al Mokawloon|Smouha|Ceramica Cleopatra|Wadi Degla|Haras El Hodoud|El Gouna|Tala.ea El Gaish|Ghazl El Mahalla|Baladiyat El Mahalla|Petrojet|Misr Lel Makkasa|Future|Modern Sport|El Sekka El Hadid|Tersana|Mansoura|Nogoom|El Minya|Eastern Company|Damietta|Pharco|Aswan|El Entag El Harby|National Bank of Egypt|ZED|El Dakhleya)\*?$/;
+const T5L=new Set();["pl","ll","sa","bl","l1"].forEach(k=>WALG[k][1].split("|").forEach(c=>T5L.add(norm(c))));
+const EGOUT=new Set(P.map((p,i)=>i).filter(i=>{const cs=[].concat(P[i].c||[],P[i].l||[]).map(c=>String(c).replace(/\*$/,""));return cs.some(c=>EGRX.test(c))&&!cs.some(c=>T5L.has(norm(c)))}));
+const CPPOOL0=P.map((p,i)=>i).filter(i=>P[i].c);
+const CPPOOL=CPPOOL0.filter(i=>!EGOUT.has(i));
+const MPPOOL=P.map((p,i)=>i).filter(i=>!EGOUT.has(i));
+const mpPick=not=>MPPOOL[rnd(MPPOOL.length,MPPOOL.indexOf(not),"mp2",k=>"p:"+MPPOOL[k])];
 const clubsOf=p=>({some:!!p.cs,list:p.l||p.c});
 const clubRow=n=>{const ln=n.endsWith("*");return `<div class="club${ln?" loan":""}">${esc(ln?n.slice(0,-1):n)}${ln?`<small>loan</small>`:""}</div>`};
 const KEEP=["Dani Alves","David Luiz","Luis García","Roberto Carlos","Carlos Alberto","Roque Júnior","Vinícius Júnior","Diego Carlos","Paulo César","Rui Costa","Vágner Love","Luiz Adriano","Júnior Baiano","Thiago Silva","Gilberto Silva"];
@@ -1473,15 +1539,9 @@ function bindGameSet(t){
 }
 function endBlock(lead,who,pts,txt,nextLabel){
  return `<div class="end"><div>${esc(lead)}</div><div class="who">${esc(who)}</div><div class="pts">${esc(pts)}</div>
-  <p class="share">${esc(txt)}</p>
-  <div class="row"><button class="go" id="copy">Copy result</button><button class="go" id="next">${esc(nextLabel)}</button></div>
-  <p class="msg" id="cmsg" role="status"></p></div>`;
+  <button class="go big" id="next">${esc(nextLabel)}</button></div>`;
 }
 function bindEnd(txt,next){
- $("copy").addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText(txt);$("cmsg").textContent="Copied. Paste it in the comments or your story."}
-  catch(e){$("cmsg").textContent="Copy didn't work. Select the text above and copy it by hand."}
- });
  $("next").addEventListener("click",next);
 }
 function guessForm(ph,btn,extra,noList){
@@ -1491,7 +1551,7 @@ function guessForm(ph,btn,extra,noList){
 /* ---------- Mystery Player ---------- */
 function renderMP(){
  const S=G.mp,p=P[S.idx];
- $("meta").innerHTML=S.train?`<b>${saved.trainPts|0}</b>Practice points`:`<b>#${dayNo()+1}</b>Streak ${saved.streak|0}`;
+ if(S.train)hsMark("mp",S,S.done,S.won);$("meta").innerHTML=S.train?hsMeta("mp",saved.trainPts,"Practice points"):`<b>#${dayNo()+1}</b>Streak ${saved.streak|0}`;
  $("sub").innerHTML=S.train?"Practice round":"Today's player. One puzzle a day.";
  const dots=[0,1,2,3,4].slice(0,S.max||5).map(i=>{let c="";if(i<S.shown)c=(S.won&&i===S.shown-1)?"ok":(i<S.tries.length?"w":"r");if(S.done&&!S.won)c="w";return `<span class="dot ${c}"></span>`}).join("");
  const MX=S.max||5;
@@ -1507,9 +1567,9 @@ function renderMP(){
   const sq=[0,1,2,3,4].map(i=>S.won&&i===S.shown-1?"🟩":(i<S.shown?"🟥":"⬜")).join("");
   const txt=`${S.train?"Mystery Player · practice":"Mystery Player #"+(dayNo()+1)}\n${sq} ${pts}/5`;
   $("play").innerHTML=endBlock(S.won?"Correct! It was":"Not this time. It was",p.n,`${pts} of 5 points`,txt,S.train?"Next player":"Keep practising");
-  bindEnd(txt,()=>{G.mp=freshMP(rnd(P.length,S.idx,P.length,v=>"p:"+v),LV());G.mp.train=true;render();$("g")?.focus()});
+  bindEnd(txt,()=>{G.mp=freshMP(mpPick(S.idx),LV());G.mp.train=true;render();$("g")?.focus()});
  }
- if(S.train)bindLv(()=>{G.mp=freshMP(rnd(P.length,S.idx,P.length,v=>"p:"+v),LV());G.mp.train=true});
+ if(S.train)bindLv(()=>{G.mp=freshMP(mpPick(S.idx),LV());G.mp.train=true});
 }
 function mpSave(){if(!G.mp.train){saved.day={key:dateKey(),v:V,S:G.mp};store()}}
 function mpFinish(won){
@@ -1594,7 +1654,7 @@ function renderMXF(){
  const S=G.mxf,x=XI[S.i],lv=S.lv??1,clues=mxfClues(x);
  // Easy starts with the year; Pro only gets the year after a miss
  const shown=S.done?3:Math.min(lv===2?1:3,(lv===0?1:0)+S.tries.length);
- $("meta").innerHTML=`<b>${saved.mxfWins|0}</b>Teams named`;
+ hsMark("mxf",S,S.done,S.won);$("meta").innerHTML=hsMeta("mxf",saved.mxfWins,"Teams named");
  $("sub").innerHTML=S.done?`<b>${esc(x.t)}</b> ${esc(x.m)}`:"Which team is this? You only see where the players come from.";
  $("view").innerHTML=modeSeg()+lvSeg()+timeSeg()+mxClock(S)+`<div class="xi" aria-label="Starting line-up shown as flags">${x.r.map(line=>`<div class="line">${line.map(n=>{
   const c=NAT[n];
@@ -1625,7 +1685,7 @@ function mxfGuess(raw){
 function renderMX(){
  if(G.mxMode==="flags"){renderMXF();return}
  const S=G.mx,x=XI[S.i],flat=x.r.flat();
- $("meta").innerHTML=`<b>${saved.mxWins|0}</b>Line-ups solved`;
+ hsMark("mx",S,S.done,S.found&&S.hide&&S.found.length===S.hide.length);$("meta").innerHTML=hsMeta("mx",saved.mxWins,"Line-ups solved");
  $("sub").innerHTML=`<b>${esc(x.t)}</b> ${esc(x.m)}`;
  let k=0;
  $("view").innerHTML=modeSeg()+lvSeg()+timeSeg()+mxClock(S)+`<div class="xi" aria-label="Starting line-up">${x.r.map(line=>`<div class="line">${line.map(n=>{
@@ -1665,7 +1725,7 @@ function mxGuess(raw){
 /* ---------- Who Am I? ---------- */
 function renderWA(){
  const S=G.wa,p=T[S.i];
- $("meta").innerHTML=`<b>${saved.waWins|0}</b>Solved`;
+ hsMark("wa",S,S.done,S.won);$("meta").innerHTML=hsMeta("wa",saved.waWins,"Solved");
  const st0=S.start||2;
  $("sub").innerHTML=`Who am I? Five clues from hard to easy. You start with ${["one clue","two clues","three clues"][st0-1]}.`;
  const dots=[0,1,2,3,4].map(i=>{let c="";if(i<S.shown)c=(S.won&&i===S.shown-1)?"ok":(i>=st0-1&&i-st0+1<S.tries.length?"w":"r");if(S.done&&!S.won)c="w";return `<span class="dot ${c}"></span>`}).join("");
@@ -1700,7 +1760,7 @@ function waGuess(raw){
 function renderCP(){
  let S=G.cp;if(!CPPOOL.includes(S.i)){G.cp=S={...freshCP(),i:cpPick()}}
  const p=P[S.i],c=clubsOf(p);
- $("meta").innerHTML=`<b>${saved.cpWins|0}</b>Careers guessed`;
+ hsMark("cp",S,S.done,S.won);$("meta").innerHTML=hsMeta("cp",saved.cpWins,"Careers guessed");
  $("sub").innerHTML=c.some?"Name the player. A selection of his clubs, in order. Loans are marked.":"Name the player from his clubs, in order. Loans are marked.";
  const lv=S.lv??1,MXT=cpMax(lv);
  $("view").innerHTML=lvSeg()+timeSeg("cp")+mxClock(S,"cp")+`<div class="clubs">${c.list.map((n,i)=>(i?`<span class="arrow" aria-hidden="true">▼</span>`:"")+clubRow(n)).join("")}</div>`
@@ -1739,7 +1799,9 @@ const HLC={
  bl:{n:"Bundesliga goals",d:[["Gerd Müller",365],["Robert Lewandowski",312],["Klaus Fischer",268],["Jupp Heynckes",220],["Manfred Burgsmüller",213],["Claudio Pizarro",197],["Ulf Kirsten",182],["Stefan Kuntz",179],["Dieter Müller",177],["Klaus Allofs",177]]},
  bd:{n:"Ballon d'Ors won",d:[["Lionel Messi",8],["Cristiano Ronaldo",5],["Michel Platini",3],["Johan Cruyff",3],["Marco van Basten",3],["Franz Beckenbauer",2],["Kevin Keegan",2],["Karl-Heinz Rummenigge",2],["Alfredo Di Stéfano",2],["Ronaldo Nazário",2],["Zinedine Zidane",1],["Kaká",1],["Luka Modrić",1],["Karim Benzema",1],["Rodri",1],["Ousmane Dembélé",1],["Harry Kane",1],["Ronaldinho",1],["Andriy Shevchenko",1],["Pavel Nedvěd",1],["Michael Owen",1],["Luís Figo",1],["Rivaldo",1],["George Weah",1],["Fabio Cannavaro",1]]},
  ec:{n:"European Cups won",d:[["Real Madrid",15],["AC Milan",7],["Bayern Munich",6],["Liverpool",6],["Barcelona",5],["Ajax",4],["Inter",3],["Manchester United",3],["Juventus",2],["Benfica",2],["Chelsea",2],["Nottingham Forest",2],["Porto",2],["Paris Saint-Germain",2],["Manchester City",1],["Borussia Dortmund",1],["Celtic",1],["Hamburg",1],["Marseille",1],["Feyenoord",1],["Aston Villa",1],["PSV",1],["Red Star Belgrade",1],["Steaua Bucharest",1]]},
- wc:{n:"World Cups won",d:[["Brazil",5],["Germany",4],["Italy",4],["Argentina",3],["France",2],["Uruguay",2],["Spain",2],["England",1]]}
+ wc:{n:"World Cups won",d:[["Brazil",5],["Germany",4],["Italy",4],["Argentina",3],["France",2],["Uruguay",2],["Spain",2],["England",1]]},
+ cf:{n:"European Cup finals played (clubs)",d:[["Real Madrid",18],["AC Milan",11],["Bayern Munich",11],["Liverpool",10],["Juventus",9],["Barcelona",8],["Benfica",7],["Inter",7],["Ajax",6],["Manchester United",5]]},
+ el:{n:"UEFA Cup / Europa League titles (up to 2025)",d:[["Sevilla",7],["Inter",3],["Juventus",3],["Liverpool",3],["Atlético Madrid",3],["Tottenham",3],["Borussia Mönchengladbach",2],["Feyenoord",2],["IFK Göteborg",2],["Real Madrid",2],["Porto",2],["Chelsea",2],["Parma",2],["Eintracht Frankfurt",2]]}
 };
 const HLK=Object.keys(HLC);
 const hlList=k=>(HLC[k]||HLC.pl).d;
@@ -1856,9 +1918,33 @@ const CATS=[
 {"s":"PL 2000/01","t":"Clubs in the 2000/01 Premier League","l":["Arsenal","Aston Villa","Bradford City","Charlton Athletic","Chelsea","Coventry City","Derby County","Everton","Ipswich Town","Leeds United","Leicester City","Liverpool","Manchester City","Manchester United","Middlesbrough","Newcastle United","Southampton","Sunderland","Tottenham Hotspur","West Ham United"],"club":1},
 {"s":"WC semi-finalists","t":"Countries that reached a World Cup semi-final from 1998 to 2022","l":["Brazil","Netherlands","France","Croatia","Germany","South Korea","Turkey","Italy","Portugal","Uruguay","Spain","Argentina","Belgium","England","Morocco"],"club":1},
 {"s":"Euro semi-finalists","t":"Countries that reached a Euro semi-final from 1996 to 2016","l":["England","Germany","France","Czech Republic","Portugal","Italy","Netherlands","Greece","Turkey","Spain","Russia","Wales"],"club":1},
-{"s":"CL finalists 2010–26","t":"Clubs that played in a Champions League final from 2010 to 2026","l":["Inter","Bayern Munich","Barcelona","Manchester United","Chelsea","Borussia Dortmund","Real Madrid","Atlético Madrid","Juventus","Liverpool","Tottenham Hotspur","Paris Saint-Germain","Manchester City","Arsenal"],"club":1}
+{"s":"CL finalists 2010–26","t":"Clubs that played in a Champions League final from 2010 to 2026","l":["Inter","Bayern Munich","Barcelona","Manchester United","Chelsea","Borussia Dortmund","Real Madrid","Atlético Madrid","Juventus","Liverpool","Tottenham Hotspur","Paris Saint-Germain","Manchester City","Arsenal"],"club":1},
+{s:"France 2018",t:"Players in France's 2018 World Cup winning squad",l:["Hugo Lloris","Steve Mandanda","Alphonse Areola","Benjamin Pavard","Presnel Kimpembe","Raphaël Varane","Samuel Umtiti","Adil Rami","Djibril Sidibé","Lucas Hernández","Benjamin Mendy","Paul Pogba","N'Golo Kanté","Blaise Matuidi","Corentin Tolisso","Steven Nzonzi","Thomas Lemar","Kylian Mbappé","Antoine Griezmann","Olivier Giroud","Ousmane Dembélé","Florian Thauvin","Nabil Fekir"]},
+{s:"Spain 2010",t:"Players in Spain's 2010 World Cup winning squad",l:["Iker Casillas","Pepe Reina","Víctor Valdés","Raúl Albiol","Gerard Piqué","Carles Puyol","Joan Capdevila","Sergio Ramos","Álvaro Arbeloa","Carlos Marchena","Xavi","Andrés Iniesta","Xabi Alonso","Sergio Busquets","Cesc Fàbregas","David Silva","Javi Martínez","Jesús Navas","Juan Mata","Pedro","David Villa","Fernando Torres","Fernando Llorente"]},
+{s:"Italy 2006",t:"Players in Italy's 2006 World Cup winning squad",l:["Gianluigi Buffon","Angelo Peruzzi","Marco Amelia","Fabio Cannavaro","Marco Materazzi","Alessandro Nesta","Gianluca Zambrotta","Fabio Grosso","Andrea Barzagli","Cristian Zaccardo","Massimo Oddo","Andrea Pirlo","Gennaro Gattuso","Daniele De Rossi","Mauro Camoranesi","Simone Perrotta","Simone Barone","Francesco Totti","Alessandro Del Piero","Luca Toni","Alberto Gilardino","Filippo Inzaghi","Vincenzo Iaquinta"]},
+{s:"England 2018",t:"Players in England's 2018 World Cup squad",l:["Jordan Pickford","Jack Butland","Nick Pope","Kyle Walker","John Stones","Harry Maguire","Kieran Trippier","Ashley Young","Danny Rose","Phil Jones","Gary Cahill","Trent Alexander-Arnold","Jordan Henderson","Dele Alli","Jesse Lingard","Eric Dier","Fabian Delph","Ruben Loftus-Cheek","Raheem Sterling","Harry Kane","Marcus Rashford","Jamie Vardy","Danny Welbeck"]},
+{s:"Beckham’s clubs",club:1,t:"Clubs David Beckham has played for (loans included)",l:["Manchester United","Preston North End","Real Madrid","LA Galaxy","AC Milan","Paris Saint-Germain"]},
+{s:"Henry’s clubs",club:1,t:"Clubs Thierry Henry has played for",l:["Monaco","Juventus","Arsenal","Barcelona","New York Red Bulls"]},
+{s:"Ronaldinho’s clubs",club:1,t:"Clubs Ronaldinho has played for",l:["Grêmio","Paris Saint-Germain","Barcelona","AC Milan","Flamengo","Atlético Mineiro","Querétaro","Fluminense"]},
+{s:"Drogba’s clubs",club:1,t:"Professional clubs Didier Drogba has played for",l:["Le Mans","Guingamp","Marseille","Chelsea","Shanghai Shenhua","Galatasaray","Montreal Impact","Phoenix Rising"]},
+{s:"Higuaín’s clubs",club:1,t:"Clubs Gonzalo Higuaín has played for (loans included)",l:["River Plate","Real Madrid","Napoli","Juventus","AC Milan","Chelsea","Inter Miami"]},
+{s:"Ancelotti’s teams",club:1,t:"Clubs and national teams Carlo Ancelotti has managed (up to 2025)",l:["Reggiana","Parma","Juventus","AC Milan","Chelsea","Paris Saint-Germain","Real Madrid","Bayern Munich","Napoli","Everton","Brazil"]},
+{s:"Mourinho’s clubs",club:1,t:"Clubs José Mourinho has managed (up to 2025)",l:["Benfica","União de Leiria","Porto","Chelsea","Inter","Real Madrid","Manchester United","Tottenham Hotspur","Roma","Fenerbahçe"]},
+{s:"Copa América winners",club:1,t:"Countries that have won the Copa América (up to 2024)",l:["Uruguay","Argentina","Brazil","Paraguay","Chile","Peru","Colombia","Bolivia"]},
+{s:"Euro finalists",club:1,t:"Countries that have played in a European Championship final (1960 to 2024)",l:["Soviet Union","Yugoslavia","Spain","Italy","Germany","Czechoslovakia","Belgium","France","Netherlands","Denmark","Czech Republic","Greece","Portugal","England"]},
+{s:"World Cup finalists",club:1,t:"Countries that have played in a World Cup final or deciding match (1930 to 2022)",l:["Uruguay","Argentina","Italy","Czechoslovakia","Hungary","Germany","Brazil","Sweden","England","Netherlands","France","Croatia","Spain"]},
+{s:"Ligue 1 since 2000",club:1,t:"Clubs that have won Ligue 1 since 1999/2000 (up to 2025/26)",l:["Monaco","Nantes","Lyon","Bordeaux","Marseille","Lille","Montpellier","Paris Saint-Germain"]},
+{s:"La Liga champions",club:1,t:"Clubs that have won La Liga (up to 2025/26)",l:["Real Madrid","Barcelona","Atlético Madrid","Athletic Bilbao","Valencia","Real Sociedad","Sevilla","Deportivo La Coruña","Real Betis"]},
+{s:"Man United bosses",t:"Manchester United managers since 1986, interim included (up to 2025)",l:["Alex Ferguson","David Moyes","Ryan Giggs","Louis van Gaal","José Mourinho","Michael Carrick","Ole Gunnar Solskjær","Ralf Rangnick","Erik ten Hag","Ruud van Nistelrooy","Ruben Amorim"]},
+{s:"Chelsea bosses",t:"Chelsea managers since 2004 (up to 2025, caretakers not counted)",l:["José Mourinho","Avram Grant","Luiz Felipe Scolari","Guus Hiddink","Carlo Ancelotti","André Villas-Boas","Roberto Di Matteo","Rafael Benítez","Antonio Conte","Maurizio Sarri","Frank Lampard","Thomas Tuchel","Graham Potter","Mauricio Pochettino","Enzo Maresca"]},
+{s:"5+ UCL titles",t:"Players with five or more Champions League titles (all won since 2000)",l:["Luka Modrić","Toni Kroos","Dani Carvajal","Nacho","Cristiano Ronaldo","Karim Benzema","Casemiro","Marcelo","Isco","Gareth Bale","Lucas Vázquez"]},
+{s:"Club World Cup winners",club:1,t:"Clubs that have won the FIFA Club World Cup (2005 to 2025)",l:["São Paulo","Internacional","AC Milan","Manchester United","Barcelona","Inter","Corinthians","Bayern Munich","Real Madrid","Liverpool","Chelsea","Manchester City"]},
+{s:"Euro 2024 teams",club:1,t:"Countries that played at Euro 2024",l:["Germany","Scotland","Hungary","Switzerland","Spain","Croatia","Italy","Albania","Slovenia","Denmark","Serbia","England","Poland","Netherlands","Austria","France","Belgium","Slovakia","Romania","Ukraine","Turkey","Georgia","Portugal","Czech Republic"]},
+{s:"Euro 2020 teams",club:1,t:"Countries that played at Euro 2020 (held in 2021)",l:["Turkey","Italy","Wales","Switzerland","Denmark","Finland","Belgium","Russia","Netherlands","Ukraine","Austria","North Macedonia","England","Croatia","Scotland","Czech Republic","Spain","Sweden","Poland","Slovakia","Hungary","Portugal","France","Germany"]},
+{s:"WC 2022 teams",club:1,t:"Countries that played at the 2022 World Cup",l:["Qatar","Ecuador","Senegal","Netherlands","England","Iran","United States","Wales","Argentina","Saudi Arabia","Mexico","Poland","France","Australia","Denmark","Tunisia","Spain","Costa Rica","Germany","Japan","Belgium","Canada","Morocco","Croatia","Brazil","Serbia","Switzerland","Cameroon","Portugal","Ghana","Uruguay","South Korea"]}
 ];
 const CAT_ALIAS={"alex ferguson":["fergie","sir alex","ferguson"],"arsene wenger":["wenger"],"jose mourinho":["mourinho"],"united states":["usa","america","us"],"south korea":["korea"],"germany":["west germany"],"west bromwich albion":["west brom"],"ronaldo nazario":["ronaldo"],"ivory coast":["cote d'ivoire","cote divoire"],"dr congo":["congo dr","zaire","democratic republic of congo"],"congo":["congo brazzaville","republic of congo"],"malmo ff":["malmo"],"la galaxy":["galaxy","los angeles galaxy"],"kevin grosskreutz":["grosskreutz","grosskreuz"],"andre schurrle":["schurrle","schuerrle"],"mesut ozil":["ozil","oezil"],"mario gotze":["gotze","goetze"],"david de gea":["de gea"],"juninho paulista":["juninho"],"gabriel magalhaes":["gabriel"],"gabriel jesus":["jesus"],"santi cazorla":["cazorla"],"pepe reina":["reina"],"manchester united":["man utd","man united","united"],"manchester city":["man city","city"],"tottenham hotspur":["spurs","tottenham"],"wolverhampton wanderers":["wolves"],"west bromwich albion":["west brom","wba"],"queens park rangers":["qpr"],"middlesbrough":["boro"],"brighton":["brighton and hove albion","brighton & hove albion"],"bournemouth":["afc bournemouth"],"newcastle united":["newcastle"],"west ham united":["west ham"],"nottingham forest":["forest"],"sheffield wednesday":["wednesday"],"ac milan":["milan"],"inter":["inter milan","internazionale"],"bayern munich":["bayern","bayern munchen","fc bayern"],"borussia dortmund":["dortmund","bvb"],"paris saint-germain":["psg","paris"],"psv":["psv eindhoven"],"steaua bucharest":["steaua","fcsb"],"red star belgrade":["red star","crvena zvezda"],"hamburg":["hamburger sv","hsv"],"ronaldo nazario":["ronaldo","r9","ronaldo nazario"],"luis suarez miramontes":["luis suarez"],"son heung-min":["son","heung-min son","son heung min"],"kepa arrizabalaga":["kepa"],"cesc fabregas":["fabregas","cesc"],"petr cech":["cech"],"jan vennegoor of hesselink":["vennegoor","hesselink"],"francisco trincao":["trincao"],"jota silva":["jota silva"],"pierre-emerick aubameyang":["aubameyang","auba"],"jimmy floyd hasselbaink":["hasselbaink"]};
+Object.assign(CAT_ALIAS,{"paris saint germain":["psg","paris sg","paris"],"soviet union":["ussr"],"czech republic":["czechia"],"athletic bilbao":["athletic club","athletic"],"deportivo la coruna":["deportivo","depor"],"real betis":["betis"],"montreal impact":["cf montreal","montreal"],"new york red bulls":["ny red bulls","red bulls"],"inter miami":["miami"],"atletico mineiro":["mineiro"],"uniao de leiria":["leiria"],"turkey":["turkiye"],"nacho":["nacho fernandez"],"pedro":["pedro rodriguez"],"xavi":["xavi hernandez"],"isco":["isco alarcon"],"ole gunnar solskjaer":["solskjaer","ole"],"luiz felipe scolari":["scolari","felipao"],"andre villas boas":["villas boas","avb"],"mauricio pochettino":["pochettino","poch"],"shanghai shenhua":["shenhua","shanghai"],"preston north end":["preston"],"sao paulo":["sao paulo fc"]});
 const BPDEF={stage:"setup",names:["Player 1","Player 2"],score:[0,0],secs:30,cat:-1,own:"",mode:"typed",first:0,round:0,view:"local",pool:null,used:[]};
 const freshBP=()=>({...BPDEF,names:[...BPDEF.names],score:[0,0],got:[],used:[]});
 const wheelOrder=S=>{const pl=poolOf(S);return Array.isArray(S.wo)&&S.wo.length>=2&&S.wo.every(i=>pl.includes(i))&&(S.ci==null||S.ci<0||S.wo.includes(S.ci)||!pl.includes(S.ci))?S.wo:pl.slice(0,12)};
@@ -1932,7 +2018,7 @@ function renderBP(){
   $("sub").innerHTML=`${nm(pv)} has to name ${S.bid}.${S.mode==="spoken"?" "+nm(ch)+" counts.":""}`;
   $("view").innerHTML=bpv(lost+`<div class="cat">${esc(c.t)}</div><div class="clock" id="clk"></div><div class="bar"><i id="bar"></i></div><p class="turn" id="cnt"></p><div class="got" id="got" data-k="${k}"></div>`);
   if(S.mode==="spoken"&&can(ch)){
-   $("play").innerHTML=`<div class="two"><button class="skip big" id="bno">✗ Wrong</button><button class="go big" id="byes">✓ Correct</button></div><button class="skip" id="bend">Stop</button>`;
+   $("play").innerHTML=`<div class="two"><button class="skip big" id="bno">✗ Wrong</button><button class="go big" id="byes">✓ Correct</button></div><button class="skip" id="bend">Stop</button>`+bpKey(S,c);
    $("byes").addEventListener("click",()=>act({a:"tap",ok:1}));
    $("bno").addEventListener("click",()=>act({a:"tap",ok:0}));
   }else if(S.mode==="typed"&&can(pv)){
@@ -1947,7 +2033,7 @@ function renderBP(){
   const mayJudge=can(ch);
   $("sub").innerHTML=mayJudge?`${mine===null?"<b>"+esc(S.names[ch])+"</b>, you":"You"} judge. Are these right?`:`${esc(S.names[ch])} is judging the answers the game doesn't know.`;
   $("view").innerHTML=bpv(lost+`<div class="cat">${esc(c.t)}</div><div class="judge">${S.got.map((g,i)=>g.ok!==null?"":`<div><span>${esc(g.t)}</span>${mayJudge?`<button class="a" data-i="${i}" data-v="1" aria-pressed="${g.v===true}" aria-label="Accept ${esc(g.t)}">✓</button><button class="r" data-i="${i}" data-v="0" aria-pressed="${g.v===false}" aria-label="Reject ${esc(g.t)}">✗</button>`:`<b>${g.v===true?"✓":g.v===false?"✗":"…"}</b>`}</div>`).join("")}</div>`);
-  $("play").innerHTML=mayJudge?`<button class="go big" id="bok">Done judging</button><p class="msg" id="pmsg" role="status"></p>`:"";
+  $("play").innerHTML=mayJudge?`<button class="go big" id="bok">Done judging</button><p class="msg" id="pmsg" role="status"></p>`+bpKey(S,c):"";
   if(mayJudge){
    $("view").querySelectorAll(".judge button").forEach(b=>b.addEventListener("click",()=>act({a:"judge",i:+b.dataset.i,v:b.dataset.v==="1"?1:0})));
    $("bok").addEventListener("click",()=>{if(S.got.some(g=>g.ok===null&&g.v===undefined)){$("pmsg").textContent="Tap ✓ or ✗ for every answer.";return}act({a:"judged"})});
@@ -1989,12 +2075,20 @@ function bpSetPanel(){
 }
 // 3-2-1 before the proving clock starts, so both know the bid was called
 const bpCounting=()=>{const S=G.bp;return !!S.ends&&S.ends-Date.now()>S.secs*1000};
+// the answers the judge can check against: as many as the bid (the best-known first), more on request
+function bpKey(S,c){
+ if(!c||!c.l||!c.l.length)return "";
+ const n=Math.min(c.l.length,Math.max(S.bid,3)),a=c.l.slice(0,n),b=c.l.slice(n);
+ return `<details class="bpkey"><summary>📋 Answers to check (${n}${b.length?` of ${c.l.length}`:""})</summary><div class="got">${a.map(t=>`<span class="q">${esc(t)}</span>`).join("")}</div>${b.length?`<details class="bpmore"><summary>Show all ${c.l.length}</summary><div class="got">${b.map(t=>`<span class="q">${esc(t)}</span>`).join("")}</div></details>`:""}</details>`;
+}
 function proveLive(){
  const S=G.bp,raw=S.ends?Math.max(0,S.ends-Date.now()):0,left=Math.min(raw,S.secs*1000),yes=S.got.filter(g=>g.ok===true).length;
  if(!$("clk"))return;
  const cd=raw>S.secs*1000;
  $("clk").textContent=cd?Math.ceil((raw-S.secs*1000)/1000):Math.ceil(left/1000);$("clk").classList.toggle("cd",cd);
- $("bar").style.width=(100*left/(S.secs*1000))+"%";$("cnt").textContent=cd?"Get ready…":`${yes} of ${S.bid}`;
+ $("bar").style.width=(100*left/(S.secs*1000))+"%";
+ const ch=cd?`<span class="bpbid">${S.bid}</span><span class="bpbl">${esc(S.names[S.by])} has to name ${S.bid}</span>`:`${yes} of <b class="bpy">${S.bid}</b>`;
+ if($("cnt").dataset.h!==ch){$("cnt").dataset.h=ch;$("cnt").innerHTML=ch}
  const inp=$("g");if(inp){inp.disabled=cd;if(!cd&&document.activeElement!==inp&&inp.dataset.f!=="1"){inp.dataset.f="1";inp.focus()}}
  document.querySelectorAll("#byes,#bno").forEach(b=>b.disabled=cd);
  const html=S.mode==="typed"?S.got.map(g=>`<span class="${g.ok===true?"y":g.ok===false?"n":"q"}">${esc(g.t)}</span>`).join(""):"";
@@ -2138,12 +2232,23 @@ function bpRound(){
   const pl=poolOf(S);S.used=(S.used||[]).filter(i=>pl.includes(i));
   let left=pl.filter(i=>!S.used.includes(i));
   if(!left.length){S.used=[];left=pl.filter(i=>i!==S.ci);if(!left.length)left=pl}
-  S.ci=left[Math.floor(Math.random()*left.length)];S.used.push(S.ci);
+  S.ci=bpNextTopic(left);S.used.push(S.ci);
   // the wheel looks different every round: at most 12 slices, the picked topic always among them
   const others=shuffled(pl.length).map(k=>pl[k]).filter(i=>i!==S.ci).slice(0,11),w=[S.ci,...others];
   S.wo=shuffled(w.length).map(k=>w[k]);
  }else S.ci=S.cat;
  S.turn=S.first;S.first=1-S.first;S.bid=0;S.by=null;S.got=[];S.scored=false;S.spun=false;S.rot=0;S.ends=null;S.stage=S.cat===-1?"spin":"bid";S.bend=S.stage==="bid"?Date.now()+BIDSEC*1000:null;
+}
+// every topic has a fixed number (its place in CATS); each player gets them in his own order, one after the other, none twice until all are done
+function bpNextTopic(left){
+ let q=Array.isArray(saved.bpSeq)?saved.bpSeq.filter(i=>Number.isInteger(i)&&i>=0&&i<CATS.length):[];
+ const miss=CATS.map((c,i)=>i).filter(i=>!q.includes(i));if(miss.length){const sh=shuffled(miss.length).map(k=>miss[k]);q=q.concat(sh)}
+ let done=Array.isArray(saved.bpDone)?saved.bpDone.filter(i=>Number.isInteger(i)):[];
+ let pick=q.find(i=>left.includes(i)&&!done.includes(i));
+ if(pick===undefined){done=done.filter(i=>!left.includes(i));pick=q.find(i=>left.includes(i))}
+ if(pick===undefined)pick=left[0];
+ done.push(pick);saved.bpSeq=q;saved.bpDone=done;try{store()}catch(e){}
+ return pick;
 }
 function finishProve(){
  const S=G.bp;S.ends=null;
@@ -2441,7 +2546,33 @@ const EMO=[
 {"e":"🕷️⚫","a":"Lev Yashin","x":["yashin","black spider"],"k":"Player nickname"},
 {"e":"🐰🇦🇷","a":"Javier Saviola","x":["saviola","el conejo"],"k":"Player nickname"},
 {"e":"💇‍♂️😇🇮🇹","a":"Roberto Baggio","x":["baggio","il divin codino"],"k":"Player nickname"},
-{"e":"🔧🇮🇹","a":"Claudio Ranieri","x":["ranieri","the tinkerman"],"k":"Manager nickname"}
+{"e":"🔧🇮🇹","a":"Claudio Ranieri","x":["ranieri","the tinkerman"],"k":"Manager nickname"},
+{"e": "🦁👑", "a": "Gabriel Batistuta", "x": ["batistuta", "batigol"], "k": "Player nickname"},
+{"e": "🐦💨", "a": "Marc Overmars", "x": ["overmars"], "k": "Player nickname"},
+{"e": "🐕🇩🇰", "a": "Peter Schmeichel", "x": ["schmeichel"], "k": "Player nickname"},
+{"e": "💚💪", "a": "Hulk", "x": ["givanildo vieira"], "k": "Player nickname"},
+{"e": "🐭💪", "a": "Kevin Keegan", "x": ["keegan"], "k": "Player nickname"},
+{"e": "🖤🌷", "a": "Ruud Gullit", "x": ["gullit"], "k": "Player nickname"},
+{"e": "🦢", "a": "Marco van Basten", "x": ["van basten"], "k": "Player nickname"},
+{"e": "🐓", "a": "Zico", "x": [], "k": "Player nickname"},
+{"e": "🎸⚽", "a": "George Best", "x": ["best", "georgie best"], "k": "Player nickname"},
+{"e": "⚔️", "a": "Sheffield United", "x": ["sheffield utd", "sheff utd", "the blades"], "k": "Club nickname"},
+{"e": "🦅🦁", "a": "Genoa", "x": ["genoa cfc"], "k": "Club nickname"},
+{"e": "🫏✈️", "a": "Chievo Verona", "x": ["chievo"], "k": "Club nickname"},
+{"e": "🐤", "a": "Brazil", "x": ["brasil"], "k": "National team nickname"},
+{"e": "👦👦", "a": "South Africa", "x": ["bafana bafana"], "k": "National team nickname"},
+{"e": "🔺👑", "a": "Egypt", "x": ["the pharaohs"], "k": "National team nickname"},
+{"e": "🐆", "a": "DR Congo", "x": ["congo dr", "drc", "democratic republic of congo"], "k": "National team nickname"},
+{"e": "💚🦅", "a": "Saudi Arabia", "x": ["saudi", "ksa"], "k": "National team nickname"},
+{"e": "👏⛈️", "a": "Iceland", "x": [], "k": "Famous celebration"},
+{"e": "💨💇", "a": "Alex Ferguson", "x": ["ferguson", "fergie", "sir alex"], "k": "Manager trademark"},
+{"e": "🪣🤪", "a": "Marcelo Bielsa", "x": ["bielsa", "el loco"], "k": "Manager nickname"},
+{"e": "🧢", "a": "Tony Pulis", "x": ["pulis"], "k": "Manager trademark"},
+{"e": "👶🤱", "a": "Bebeto", "x": [], "k": "Famous celebration"},
+{"e": "💃🚩", "a": "Roger Milla", "x": ["milla"], "k": "Famous celebration"},
+{"e": "🏊", "a": "Jürgen Klinsmann", "x": ["klinsmann"], "k": "Famous celebration"},
+{"e": "🧘", "a": "Erling Haaland", "x": ["haaland"], "k": "Famous celebration"},
+{"e": "🥶", "a": "Cole Palmer", "x": ["palmer"], "k": "Famous celebration"}
 ];
 // Shirt numbers a player is best known for at one club
 const SN=[
@@ -2668,7 +2799,28 @@ const SN=[
 ["Torsten Frings","Werder Bremen",22],
 ["Mesut Özil","Werder Bremen",11],
 ["Nikola Žigić","Birmingham City",19],
-["Brett Ormerod","Blackpool",10]
+["Brett Ormerod","Blackpool",10],
+["Ashley Cole", "Arsenal", 3],
+["Andrew Robertson", "Liverpool", 26],
+["Roy Keane", "Manchester United", 16],
+["Rio Ferdinand", "Manchester United", 5],
+["Ole Gunnar Solskjær", "Manchester United", 20],
+["Michail Antonio", "West Ham United", 30],
+["Leonardo Ulloa", "Leicester City", 23],
+["Ben White", "Arsenal", 4],
+["Diogo Jota", "Liverpool", 20],
+["Cody Gakpo", "Liverpool", 18],
+["Ibrahima Konaté", "Liverpool", 5],
+["Harry Maguire", "Manchester United", 5],
+["Kobbie Mainoo", "Manchester United", 37],
+["Alejandro Garnacho", "Manchester United", 17],
+["Dejan Kulusevski", "Tottenham", 21],
+["Pape Matar Sarr", "Tottenham", 29],
+["Martin Keown", "Arsenal", 5],
+["Ray Parlour", "Arsenal", 15],
+["Emmanuel Petit", "Arsenal", 17],
+["Nicky Butt", "Manchester United", 8],
+["Mikaël Silvestre", "Manchester United", 27]
 ];
 // Easy level: the numbers most fans know
 const SNE=[["Thierry Henry","Arsenal",14],["Dennis Bergkamp","Arsenal",10],["Cesc Fàbregas","Arsenal",4],["Bukayo Saka","Arsenal",7],["Martin Ødegaard","Arsenal",8],
@@ -3029,7 +3181,28 @@ const FS=[["Brazil", "Germany", 1, 7, "World Cup semi-final", "8 Jul 2014", "", 
 ["Paris Saint-Germain","Marseille",5,0,"Ligue 1","8 Feb 2026","Le Classique",1],
 ["Lorient","Lille",1,7,"Ligue 1","30 Aug 2025","",2],
 ["Toulouse","Paris Saint-Germain",3,6,"Ligue 1","30 Aug 2025","",2],
-["Strasbourg","Monaco",5,4,"Ligue 1","17 May 2026","",2]
+["Strasbourg","Monaco",5,4,"Ligue 1","17 May 2026","",2],
+["Barcelona", "Paris Saint-Germain", 6, 1, "Champions League round of 16, 2nd leg", "8 Mar 2017", "", 1],
+["Tottenham Hotspur", "Arsenal", 4, 5, "Premier League", "13 Nov 2004", "", 2],
+["AC Milan", "Liverpool", 3, 3, "Champions League final", "25 May 2005", "Liverpool won 3–2 on penalties", 0],
+["Manchester City", "Queens Park Rangers", 3, 2, "Premier League", "13 May 2012", "", 0],
+["Deportivo La Coruña", "AC Milan", 4, 0, "Champions League quarter-final, 2nd leg", "7 Apr 2004", "", 2],
+["Roma", "Barcelona", 3, 0, "Champions League quarter-final, 2nd leg", "10 Apr 2018", "", 1],
+["Ajax", "Tottenham Hotspur", 2, 3, "Champions League semi-final, 2nd leg", "8 May 2019", "", 1],
+["Brazil", "Italy", 0, 0, "World Cup final", "17 Jul 1994", "after extra time · Brazil won 3–2 on penalties", 1],
+["Liverpool", "Newcastle United", 4, 3, "Premier League", "3 Apr 1996", "", 1],
+["Germany", "England", 1, 5, "World Cup qualifier", "1 Sep 2001", "", 1],
+["Chelsea", "Barcelona", 1, 1, "Champions League semi-final, 2nd leg", "6 May 2009", "", 2],
+["Arsenal", "Barcelona", 2, 1, "Champions League round of 16, 1st leg", "16 Feb 2011", "", 2],
+["Inter", "Barcelona", 3, 1, "Champions League semi-final, 1st leg", "20 Apr 2010", "", 2],
+["Bayern Munich", "Barcelona", 4, 0, "Champions League semi-final, 1st leg", "23 Apr 2013", "", 2],
+["Tottenham Hotspur", "Manchester United", 3, 5, "Premier League", "29 Sep 2001", "Spurs led 3–0 at half-time", 2],
+["Manchester United", "Ipswich Town", 9, 0, "Premier League", "4 Mar 1995", "", 2],
+["Tottenham Hotspur", "Wigan Athletic", 9, 1, "Premier League", "22 Nov 2009", "", 2],
+["Chelsea", "Aston Villa", 8, 0, "Premier League", "23 Dec 2012", "", 2],
+["Paris Saint-Germain", "Bayern Munich", 0, 1, "Champions League final", "23 Aug 2020", "", 0],
+["Arsenal", "Tottenham Hotspur", 5, 2, "Premier League", "17 Nov 2012", "", 2],
+["Chelsea", "Tottenham Hotspur", 2, 2, "Premier League", "2 May 2016", "", 1]
 ];
 const fsList=lv=>FS.filter(x=>lv===0?x[7]===0:lv===1?x[7]<2:x[7]>0);
 const FSTRIES=[5,4,3];
@@ -3136,7 +3309,27 @@ const TR=[{"n": "Alexandre Pato", "a": ["pato"], "d": 1, "h": ["Joined Chelsea i
 {"n":"Miroslav Klose","a":["klose"],"d":0,"h":["Joined Lazio in 2011.","Signed from Bayern Munich.","Scored 54 goals in 139 Serie A games.","German striker.","The World Cup's all-time top scorer."]},
 {"n":"Deco","a":["deco"],"d":2,"h":["Joined Alverca in 1997.","On loan from Benfica.","Scored 12 goals in 32 league games.","Portuguese playmaker.","Won the Champions League with Porto and Barcelona."]},
 {"n":"Lúcio","a":["lucio"],"d":2,"h":["Joined FC Goa in 2015.","Signed from Palmeiras.","Played 16 league games in India without scoring.","Brazilian centre-back.","Won the 2002 World Cup with Brazil."]},
-{"n":"Alisson","a":["alisson becker","alisson"],"d":1,"h":["Joined Roma in 2016.","Signed from Internacional.","Played 37 Serie A games.","Brazilian goalkeeper.","Scored a Premier League goal for Liverpool."]}
+{"n":"Alisson","a":["alisson becker","alisson"],"d":1,"h":["Joined Roma in 2016.","Signed from Internacional.","Played 37 Serie A games.","Brazilian goalkeeper.","Scored a Premier League goal for Liverpool."]},
+{"n": "Juan Sebastián Verón", "a": ["veron", "seba veron"], "d": 2, "h": ["Joined Chelsea in summer 2003.", "Signed from Manchester United.", "Was loaned out to Inter after one season.", "Argentine midfielder.", "Manchester United had paid a British record fee for him in 2001."]},
+{"n": "Fernando Morientes", "a": ["morientes", "moro"], "d": 2, "h": ["Joined Liverpool in January 2005.", "Signed from Real Madrid.", "Was cup-tied for Liverpool's Champions League run that season.", "Spanish striker.", "Had reached the Champions League final the season before, on loan at Monaco."]},
+{"n": "Kléberson", "a": ["kleberson"], "d": 2, "h": ["Joined Manchester United in summer 2003.", "Signed from Atlético Paranaense.", "Arrived in the same summer as Cristiano Ronaldo.", "Brazilian midfielder.", "Had won the World Cup the year before."]},
+{"n": "Ronaldo Nazário", "a": ["ronaldo", "r9", "ronaldo nazario"], "d": 1, "h": ["Joined AC Milan in January 2007.", "Signed from Real Madrid.", "Had already played for Milan's city rivals Inter.", "Brazilian striker.", "Won the Ballon d'Or twice."]},
+{"n": "Zlatan Ibrahimović", "a": ["zlatan", "ibrahimovic"], "d": 0, "h": ["Joined Barcelona in summer 2009.", "Signed from Inter, with Samuel Eto'o moving the other way.", "Left after one season for AC Milan.", "Swedish striker.", "Later played for Manchester United and LA Galaxy."]},
+{"n": "Luís Figo", "a": ["figo"], "d": 0, "h": ["Joined Real Madrid in summer 2000.", "Signed straight from Barcelona for a world-record fee.", "A pig's head was thrown at him on his return to the Camp Nou in 2002.", "Portuguese winger.", "Won the Ballon d'Or in 2000."]},
+{"n": "Neymar", "a": ["neymar jr"], "d": 0, "h": ["Joined Paris Saint-Germain in August 2017.", "Signed from Barcelona.", "The fee of €222 million is still the world record.", "Brazilian forward.", "Later moved to Al Hilal and back to Santos."]},
+{"n": "Eden Hazard", "a": ["hazard"], "d": 1, "h": ["Joined Real Madrid in summer 2019.", "Signed from Chelsea.", "Injuries kept him out for long spells in his four seasons there.", "Belgian forward.", "Retired in 2023 at the age of 32."]},
+{"n": "Paulo Dybala", "a": ["dybala"], "d": 1, "h": ["Joined Roma in summer 2022.", "Arrived on a free transfer after leaving Juventus.", "Coached by José Mourinho in his first season.", "Argentine forward.", "Won the World Cup a few months after the move."]},
+{"n": "Cristiano Ronaldo", "a": ["ronaldo", "cr7"], "d": 0, "h": ["Joined Juventus in summer 2018.", "Signed from Real Madrid for €100 million.", "Won Serie A twice there.", "Portuguese forward.", "Later returned to Manchester United."]},
+{"n": "Harry Kane", "a": ["kane"], "d": 0, "h": ["Joined Bayern Munich in August 2023.", "Signed from Tottenham Hotspur.", "Scored 36 Bundesliga goals in his first season, a record for a debut season.", "English striker.", "Won his first major trophy there, the 2024/25 Bundesliga."]},
+{"n": "Jude Bellingham", "a": ["bellingham"], "d": 0, "h": ["Joined Real Madrid in summer 2023.", "Signed from Borussia Dortmund.", "Scored 19 La Liga goals in his first season.", "English midfielder.", "Won La Liga and the Champions League in that first season."]},
+{"n": "Declan Rice", "a": ["rice"], "d": 0, "h": ["Joined Arsenal in summer 2023.", "Signed from West Ham United for £105 million.", "A record fee for an English player at the time.", "English midfielder.", "Scored two direct free kicks against Real Madrid in the Champions League in April 2025."]},
+{"n": "Dennis Bergkamp", "a": ["bergkamp"], "d": 1, "h": ["Joined Arsenal in summer 1995.", "Signed from Inter.", "Arrived before Arsène Wenger became manager.", "Dutch forward.", "His fear of flying meant he travelled to away games by car or train."]},
+{"n": "Eric Cantona", "a": ["cantona"], "d": 1, "h": ["Joined Manchester United in November 1992.", "Signed from Leeds United.", "Had won the league with Leeds earlier that year.", "French forward.", "Famous for playing with his collar turned up."]},
+{"n": "Teddy Sheringham", "a": ["sheringham"], "d": 1, "h": ["Joined Manchester United in summer 1997.", "Signed from Tottenham Hotspur.", "Scored the equaliser in the 1999 Champions League final.", "English striker.", "Went back to Tottenham in 2001."]},
+{"n": "Marc Overmars", "a": ["overmars"], "d": 2, "h": ["Joined Barcelona in summer 2000.", "Signed from Arsenal, together with Emmanuel Petit.", "Had won the Double with Arsenal in 1998.", "Dutch winger.", "Later became director of football at Ajax."]},
+{"n": "Emmanuel Petit", "a": ["petit", "manu petit"], "d": 2, "h": ["Joined Chelsea in summer 2001.", "Signed from Barcelona.", "Had won the Double with Arsenal in 1998.", "French midfielder.", "Scored in the 1998 World Cup final."]},
+{"n": "Michael Ballack", "a": ["ballack"], "d": 1, "h": ["Joined Chelsea in summer 2006.", "Arrived on a free transfer from Bayern Munich.", "Lost the 2008 Champions League final with the club.", "German midfielder.", "Captained Germany at the 2006 World Cup."]},
+{"n": "Andy Carroll", "a": ["carroll"], "d": 1, "h": ["Joined Liverpool in January 2011.", "Signed from Newcastle United for £35 million.", "Arrived on the same day Fernando Torres left for Chelsea.", "English striker.", "Scored in the 2012 FA Cup final."]}
 ];
 const TRL=["Transfer 🔁","The deal 📝","Numbers 📊","Who ⚽","Giveaway 🔥"];
 const trPool=lv=>{const out=[];TR.forEach((x,i)=>{if(lv===2?x.d>0:lv===1?x.d<2:x.d===0)out.push(i)});return out};
@@ -3313,7 +3506,27 @@ const N5=[
  {lv:1,t:"c",q:"clubs that won the FA Cup from 2011 to 2019",a:[["Manchester City","Man City"],["Chelsea"],["Wigan Athletic","Wigan"],["Arsenal"],["Manchester United","Man Utd","Man United"]]},
  {lv:0,t:"c",q:"clubs that won the FA Cup from 2020 to 2026",a:[["Arsenal"],["Leicester City","Leicester"],["Liverpool"],["Manchester City","Man City"],["Manchester United","Man Utd","Man United"],["Crystal Palace","Palace"]]},
  {lv:2,t:"c",q:"clubs that lost an FA Cup final from 2003 to 2010",a:[["Southampton"],["Millwall"],["Manchester United","Man Utd","Man United"],["West Ham United","West Ham"],["Cardiff City","Cardiff"],["Everton"],["Portsmouth"]]},
- {lv:2,t:"c",q:"clubs that lost an FA Cup final from 2011 to 2016",a:[["Stoke City","Stoke"],["Liverpool"],["Manchester City","Man City"],["Hull City","Hull"],["Aston Villa","Villa"],["Crystal Palace","Palace"]]}
+ {lv:2,t:"c",q:"clubs that lost an FA Cup final from 2011 to 2016",a:[["Stoke City","Stoke"],["Liverpool"],["Manchester City","Man City"],["Hull City","Hull"],["Aston Villa","Villa"],["Crystal Palace","Palace"]]},
+{"lv": 1, "t": "p", "q": "players who played for both Real Madrid and Barcelona", "a": [["Luís Figo", "figo"], ["Ronaldo Nazário", "ronaldo", "r9"], ["Michael Laudrup", "laudrup"], ["Luis Enrique"], ["Javier Saviola", "saviola"], ["Bernd Schuster", "schuster"], ["Gheorghe Hagi", "hagi"], ["Robert Prosinečki", "prosinecki"]]},
+{"lv": 2, "t": "p", "q": "players who played for both Arsenal and Tottenham", "a": [["Sol Campbell", "campbell"], ["Emmanuel Adebayor", "adebayor"], ["William Gallas", "gallas"], ["Pat Jennings", "jennings"], ["David Bentley", "bentley"]]},
+{"lv": 2, "t": "p", "q": "players who played for both Chelsea and Inter", "a": [["Hernán Crespo", "crespo"], ["Romelu Lukaku", "lukaku"], ["Victor Moses", "moses"], ["Samuel Eto'o", "eto'o", "etoo"], ["Ricardo Quaresma", "quaresma"], ["Mateo Kovačić", "kovacic"], ["Juan Sebastián Verón", "veron"], ["Adrian Mutu", "mutu"]]},
+{"lv": 1, "t": "c", "q": "clubs that have won the FIFA Club World Cup (2005 to 2025)", "a": [["São Paulo", "sao paulo"], ["Internacional", "inter porto alegre"], ["AC Milan", "milan"], ["Manchester United", "man utd", "man united"], ["Barcelona", "barca"], ["Inter", "inter milan", "internazionale"], ["Corinthians"], ["Bayern Munich", "bayern"], ["Real Madrid"], ["Liverpool"], ["Chelsea"], ["Manchester City", "man city"]]},
+{"lv": 1, "t": "p", "q": "players with five or more Champions League titles (all won since 2000)", "a": [["Luka Modrić", "modric"], ["Toni Kroos", "kroos"], ["Dani Carvajal", "carvajal"], ["Nacho", "nacho fernandez"], ["Cristiano Ronaldo", "ronaldo", "cr7"], ["Karim Benzema", "benzema"], ["Casemiro"], ["Marcelo"], ["Isco"], ["Gareth Bale", "bale"], ["Lucas Vázquez", "lucas vazquez"]]},
+{"lv": 0, "t": "c", "q": "countries that played at Euro 2024", "a": [["Germany"], ["Scotland"], ["Hungary"], ["Switzerland"], ["Spain"], ["Croatia"], ["Italy"], ["Albania"], ["Slovenia"], ["Denmark"], ["Serbia"], ["England"], ["Poland"], ["Netherlands"], ["Austria"], ["France"], ["Belgium"], ["Slovakia"], ["Romania"], ["Ukraine"], ["Turkey"], ["Georgia"], ["Portugal"], ["Czech Republic"]]},
+{"lv": 0, "t": "c", "q": "countries that played at the 2022 World Cup", "a": [["Qatar"], ["Ecuador"], ["Senegal"], ["Netherlands"], ["England"], ["Iran"], ["United States"], ["Wales"], ["Argentina"], ["Saudi Arabia"], ["Mexico"], ["Poland"], ["France"], ["Australia"], ["Denmark"], ["Tunisia"], ["Spain"], ["Costa Rica"], ["Germany"], ["Japan"], ["Belgium"], ["Canada"], ["Morocco"], ["Croatia"], ["Brazil"], ["Serbia"], ["Switzerland"], ["Cameroon"], ["Portugal"], ["Ghana"], ["Uruguay"], ["South Korea"]]},
+{"lv": 0, "t": "c", "q": "countries that played at Euro 2020 (held in 2021)", "a": [["Turkey"], ["Italy"], ["Wales"], ["Switzerland"], ["Denmark"], ["Finland"], ["Belgium"], ["Russia"], ["Netherlands"], ["Ukraine"], ["Austria"], ["North Macedonia"], ["England"], ["Croatia"], ["Scotland"], ["Czech Republic"], ["Spain"], ["Sweden"], ["Poland"], ["Slovakia"], ["Hungary"], ["Portugal"], ["France"], ["Germany"]]},
+{"lv": 1, "t": "p", "q": "Manchester United managers since 1986, interim included (up to 2025)", "a": [["Alex Ferguson", "ferguson", "fergie"], ["David Moyes", "moyes"], ["Ryan Giggs", "giggs"], ["Louis van Gaal", "van gaal"], ["José Mourinho", "mourinho"], ["Michael Carrick", "carrick"], ["Ole Gunnar Solskjær", "solskjaer", "ole"], ["Ralf Rangnick", "rangnick"], ["Erik ten Hag", "ten hag"], ["Ruud van Nistelrooy", "van nistelrooy"], ["Ruben Amorim", "amorim"]]},
+{"lv": 1, "t": "p", "q": "Chelsea managers since 2004, caretakers not counted (up to 2025)", "a": [["José Mourinho", "mourinho"], ["Avram Grant", "grant"], ["Luiz Felipe Scolari", "scolari"], ["Guus Hiddink", "hiddink"], ["Carlo Ancelotti", "ancelotti"], ["André Villas-Boas", "villas-boas", "avb"], ["Roberto Di Matteo", "di matteo"], ["Rafael Benítez", "benitez", "rafa"], ["Antonio Conte", "conte"], ["Maurizio Sarri", "sarri"], ["Frank Lampard", "lampard"], ["Thomas Tuchel", "tuchel"], ["Graham Potter", "potter"], ["Mauricio Pochettino", "pochettino"], ["Enzo Maresca", "maresca"]]},
+{"lv": 1, "t": "c", "q": "clubs José Mourinho has managed (up to 2025)", "a": [["Benfica"], ["União de Leiria", "uniao de leiria", "leiria"], ["Porto"], ["Chelsea"], ["Inter", "inter milan"], ["Real Madrid"], ["Manchester United", "man utd"], ["Tottenham Hotspur", "tottenham", "spurs"], ["Roma"], ["Fenerbahçe", "fenerbahce"]]},
+{"lv": 1, "t": "c", "q": "clubs Ronaldinho played for", "a": [["Grêmio", "gremio"], ["Paris Saint-Germain", "psg"], ["Barcelona", "barca"], ["AC Milan", "milan"], ["Flamengo"], ["Atlético Mineiro", "atletico mineiro"], ["Querétaro", "queretaro"], ["Fluminense"]]},
+{"lv": 2, "t": "p", "q": "players who missed in a World Cup final penalty shoot-out", "a": [["Roberto Baggio", "baggio"], ["Franco Baresi", "baresi"], ["Daniele Massaro", "massaro"], ["Márcio Santos", "marcio santos"], ["David Trezeguet", "trezeguet"], ["Kingsley Coman", "coman"], ["Aurélien Tchouaméni", "tchouameni"]]},
+{"lv": 1, "t": "p", "q": "players who played for both Inter and AC Milan", "a": [["Zlatan Ibrahimović", "ibrahimovic", "zlatan"], ["Ronaldo Nazário", "ronaldo", "r9"], ["Andrea Pirlo", "pirlo"], ["Clarence Seedorf", "seedorf"], ["Hakan Çalhanoğlu", "calhanoglu"], ["Christian Vieri", "vieri"], ["Mario Balotelli", "balotelli"], ["Roberto Baggio", "baggio"], ["Hernán Crespo", "crespo"]]},
+{"lv": 2, "t": "p", "q": "players who played for both Liverpool and Real Madrid", "a": [["Michael Owen", "owen"], ["Xabi Alonso", "alonso"], ["Steve McManaman", "mcmanaman"], ["Álvaro Arbeloa", "arbeloa"], ["Nuri Şahin", "sahin"], ["Fernando Morientes", "morientes"], ["Jerzy Dudek", "dudek"], ["Trent Alexander-Arnold", "alexander-arnold", "trent"]]},
+{"lv": 2, "t": "p", "q": "players born in Brazil who played for another national team", "a": [["Deco"], ["Pepe"], ["Diego Costa", "costa"], ["Thiago Motta", "motta"], ["Jorginho"], ["Marcos Senna", "senna"], ["Kevin Kurányi", "kuranyi"], ["Cacau"], ["Emerson Palmieri", "emerson"], ["Liédson", "liedson"], ["Eduardo da Silva", "eduardo"]]},
+{"lv": 1, "t": "p", "q": "Real Madrid managers from 2000 to 2025", "a": [["Vicente del Bosque", "del bosque"], ["Carlos Queiroz", "queiroz"], ["José Antonio Camacho", "camacho"], ["Mariano García Remón", "garcia remon"], ["Vanderlei Luxemburgo", "luxemburgo"], ["Juan Ramón López Caro", "lopez caro"], ["Fabio Capello", "capello"], ["Bernd Schuster", "schuster"], ["Juande Ramos"], ["Manuel Pellegrini", "pellegrini"], ["José Mourinho", "mourinho"], ["Carlo Ancelotti", "ancelotti"], ["Rafael Benítez", "benitez", "rafa"], ["Zinedine Zidane", "zidane", "zizou"], ["Julen Lopetegui", "lopetegui"], ["Santiago Solari", "solari"], ["Xabi Alonso", "alonso"]]},
+{"lv": 1, "t": "p", "q": "players who scored in a Euro final (1996 to 2024)", "a": [["Patrik Berger", "berger"], ["Oliver Bierhoff", "bierhoff"], ["Marco Delvecchio", "delvecchio"], ["Sylvain Wiltord", "wiltord"], ["David Trezeguet", "trezeguet"], ["Angelos Charisteas", "charisteas"], ["Fernando Torres", "torres"], ["David Silva"], ["Jordi Alba", "alba"], ["Juan Mata", "mata"], ["Éder", "eder"], ["Luke Shaw", "shaw"], ["Leonardo Bonucci", "bonucci"], ["Nico Williams"], ["Mikel Oyarzabal", "oyarzabal"], ["Cole Palmer", "palmer"]]},
+{"lv": 2, "t": "p", "q": "players sent off in a World Cup final", "a": [["Zinedine Zidane", "zidane"], ["John Heitinga", "heitinga"], ["Marcel Desailly", "desailly"], ["Pedro Monzón", "monzon"], ["Gustavo Dezotti", "dezotti"]]},
+{"lv": 1, "t": "c", "q": "clubs that have won Ligue 1 since 1999/2000", "a": [["Monaco"], ["Nantes"], ["Lyon", "olympique lyonnais"], ["Bordeaux"], ["Marseille", "om"], ["Lille"], ["Montpellier"], ["Paris Saint-Germain", "psg"]]}
 ];
 const N5SEC=[75,60,45];
 let N5T=null;
@@ -3436,29 +3649,32 @@ function xrBind(ctx){
 const xrAnswer=it=>it.g==="t7"?TOP7[it.i].l.map(([n,r,v])=>`${r}. ${n} (${t10v(TOP7[it.i],v)})`).join(", "):(c=>`Some for ${c}: ${n5List([...rondoIndex().clubs.get(norm(c)).p].map(k=>rondoIndex().pl.get(k).n),6)}`)(roPool()[it.i]);
 // shared puzzles (Daily Cup, Matchday) already handed out keep using the old line-ups, transfers, scores and Name 5 lists
 let XICAP=0,CPKEEP=0;
+const OLDN={xi:136,n5:165,t:171,tr:187,p:434,fs:436,em:132,sn:509,sne:52,t7:68,hl:7};
 function rItem(g,rand,lv=1,sec){
  const pick=(n,key,map)=>rand?Math.floor(rand()*n):rnd(n,-1,key,map);
+ // Daily Cups and Matchdays up to 28 Dec 2026 were drawn before the 28 Dec additions: draw them from the old lists
+ const old=rand&&CPKEEP?OLDN:null,cap=(k,i)=>!old||i<old[k];
  if(g==="bp")return {g,lv,i:0};
- if(g==="t7")return {g,lv,i:pick(TOP7.length,"r-t7",v=>"t7:"+v)};
+ if(g==="t7")return {g,lv,i:pick(old?old.t7:TOP7.length,"r-t7",v=>"t7:"+v)};
  if(g==="ro")return {g,lv,i:pick(roPool().length,"r-ro",v=>"ro:"+v)};
- if(g==="n5"){const pool=n5Pool(lv).filter(i=>!(rand&&XICAP)||i<28);return {g,lv,i:pool[pick(pool.length,"r-n5"+lv,k=>"n5:"+pool[k])]}}
- if(g==="mp")return {g,lv,i:pick(P.length,"r-mp",v=>"p:"+v)};
- if(g==="wa"){const pool=waPool(lv).filter(i=>!(rand&&XICAP)||i<71);return {g,lv,i:pool[pick(pool.length,"r-wa"+lv,k=>"wa:"+pool[k])]}}
- if(g==="cp"){const pool=CPPOOL.filter(i=>!(rand&&XICAP)||i<106);
+ if(g==="n5"){const pool=n5Pool(lv).filter(i=>(!(rand&&XICAP)||i<28)&&cap("n5",i));return {g,lv,i:pool[pick(pool.length,"r-n5"+lv,k=>"n5:"+pool[k])]}}
+ if(g==="mp"){if(rand&&CPKEEP)return {g,lv,i:pick(old.p,"r-mp",v=>"p:"+v)};return {g,lv,i:MPPOOL[pick(MPPOOL.length,"r-mp2",k=>"p:"+MPPOOL[k])]}}
+ if(g==="wa"){const pool=waPool(lv).filter(i=>(!(rand&&XICAP)||i<71)&&cap("t",i));return {g,lv,i:pool[pick(pool.length,"r-wa"+lv,k=>"wa:"+pool[k])]}}
+ if(g==="cp"){const pool=(rand&&CPKEEP?CPPOOL0:CPPOOL).filter(i=>(!(rand&&XICAP)||i<106)&&cap("p",i));
   // the 27 Dec 2026 Daily Cup was drawn before one career was removed: draw it the same way
-  if(rand&&CPKEEP){const k=Math.floor(rand()*(pool.length+1));return {g,lv,i:pool[Math.min(k<394?k:k-1,pool.length-1)]}}
+  if(rand&&CPKEEP===1){const k=Math.floor(rand()*(pool.length+1));return {g,lv,i:pool[Math.min(k<394?k:k-1,pool.length-1)]}}
   return {g,lv,i:pool[pick(pool.length,"r-cp",k=>"p:"+pool[k])]}}
- if(g==="em")return {g,lv,i:pick(rand&&XICAP?62:EMO.length,"r-em",v=>"em:"+v)};
+ if(g==="em")return {g,lv,i:pick(rand&&XICAP?62:old?old.em:EMO.length,"r-em",v=>"em:"+v)};
  if(g==="sw")return swItem(lv,rand,sec);
- if(g==="mf"){const fp=rand&&XICAP?FLAGOLD.filter(i=>i<XICAP):FLAGPOOL;return {g,lv,i:fp[pick(fp.length,"r-mf",k=>"xi:"+fp[k])]}}
- if(g==="sn"){if(lv===0||(rand&&XICAP))return {g,lv,i:pick(rand&&XICAP&&lv!==0?298:snList(lv).length,"r-sn"+lv,v=>"sn"+lv+":"+v)};const pool=SNPOOL();return {g,lv,i:pool[pick(pool.length,"r-snp"+lv,k=>"sn"+lv+":"+pool[k])]}}
- if(g==="fs")return {g,lv,i:pick(rand&&XICAP?fsList(lv).filter(x=>FS.indexOf(x)<94).length:fsList(lv).length,"r-fs"+lv,v=>"fs"+lv+":"+v)};
- if(g==="tr"){const pool=trPool(lv).filter(i=>!(rand&&XICAP)||i<42);return {g,lv,i:pool[pick(pool.length,"r-tr"+lv,k=>"tr:"+pool[k])]}}
- if(g==="mx"){const i=pick(rand&&XICAP?XICAP:XI.length,"r-mx",v=>"xi:"+v),flat=XI[i].r.flat(),pool=XI[i].h.map(n=>flat.indexOf(n)).filter(j=>j>=0),h=[];
+ if(g==="mf"){const fp=rand&&XICAP?FLAGOLD.filter(i=>i<XICAP):FLAGPOOL.filter(i=>cap("xi",i));return {g,lv,i:fp[pick(fp.length,"r-mf",k=>"xi:"+fp[k])]}}
+ if(g==="sn"){if(lv===0||(rand&&XICAP))return {g,lv,i:pick(rand&&XICAP&&lv!==0?298:old?(lv===0?old.sne:old.sn):snList(lv).length,"r-sn"+lv,v=>"sn"+lv+":"+v)};const pool=SNPOOL().filter(i=>cap("sn",i));return {g,lv,i:pool[pick(pool.length,"r-snp"+lv,k=>"sn"+lv+":"+pool[k])]}}
+ if(g==="fs")return {g,lv,i:pick(rand&&XICAP?fsList(lv).filter(x=>FS.indexOf(x)<94).length:old?fsList(lv).filter(x=>FS.indexOf(x)<old.fs).length:fsList(lv).length,"r-fs"+lv,v=>"fs"+lv+":"+v)};
+ if(g==="tr"){const pool=trPool(lv).filter(i=>(!(rand&&XICAP)||i<42)&&cap("tr",i));return {g,lv,i:pool[pick(pool.length,"r-tr"+lv,k=>"tr:"+pool[k])]}}
+ if(g==="mx"){const i=pick(rand&&XICAP?XICAP:old?old.xi:XI.length,"r-mx",v=>"xi:"+v),flat=XI[i].r.flat(),pool=XI[i].h.map(n=>flat.indexOf(n)).filter(j=>j>=0),h=[];
   let guard=0;while(h.length<lv+1&&h.length<pool.length&&guard++<80){const j=pool[Math.floor((rand||Math.random)()*pool.length)];if(!h.includes(j))h.push(j)}
   return {g,lv,i,h:h.sort((a,b)=>a-b)}}
  // Higher or Lower: a chain of players that fits the level
- const R=rand||Math.random,k=HLK[Math.floor(R()*HLK.length)],n=hlList(k).length,o=[Math.floor(R()*n)];
+ const R=rand||Math.random,hk=old?HLK.slice(0,old.hl):HLK,k=hk[Math.floor(R()*hk.length)],n=hlList(k).length,o=[Math.floor(R()*n)];
  while(o.length<n){const x=hlNext(o[o.length-1],lv,o,R,k);if(o.includes(x))break;o.push(x)}
  return {g:"hl",lv,k,o};
 }
@@ -3531,7 +3747,7 @@ function rView(it,L){
    if(hid&&got)cls="got";else if(hid&&L.done)cls="lost";else if(hid){cls="miss";label="???";dot="?"}
    return `<div class="pl ${cls}"><i>${esc(dot)}</i><span>${esc(label)}</span></div>`}).join("")}</div>`).join("")}</div>`;
  }
- if(it.g==="em"){const q=EMO[it.i];return `<div class="emo" aria-label="Emoji clue">${q.e}</div>`+(ilv(it)===0||L.tries.length>=(ilv(it)===2?2:1)||L.done?`<ol class="hints"><li class="hint"><i>?</i><span>${esc(q.k)}${ilv(it)<2||L.done?` · starts with “${esc(q.a[0])}”`:""}</span></li></ol>`:`<p class="msg" style="text-align:center">Club, country, player or manager?</p>`)}
+ if(it.g==="em"){const q=EMO[it.i];return `<div class="emo" aria-label="Emoji clue">${q.e}</div>`+(ilv(it)===0||L.tries.length>=1||L.done?`<ol class="hints"><li class="hint"><i>?</i><span>${esc(q.k)}${ilv(it)<2||L.done?` · starts with “${esc(q.a[0])}”`:""}</span></li></ol>`:`<p class="msg" style="text-align:center">Club, country, player or manager?</p>`)}
  if(it.g==="gl")return glView(it,L);
  if(it.g==="fs"){const m=fsQ(it);return `<div class="fsq"><p class="fsc">${esc(m[4])} · ${esc(m[5])}</p><div class="fsm"><div class="fst">${esc(m[0])}</div><div class="fss">${L.done?m[2]:"?"}<i>–</i>${L.done?m[3]:"?"}</div><div class="fst">${esc(m[1])}</div></div>${L.done&&m[6]?`<p class="msg" style="text-align:center">${esc(m[6])}</p>`:""}</div>`}
  if(it.g==="sn"){const q=snQ(it);return `<div class="snq"><div class="nm">${esc(q[0])}</div><div class="lb">at ${esc(q[1])}${q[3]?` · ${esc(q[3])}`:""}</div><div class="shirt"><span>${L.done?q[2]:"?"}</span></div><p class="msg">${q[3]?"Which shirt number did he wear that season?":"Which shirt number is he best known for there?"}</p></div>`}
@@ -3850,13 +4066,59 @@ const SW=[
 {"d": 2, "q": "Reached the semi-finals at Euro 2012", "y": ["Spain", "Italy", "Germany", "Portugal"], "n": ["Croatia", "Belgium", "Russia", "Switzerland", "Netherlands", "France", "Poland", "Denmark"]},
 {"d": 1, "q": "Reached the semi-finals at Euro 2016", "y": ["Portugal", "France", "Germany", "Wales"], "n": ["England", "Croatia", "Russia", "Denmark", "Spain", "Belgium", "Italy", "Netherlands"]},
 {"d": 1, "q": "Reached the semi-finals at Euro 2020", "y": ["Italy", "England", "Spain", "Denmark"], "n": ["Germany", "Poland", "Switzerland", "Belgium", "Croatia", "Turkey", "Portugal", "Netherlands"]},
-{"d": 2, "q": "Scored in the 2024 or 2025 Champions League final", "y": ["Dani Carvajal", "Vinícius Júnior", "Achraf Hakimi", "Désiré Doué", "Khvicha Kvaratskhelia", "Senny Mayulu"], "n": ["Jude Bellingham", "Toni Kroos", "Niclas Füllkrug", "Lautaro Martínez", "Ousmane Dembélé", "Marcus Thuram", "Marcel Sabitzer", "Vitinha", "Rodrygo", "Bradley Barcola"]}
+{"d": 2, "q": "Scored in the 2024 or 2025 Champions League final", "y": ["Dani Carvajal", "Vinícius Júnior", "Achraf Hakimi", "Désiré Doué", "Khvicha Kvaratskhelia", "Senny Mayulu"], "n": ["Jude Bellingham", "Toni Kroos", "Niclas Füllkrug", "Lautaro Martínez", "Ousmane Dembélé", "Marcus Thuram", "Marcel Sabitzer", "Vitinha", "Rodrygo", "Bradley Barcola"]},
+{d:0,q:"Has won the World Cup",y:["Kylian Mbappé","Lionel Messi","Andrés Iniesta","Antoine Griezmann","Thomas Müller","Manuel Neuer","Sergio Ramos","Paul Pogba","Ángel Di María","Emiliano Martínez","Andrea Pirlo","Fabio Cannavaro","Ronaldinho","Ronaldo Nazário"],n:["Cristiano Ronaldo","Neymar","Luka Modrić","Harry Kane","Zlatan Ibrahimović","Mohamed Salah","Robert Lewandowski","Arjen Robben","Wayne Rooney","Kevin De Bruyne","Erling Haaland","Virgil van Dijk"]},
+{d:0,q:"Played for Manchester United",y:["Cristiano Ronaldo","Wayne Rooney","David Beckham","Paul Scholes","Ryan Giggs","Zlatan Ibrahimović","Paul Pogba","Bruno Fernandes","Marcus Rashford","Rio Ferdinand","Radamel Falcao","Ángel Di María"],n:["Steven Gerrard","Frank Lampard","Thierry Henry","Didier Drogba","Mohamed Salah","Kevin De Bruyne","Harry Kane","Luis Suárez","Sergio Agüero","Eden Hazard","Gareth Bale","Erling Haaland"]},
+{d:0,q:"Played for Real Madrid",y:["Cristiano Ronaldo","Zinedine Zidane","David Beckham","Gareth Bale","Luka Modrić","Kaká","Ronaldo Nazário","Michael Owen","Jude Bellingham","Kylian Mbappé","Eden Hazard","Arjen Robben","Wesley Sneijder","Mesut Özil"],n:["Lionel Messi","Neymar","Andrés Iniesta","Xavi","Thierry Henry","Zlatan Ibrahimović","Wayne Rooney","Steven Gerrard","Mohamed Salah","Robert Lewandowski","Harry Kane","Erling Haaland"]},
+{d:0,q:"Played for Barcelona",y:["Lionel Messi","Neymar","Ronaldinho","Luis Suárez","Thierry Henry","Zlatan Ibrahimović","Samuel Eto'o","Andrés Iniesta","Xavi","Robert Lewandowski","Luís Figo","Philippe Coutinho","Antoine Griezmann","Ronaldo Nazário"],n:["Cristiano Ronaldo","Zinedine Zidane","Kaká","Wayne Rooney","Kylian Mbappé","Karim Benzema","Steven Gerrard","Mohamed Salah","Harry Kane","Erling Haaland","Luka Modrić","Gareth Bale"]},
+{d:0,q:"Has played in MLS",y:["David Beckham","Thierry Henry","Steven Gerrard","Frank Lampard","Zlatan Ibrahimović","Wayne Rooney","Kaká","Andrea Pirlo","David Villa","Lionel Messi","Gareth Bale","Giorgio Chiellini","Didier Drogba","Hugo Lloris","Olivier Giroud"],n:["Cristiano Ronaldo","Paul Scholes","Ryan Giggs","Francesco Totti","Xavi","Andrés Iniesta","Ronaldinho","Fernando Torres","Arjen Robben","Wesley Sneijder","Neymar","Luka Modrić"]},
+{d:0,q:"Played for Chelsea",y:["Didier Drogba","Frank Lampard","John Terry","Eden Hazard","Cole Palmer","Kevin De Bruyne","Mohamed Salah","Romelu Lukaku","Fernando Torres","Andriy Shevchenko","Michael Ballack","Arjen Robben","Hernán Crespo","N'Golo Kanté"],n:["Steven Gerrard","Wayne Rooney","Thierry Henry","Cristiano Ronaldo","Harry Kane","Sergio Agüero","Luis Suárez","Paul Scholes","Robin van Persie","Erling Haaland","Bukayo Saka","Virgil van Dijk"]},
+{d:0,q:"Played for Juventus",y:["Cristiano Ronaldo","Gianluigi Buffon","Andrea Pirlo","Zinedine Zidane","Alessandro Del Piero","Paul Pogba","Pavel Nedvěd","Zlatan Ibrahimović","Gonzalo Higuaín","Paulo Dybala","Ángel Di María","Arturo Vidal","Thierry Henry","Carlos Tevez"],n:["Francesco Totti","Paolo Maldini","Kaká","Andriy Shevchenko","Lionel Messi","Javier Zanetti","Diego Maradona","Ronaldinho","Lautaro Martínez","Romelu Lukaku","Kylian Mbappé","Wayne Rooney"]},
+{d:0,q:"Played for Bayern Munich",y:["Robert Lewandowski","Thomas Müller","Manuel Neuer","Arjen Robben","Franck Ribéry","Harry Kane","Philipp Lahm","Bastian Schweinsteiger","Toni Kroos","Philippe Coutinho","Sadio Mané","Michael Ballack","Xabi Alonso","Douglas Costa"],n:["Erling Haaland","Marco Reus","Jude Bellingham","Mesut Özil","İlkay Gündoğan","Kevin De Bruyne","Pierre-Emerick Aubameyang","Cristiano Ronaldo","Lionel Messi","Zlatan Ibrahimović","Edin Džeko","Granit Xhaka"]},
+{d:0,q:"Won the Premier League",y:["Thierry Henry","Wayne Rooney","Frank Lampard","Didier Drogba","Mohamed Salah","Kevin De Bruyne","Sergio Agüero","Jamie Vardy","Riyad Mahrez","N'Golo Kanté","Cristiano Ronaldo","Alan Shearer","Eric Cantona"],n:["Steven Gerrard","Harry Kane","Gareth Bale","Luis Suárez","Fernando Torres","Son Heung-min","Robbie Fowler","Matt Le Tissier","Jamie Carragher","Gianfranco Zola","Ledley King","Mesut Özil"]},
+{d:0,q:"Played for Liverpool",y:["Steven Gerrard","Mohamed Salah","Luis Suárez","Fernando Torres","Virgil van Dijk","Sadio Mané","Michael Owen","Robbie Fowler","Jamie Carragher","Roberto Firmino","Philippe Coutinho","Xabi Alonso","Trent Alexander-Arnold","Florian Wirtz"],n:["Wayne Rooney","Frank Lampard","Thierry Henry","Cristiano Ronaldo","Didier Drogba","Paul Scholes","Harry Kane","Kevin De Bruyne","Eden Hazard","Sergio Agüero","Erling Haaland","Bukayo Saka"]},
+{d:0,q:"Played for Arsenal",y:["Thierry Henry","Dennis Bergkamp","Patrick Vieira","Bukayo Saka","Martin Ødegaard","Robin van Persie","Cesc Fàbregas","Mesut Özil","Alexis Sánchez","Pierre-Emerick Aubameyang","Declan Rice","Robert Pirès","Tony Adams","Ian Wright","Sol Campbell"],n:["Steven Gerrard","Wayne Rooney","Frank Lampard","Didier Drogba","Mohamed Salah","Harry Kane","Cristiano Ronaldo","Eden Hazard","Kevin De Bruyne","Luis Suárez","Gareth Bale","Paul Scholes"]},
+{d:0,q:"Played for Manchester City",y:["Sergio Agüero","Kevin De Bruyne","Erling Haaland","David Silva","Yaya Touré","Vincent Kompany","Raheem Sterling","Rodri","Phil Foden","Carlos Tevez","Mario Balotelli","Riyad Mahrez","Bernardo Silva","Jack Grealish"],n:["Steven Gerrard","Frank Lampard","Thierry Henry","Wayne Rooney","Cristiano Ronaldo","Mohamed Salah","Harry Kane","Didier Drogba","Eden Hazard","Bukayo Saka","Luis Suárez","Paul Scholes"]},
+{d:1,q:"Played for both Real Madrid and Barcelona",y:["Luís Figo","Ronaldo Nazário","Michael Laudrup","Luis Enrique","Javier Saviola","Bernd Schuster","Gheorghe Hagi","Robert Prosinečki"],n:["Raúl","Xavi","Andrés Iniesta","Iker Casillas","Carles Puyol","Zinedine Zidane","Lionel Messi","Sergio Ramos","Neymar","Cristiano Ronaldo","Karim Benzema","Sergio Busquets"]},
+{d:1,q:"Played for both Arsenal and Tottenham",y:["Sol Campbell","Emmanuel Adebayor","William Gallas","Pat Jennings","David Bentley"],n:["Thierry Henry","Harry Kane","Tony Adams","Gareth Bale","Robert Pirès","Patrick Vieira","Ledley King","Son Heung-min","Cesc Fàbregas","Dele Alli"]},
+{d:1,q:"Played for both Chelsea and Inter",y:["Hernán Crespo","Romelu Lukaku","Victor Moses","Samuel Eto'o","Ricardo Quaresma","Mateo Kovačić"],n:["Didier Drogba","Javier Zanetti","Frank Lampard","Wesley Sneijder","Diego Milito","John Terry","Lautaro Martínez","Eden Hazard","Marco Materazzi","Nicolò Barella"]},
+{d:1,q:"Scored in a World Cup final",y:["Zinedine Zidane","Ronaldo Nazário","Mario Götze","Andrés Iniesta","Kylian Mbappé","Lionel Messi","Ángel Di María","Paul Pogba","Ivan Perišić","Marco Materazzi","Emmanuel Petit","Antoine Griezmann"],n:["Cristiano Ronaldo","Thomas Müller","Miroslav Klose","Luka Modrić","Neymar","Harry Kane","Thierry Henry","Fabio Cannavaro","Arjen Robben","Wesley Sneijder","Karim Benzema","Lothar Matthäus"]},
+{d:2,q:"Missed in a World Cup final penalty shoot-out",y:["Roberto Baggio","Franco Baresi","Daniele Massaro","Márcio Santos","David Trezeguet","Kingsley Coman","Aurélien Tchouaméni"],n:["Andrea Pirlo","Fabio Grosso","Lionel Messi","Paulo Dybala","Kylian Mbappé","Romário","Dunga","Leandro Paredes","Gonzalo Montiel","Éric Abidal","Alessandro Del Piero","Marco Materazzi"]},
+{d:1,q:"Won the Champions League with two different clubs",y:["Clarence Seedorf","Cristiano Ronaldo","Samuel Eto'o","Xabi Alonso","Mateo Kovačić","Marcel Desailly","Didier Deschamps","Paulo Sousa"],n:["Zlatan Ibrahimović","Lionel Messi","Andrea Pirlo","Gianluigi Buffon","Ronaldo Nazário","Sergio Ramos","Luka Modrić","Frank Lampard","Steven Gerrard","Thomas Müller","Karim Benzema","Robert Lewandowski"]},
+{d:2,q:"Was sent off in a World Cup final",y:["Zinedine Zidane","John Heitinga","Marcel Desailly","Pedro Monzón","Gustavo Dezotti"],n:["Marco Materazzi","Nigel de Jong","Mark van Bommel","Fabio Cannavaro","Thierry Henry","Emmanuel Petit","Lothar Matthäus","Diego Maradona","Andrés Iniesta","Arjen Robben"]},
+{d:1,q:"Won the Premier League Golden Boot (shared counts)",y:["Thierry Henry","Alan Shearer","Mohamed Salah","Harry Kane","Erling Haaland","Didier Drogba","Cristiano Ronaldo","Luis Suárez","Robin van Persie","Sergio Agüero","Jamie Vardy","Son Heung-min","Nicolas Anelka","Ruud van Nistelrooy"],n:["Wayne Rooney","Steven Gerrard","Romelu Lukaku","Robbie Fowler","Eden Hazard","Raheem Sterling","Fernando Torres","Bukayo Saka","Ian Wright","Frank Lampard"]},
+{d:1,q:"Is left-footed",y:["Lionel Messi","Arjen Robben","Mohamed Salah","Gareth Bale","Ángel Di María","Mesut Özil","Roberto Carlos","Bukayo Saka","Diego Maradona","James Rodríguez","Robin van Persie","Ryan Giggs","Erling Haaland","Lamine Yamal"],n:["Cristiano Ronaldo","Kylian Mbappé","Harry Kane","Luka Modrić","Neymar","Zinedine Zidane","Steven Gerrard","Robert Lewandowski","Andrés Iniesta","Karim Benzema","Thierry Henry","Wayne Rooney"]},
+{d:1,q:"Has won the Ballon d'Or (up to 2025)",y:["Lionel Messi","Cristiano Ronaldo","Luka Modrić","Karim Benzema","Rodri","Ousmane Dembélé","Kaká","Ronaldinho","Zinedine Zidane","Ronaldo Nazário","Fabio Cannavaro","Michael Owen","Pavel Nedvěd","Andriy Shevchenko","Rivaldo","Luís Figo"],n:["Thierry Henry","Andrés Iniesta","Xavi","Neymar","Robert Lewandowski","Virgil van Dijk","Paolo Maldini","Gianluigi Buffon","Steven Gerrard","Mohamed Salah","Zlatan Ibrahimović","Francesco Totti"]},
+{d:2,q:"Won the Golden Ball at a World Cup",y:["Lionel Messi","Luka Modrić","Diego Forlán","Zinedine Zidane","Oliver Kahn","Ronaldo Nazário","Romário","Salvatore Schillaci","Diego Maradona"],n:["Kylian Mbappé","Thomas Müller","Miroslav Klose","James Rodríguez","Harry Kane","Davor Šuker","Antoine Griezmann","Andrés Iniesta","Wesley Sneijder","Fabio Cannavaro","Neymar","Arjen Robben"]},
+{d:2,q:"Won the Golden Boot at a World Cup",y:["Kylian Mbappé","Harry Kane","James Rodríguez","Thomas Müller","Miroslav Klose","Ronaldo Nazário","Davor Šuker","Salvatore Schillaci","Gary Lineker","Hristo Stoichkov"],n:["Lionel Messi","Cristiano Ronaldo","Neymar","Luis Suárez","Robin van Persie","Romelu Lukaku","Antoine Griezmann","Olivier Giroud","Lothar Matthäus","Roberto Baggio","Zinedine Zidane","Romário"]},
+{d:1,q:"Has managed Real Madrid",y:["José Mourinho","Carlo Ancelotti","Zinedine Zidane","Rafael Benítez","Fabio Capello","Vicente del Bosque","Manuel Pellegrini","Xabi Alonso","Bernd Schuster","Juande Ramos","Julen Lopetegui","Santiago Solari","Vanderlei Luxemburgo","John Toshack"],n:["Pep Guardiola","Jürgen Klopp","Arsène Wenger","Alex Ferguson","Luis Enrique","Diego Simeone","Antonio Conte","Thomas Tuchel","Massimiliano Allegri","Mikel Arteta","Frank Rijkaard","Xavi"]},
+{d:1,q:"Has managed Chelsea",y:["José Mourinho","Carlo Ancelotti","Antonio Conte","Thomas Tuchel","Rafael Benítez","Guus Hiddink","Luiz Felipe Scolari","André Villas-Boas","Roberto Di Matteo","Maurizio Sarri","Frank Lampard","Graham Potter","Mauricio Pochettino","Enzo Maresca","Gianluca Vialli","Claudio Ranieri","Avram Grant"],n:["Pep Guardiola","Jürgen Klopp","Arsène Wenger","Alex Ferguson","Mikel Arteta","Erik ten Hag","Unai Emery","Zinedine Zidane","Diego Simeone","Luis Enrique","Massimiliano Allegri","Brendan Rodgers"]},
+{d:1,q:"Played for Paris Saint-Germain",y:["Zlatan Ibrahimović","Neymar","Kylian Mbappé","Lionel Messi","David Beckham","Ronaldinho","Edinson Cavani","Thiago Silva","Ángel Di María","Sergio Ramos","Gianluigi Buffon","Achraf Hakimi","Ousmane Dembélé","George Weah","Javier Pastore","Mauro Icardi"],n:["Cristiano Ronaldo","Karim Benzema","Zinedine Zidane","Thierry Henry","Franck Ribéry","Antoine Griezmann","Paul Pogba","Didier Drogba","Eden Hazard","Luka Modrić","Robert Lewandowski","Mohamed Salah"]},
+{d:1,q:"Played for AC Milan",y:["Paolo Maldini","Kaká","Andriy Shevchenko","Zlatan Ibrahimović","Ronaldinho","Ronaldo Nazário","Andrea Pirlo","Clarence Seedorf","David Beckham","Filippo Inzaghi","Gennaro Gattuso","Olivier Giroud","Rafael Leão","Thiago Silva","Alessandro Nesta"],n:["Francesco Totti","Alessandro Del Piero","Javier Zanetti","Gianluigi Buffon","Fabio Cannavaro","Lautaro Martínez","Romelu Lukaku","Diego Maradona","Lionel Messi","Wesley Sneijder","Pavel Nedvěd","Gianfranco Zola"]},
+{d:1,q:"Scored in a Champions League final",y:["Sergio Ramos","Gareth Bale","Cristiano Ronaldo","Lionel Messi","Didier Drogba","Mohamed Salah","Divock Origi","Kai Havertz","Rodri","Samuel Eto'o","Karim Benzema","Mario Mandžukić","Vinícius Júnior","Steven Gerrard","Frank Lampard","Wayne Rooney"],n:["Andrés Iniesta","Xavi","Luka Modrić","Toni Kroos","Thierry Henry","John Terry","Kylian Mbappé","Harry Kane","Zlatan Ibrahimović","Robert Lewandowski","Erling Haaland","Kevin De Bruyne"]},
+{d:2,q:"Came through Ajax's academy",y:["Johan Cruyff","Marco van Basten","Dennis Bergkamp","Clarence Seedorf","Patrick Kluivert","Wesley Sneijder","Rafael van der Vaart","Christian Eriksen","Matthijs de Ligt","Edgar Davids","Frank Rijkaard","Donny van de Beek"],n:["Frenkie de Jong","Luis Suárez","Zlatan Ibrahimović","Arjen Robben","Robin van Persie","Virgil van Dijk","Memphis Depay","Ruud van Nistelrooy","Dirk Kuyt","Georginio Wijnaldum","Jaap Stam","Ruud Gullit"]},
+{d:1,q:"Came through Barcelona's academy (La Masia)",y:["Lionel Messi","Xavi","Andrés Iniesta","Carles Puyol","Sergio Busquets","Gerard Piqué","Cesc Fàbregas","Pedro","Víctor Valdés","Lamine Yamal","Pep Guardiola","Gavi","Thiago Alcântara","Jordi Alba","Héctor Bellerín","Mikel Arteta"],n:["Neymar","Ronaldinho","Luis Suárez","Samuel Eto'o","Ivan Rakitić","Dani Alves","Frenkie de Jong","Pedri","Antoine Griezmann","Ousmane Dembélé","Robert Lewandowski","David Villa"]},
+{d:1,q:"Won the Champions League as a manager",y:["Pep Guardiola","Jürgen Klopp","Carlo Ancelotti","Zinedine Zidane","José Mourinho","Alex Ferguson","Luis Enrique","Thomas Tuchel","Jupp Heynckes","Hansi Flick","Rafael Benítez","Roberto Di Matteo","Frank Rijkaard","Vicente del Bosque","Ottmar Hitzfeld","Louis van Gaal"],n:["Arsène Wenger","Diego Simeone","Antonio Conte","Mauricio Pochettino","Massimiliano Allegri","Erik ten Hag","Unai Emery","Xavi","Simone Inzaghi","Claudio Ranieri","Marcelo Bielsa","Brendan Rodgers"]},
+{d:1,q:"Has played in the Bundesliga",y:["Robert Lewandowski","Harry Kane","Erling Haaland","Jude Bellingham","Kevin De Bruyne","Son Heung-min","Christian Pulisic","Jadon Sancho","Pierre-Emerick Aubameyang","Arjen Robben","Raúl","Sadio Mané","Xabi Alonso","Shinji Kagawa"],n:["Mohamed Salah","Cristiano Ronaldo","Lionel Messi","Kylian Mbappé","Thierry Henry","Steven Gerrard","Luka Modrić","Andrés Iniesta","Zlatan Ibrahimović","Karim Benzema","Neymar","Virgil van Dijk"]},
+{d:1,q:"Has played in Serie A",y:["Cristiano Ronaldo","Zlatan Ibrahimović","Romelu Lukaku","Paul Pogba","Zinedine Zidane","Thierry Henry","Kaká","Mohamed Salah","Edin Džeko","Diego Maradona","David Beckham","Ronaldo Nazário","Paulo Dybala"],n:["Lionel Messi","Gareth Bale","Wayne Rooney","Steven Gerrard","Kylian Mbappé","Robert Lewandowski","Erling Haaland","Neymar","Karim Benzema","Harry Kane","Frank Lampard"]},
+{d:1,q:"Played for both Real Madrid and Manchester United",y:["Cristiano Ronaldo","David Beckham","Ruud van Nistelrooy","Ángel Di María","Raphaël Varane","Casemiro","Gabriel Heinze","Michael Owen"],n:["Wayne Rooney","Paul Scholes","Zinedine Zidane","Luka Modrić","Gareth Bale","Ryan Giggs","Raúl","Sergio Ramos","Iker Casillas","Rio Ferdinand","Kaká","Bruno Fernandes"]},
+{d:2,q:"Played for both Liverpool and Real Madrid",y:["Michael Owen","Xabi Alonso","Steve McManaman","Álvaro Arbeloa","Nuri Şahin","Fernando Morientes","Jerzy Dudek","Trent Alexander-Arnold"],n:["Steven Gerrard","Fernando Torres","Luis Suárez","Mohamed Salah","Cristiano Ronaldo","Luka Modrić","Sadio Mané","Philippe Coutinho","Jamie Carragher","Raúl","Karim Benzema","Roberto Firmino"]},
+{d:2,q:"Played for both Inter and AC Milan",y:["Zlatan Ibrahimović","Ronaldo Nazário","Andrea Pirlo","Clarence Seedorf","Hakan Çalhanoğlu","Christian Vieri","Mario Balotelli","Roberto Baggio","Hernán Crespo"],n:["Paolo Maldini","Javier Zanetti","Kaká","Andriy Shevchenko","Wesley Sneijder","Lautaro Martínez","Diego Milito","Marco Materazzi","Gennaro Gattuso","Filippo Inzaghi","Rafael Leão","Romelu Lukaku"]},
+{d:1,q:"Played for Atlético Madrid",y:["Antoine Griezmann","Fernando Torres","Diego Costa","Luis Suárez","Sergio Agüero","Diego Forlán","Radamel Falcao","Jan Oblak","Koke","Thibaut Courtois","João Félix","Julián Álvarez","Christian Vieri"],n:["Cristiano Ronaldo","Lionel Messi","Karim Benzema","Iker Casillas","Sergio Ramos","Xavi","Gareth Bale","Luka Modrić","Kylian Mbappé","Neymar","Vinícius Júnior","Pedri"]},
+{d:2,q:"Born in Brazil, played for another national team",y:["Deco","Pepe","Diego Costa","Thiago Motta","Jorginho","Marcos Senna","Kevin Kurányi","Cacau","Emerson Palmieri","Liédson","Eduardo da Silva"],n:["Neymar","Kaká","Ronaldinho","Thiago Silva","Roberto Firmino","Philippe Coutinho","Casemiro","Alisson","Fabinho","Marcelo","Dani Alves"]},
+{d:2,q:"Has a brother who also played senior international football",y:["Granit Xhaka","Jérôme Boateng","Frank de Boer","Gary Neville","Lucas Hernández","Kolo Touré","Eden Hazard","Iñaki Williams","Michael Laudrup","Thiago Alcântara","Paul Pogba"],n:["Lionel Messi","Cristiano Ronaldo","Harry Kane","Luka Modrić","Mohamed Salah","Virgil van Dijk","Kevin De Bruyne","Robert Lewandowski","Erling Haaland","Wayne Rooney","Steven Gerrard","Thierry Henry"]},
+{d:2,q:"Started his senior career in France",y:["Thierry Henry","Kylian Mbappé","Zinedine Zidane","N'Golo Kanté","Eden Hazard","Didier Drogba","Michael Essien","Sadio Mané","Karim Benzema","Franck Ribéry"],n:["Cristiano Ronaldo","Lionel Messi","Mohamed Salah","Luis Suárez","Robert Lewandowski","Virgil van Dijk","Kevin De Bruyne","Romelu Lukaku","Yaya Touré","Wayne Rooney","Erling Haaland","Luka Modrić"]}
 ];
+// Dec 2026: most one-season series retired (too much alike); the 27/28 Dec Daily Cups keep the old draw
+[48,52,55,56,103,104,106,108,109,110,111,113,58,59,60,63,64,68,69,75,76,77,78,79,80,85,86,87,88,122,123,124,126,127,128,129,130,132,133,134,135,137,138,139,141,142,143,145,146,147,148,149,151,152,153,155,156,157,158,160,161,162,164,165,166,167,168,170,171,172,173,175,176,178,179,180,182,183,184,185,187,188,189,191,192,193,194,196,198,200,202].forEach(k=>{if(SW[k]&&!SW[k].x)SW[k].x=2});
 const SWSEC=[20,15,10];
 const swC=it=>it.cd||SW[it.i];
 const swCards=it=>{const c=swC(it);return it.c.map(k=>k<c.y.length?[c.y[k],true]:[c.n[k-c.y.length],false])};
 function swItem(lv,rand,sec){
- const R=rand||Math.random,pool=SW.map((c,i)=>i).filter(i=>SW[i].d===lv&&(rand&&XICAP?i<46:!SW[i].x)),i=!pool.length?Math.floor(R()*SW.length):rand?pool[Math.floor(R()*pool.length)]:pool[rnd(pool.length,-1,"r-sw"+lv,k=>"sw:"+pool[k])],c=SW[i];
+ const R=rand||Math.random;let pool=SW.map((c,i)=>i).filter(i=>SW[i].d===lv&&(rand&&XICAP?i<46:rand&&CPKEEP?i<205&&SW[i].x!==1:!SW[i].x)),bag="r-sw"+lv;
+ // all of this level seen: carry on with unseen questions of the other levels before anything comes back
+ if(!rand&&pool.length&&pool.every(k=>seenHas("sw:"+k))){const un=SW.map((c,k)=>k).filter(k=>!SW[k].x&&!seenHas("sw:"+k));if(un.length){pool=un;bag="r-swx"}}
+ const i=!pool.length?Math.floor(R()*SW.length):rand?pool[Math.floor(R()*pool.length)]:pool[rnd(pool.length,-1,bag,k=>"sw:"+pool[k])],c=SW[i];
  const mix=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.floor(R()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
  let ny=Math.min(c.y.length,4+Math.floor(R()*3)),nn=Math.min(c.n.length,10-ny);ny=Math.min(c.y.length,10-nn);
  const ys=mix(c.y.map((_,k)=>k)).slice(0,ny),ns=mix(c.n.map((_,k)=>k+c.y.length)).slice(0,nn);
@@ -3922,7 +4184,7 @@ function renderSolo(g){
  const mk=()=>{const it=rItem(g,null,LV(),[10,15,20].includes(saved.swSec)?saved.swSec:15),L=rLocal(it);if(g==="sw")L.ready=true;return {it,L}};
  if(!S||!rValid(S.it)){S=G.solo[g]=mk()}
  const key=g+"Wins";
- $("meta").innerHTML=`<b>${saved[key]|0}</b>Solved`;
+ hsMark(g,S.L,S.L.done,S.L.res&&(g==="n5"?(S.L.found||[]).length>=5:!S.L.res.fail));$("meta").innerHTML=hsMeta(g,saved[key],"Solved");
  $("sub").innerHTML=g==="tr"?"Who made this transfer?":g==="fs"?"What was the final score?":g==="em"?"Which club, country, player or manager do the emojis stand for? Three tries.":g==="sw"?"A question, then cards. Right if it fits, left if not.":g==="n5"?"Name 5 before the time runs out. Three misses and you're out.":"Guess the shirt number. Higher or lower after each try.";
  const ctx={solo:true,it:S.it,L:S.L,finish:res=>{S.L.done=true;S.L.res=res;if(!res.fail){saved[key]=(saved[key]|0)+1;store()}render()},redraw:()=>render()};
  const secSeg=g==="sw"&&(S.L.ready||S.L.done)?`<div class="three seg lvseg" role="group" aria-label="Time">${[10,15,20].map(n=>`<button data-sec="${n}" aria-pressed="${swSec===n}">${n} s</button>`).join("")}</div>`:"";
@@ -4522,7 +4784,7 @@ function cuRDEnsure(){
  const st=G.cu.st,it=st&&st.seq[st.r];
  if(!st||st.stage!=="play"||st.closed||!it||it.g!=="ro")return false;
  if(st.rd&&st.rd.mid===st.mid&&st.rd.r===st.r)return false;
- const on=st.pl.map(p=>p[0]),k=on.length?st.r%on.length:0,ord=on.slice(k).concat(on.slice(0,k)),t0=Date.now()+CDMS;
+ const on=st.pl.map(p=>p[0]),k=on.length?st.r%on.length:0,ord=on.slice(k).concat(on.slice(0,k)),t0=Date.now()+CDMS+FXINTRO;
  st.rd={mid:st.mid,r:st.r,club:roPool()[it.i],ord,tn:0,out:[],links:0,last:null,t0,end:t0+RDSEC*1000,msg:"",done:false,ty:st.rdm?1:0,cur:{k:"c",n:roPool()[it.i]},prev:"",used:[]};
  return true;
 }
@@ -4591,7 +4853,7 @@ function cuRDTick(){
 function renderCuRD(st,host,gone){
  const rd=st.rd,me=CNET.sid;
  if(!rd||rd.mid!==st.mid||rd.r!==st.r){$("view").innerHTML=bpv(gone+`<p class="turn">Getting ready…</p>`);$("play").innerHTML=`<button class="skip" id="cleave">Leave</button>`;$("cleave").addEventListener("click",cuLeave);return}
- if(G.cu.rdSeen!==rd.mid+":"+rd.r){G.cu.rdSeen=rd.mid+":"+rd.r;if(Date.now()<rd.t0)fxCountdown("Rondo")}
+ if(G.cu.rdSeen!==rd.mid+":"+rd.r){G.cu.rdSeen=rd.mid+":"+rd.r;const lt=rd.t0-Date.now();if(lt>0)fxCountdown("Rondo",lt>CDMS+600?{t:"RONDO",s:"Club, player, club… no player twice"}:null)}
  const name=x=>(st.pl.find(p=>p[0]===x)||[0,"?"])[1],cur=rd.ord[rd.tn],mine=cur===me&&!rd.out.includes(me);
  const board=`<div class="got">${rd.ord.map(x=>`<span style="${x===cur?"outline:2px solid var(--card)":""}${rd.out.includes(x)?";opacity:.45;text-decoration:line-through":""}">${esc(name(x))}${x===me?" (you)":""}</span>`).join("")}</div>`;
  $("view").innerHTML=bpv(gone+board+`${rd.ty?`<p class="msg" style="text-align:center">Type it: a player of this club, then the next one types another club of that player, and so on. No player twice. The game checks every answer. Can't think of one? Give up. 10 seconds per answer, too slow = out. Last one standing wins.</p><div class="clubs"><div class="club">${rd.cur&&rd.cur.k==="p"?"👤 ":"🏟️ "}${esc(rd.cur?rd.cur.n:rd.club)}</div></div>`:`<p class="msg" style="text-align:center">Say it out loud: a player of this club, then the next one says another club of that player, and so on. No player twice. Wrong player? The others tap ❌ and that player is out. Can't think of one? Give up. 10 seconds per answer, too slow = out. Last one standing wins.</p><div class="clubs"><div class="club">🏟️ ${esc(rd.club)}</div></div>`}<p class="turn" style="text-align:center">Link ${rd.links} · <b>${esc(name(cur))}</b>${mine?", your turn!":" is answering…"}</p><p class="rot" id="rdt"></p>`);
@@ -4736,7 +4998,7 @@ function dcItems(day){
  for(let i=games.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[games[i],games[j]]=[games[j],games[i]]}
  const pick=games.slice(0,5);
  if(pick.includes("mx")&&pick.includes("mf"))pick[pick.indexOf("mf")]=games[5];
- const cap=XICAP;XICAP=day<"20261227"?79:0;CPKEEP=day==="20261227"?1:0;
+ const cap=XICAP;XICAP=day<"20261227"?79:0;CPKEEP=day==="20261227"?1:day<="20261228"?2:0;
  try{return DCMEMO[day]=pick.map(g=>rItemU(g,rand,day>=DCPRO?2:undefined,used))}finally{XICAP=cap;CPKEEP=0}
 }
 let DCLB=null,DCREF=null,DCPOST=false;
@@ -4931,7 +5193,7 @@ function mdItems(id,k){
   const used=new Set(),A={};
   // from the second Matchday on, also skip that week's Daily Cups (the first one was already being played)
   if(id>"20261225")for(let d=-4;d<=2;d++)dcItems(lgShift(id,d)).forEach(it=>used.add(rKey(it)));
-  const cap=XICAP;XICAP=id<="20261225"?79:0;
+  const cap=XICAP;XICAP=id<="20261225"?79:0;CPKEEP=id<="20261228"?2:0;
   for(let x=1;x<=MDMAX;x++){
    const rand=seeded(+id*131+x*7919+3),games=[...RGAMES];
    for(let i=games.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[games[i],games[j]]=[games[j],games[i]]}
@@ -4940,7 +5202,7 @@ function mdItems(id,k){
    A[String(x)]=pick.map(g=>rItemU(g,rand,id>"20261227"?2:undefined,used));
   }
   MDEV.forEach((e,j)=>{const rand=seeded(+id*31+(j+1)*977+7);A["e"+(j+1)]=[0,1,2].map(()=>rItemU(e.g,rand,id>"20261227"?2:undefined,used))});
-  XICAP=cap;
+  XICAP=cap;CPKEEP=0;
   MDALL[id]=A;
  }
  return MDALL[id][k];
@@ -4966,7 +5228,7 @@ function mdQItems(id,n){
  const used=new Set();let out=[];
  for(let d=-4;d<=2;d++)dcItems(lgShift(id,d)).forEach(it=>used.add(rKey(it)));
  Object.values((mdItems(id,"1"),MDALL[id])).forEach(a=>a.forEach(it=>used.add(rKey(it))));
- const cap=XICAP;XICAP=id<="20261225"?79:0;
+ const cap=XICAP;XICAP=id<="20261225"?79:0;CPKEEP=id<="20261228"?2:0;
  for(let m=0;m<=n;m++){
   const rand=seeded(+id*17+h*101+m*7717+11),games=RGAMES.filter(g=>g!=="sw");
   for(let i=games.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[games[i],games[j]]=[games[j],games[i]]}
@@ -4974,7 +5236,7 @@ function mdQItems(id,n){
   if(pick.includes("mx")&&pick.includes("mf"))pick[pick.indexOf("mf")]=games[3];
   out=pick.map(g=>rItemU(g,rand,id>"20261227"?2:undefined,used));
  }
- XICAP=cap;
+ XICAP=cap;CPKEEP=0;
  return out;
 }
 const mdQTxt=q=>q.ok?"✅ Qualified":q.n>=MDQTRIES?"❌ Not qualified this time":`Qualifier: ${MDQTRIES-q.n} of ${MDQTRIES} attempts left`;
@@ -5169,7 +5431,9 @@ const dayStart=day=>Date.UTC(+day.slice(0,4),+day.slice(4,6)-1,+day.slice(6));
 // the league starts when its creator taps "Start": the moment is kept in the members' entries (earliest one counts)
 // the creator can also set a start time; until then everyone who joins is in the first draw
 const lgGoAt=D=>{const mem=D.m||{};let g=0;for(const id in mem){const v=+(mem[id]&&mem[id].go)||0;if(v&&(!g||v<g))g=v}return g};
-const lgGo=D=>{const g=lgGoAt(D);return g&&g<=Date.now()&&Object.keys(D.m||{}).filter(id=>(+(D.m[id]&&D.m[id].t)||0)<=g).length>=2?g:0};
+// players the creator removed: kept as "id:time,id:time" in the creator's own entry
+const lgKick=D=>{const o={},by=D&&D.info&&D.info.by,m=by&&D.m&&D.m[by];String(m&&m.kick||"").split(",").forEach(x=>{const [id,t]=x.split(":");if(/^[a-z0-9]{10}$/.test(id||"")&&id!==by)o[id]=+t||1});return o};
+const lgGo=D=>{const g=lgGoAt(D),K=lgKick(D);return g&&g<=Date.now()&&Object.keys(D.m||{}).filter(id=>!K[id]&&(+(D.m[id]&&D.m[id].t)||0)<=g).length>=2?g:0};
 const hhmm=t=>new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
 const lgLeft=t=>{const s=Math.max(0,Math.round((t-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`};
 setInterval(()=>{if(!G||G.tab!=="lg")return;const el=$("lgcd");if(!el)return;const t=+el.dataset.t;if(Date.now()>=t){render();return}el.textContent=lgLeft(t)},500);
@@ -5178,7 +5442,7 @@ const tDay=t=>{const d=new Date(t);return d.getUTCFullYear()+String(d.getUTCMont
 function lgMembers(D,day){
  const go=lgGo(D);if(!go||day<tDay(go))return [];
  const mem=D.m||{},w=lgWeek(day),cut=w===lgWeek(tDay(go))?go:dayStart(w);
- return Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)&&(+(mem[id]&&mem[id].t)||0)<=cut);
+ const K=lgKick(D);return Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)&&!(K[id]&&K[id]<=cut)&&(+(mem[id]&&mem[id].t)||0)<=cut);
 }
 // in the draw from next Monday (joined after this week's draw)
 const lgLate=(D,id)=>{const go=lgGo(D);if(!go)return false;const day=utcDay(),w=lgWeek(day),cut=w===lgWeek(tDay(go))?go:dayStart(w);return (+((D.m||{})[id]&&D.m[id].t)||0)>cut};
@@ -5210,7 +5474,7 @@ function lgTable(code,D,w){
   lgFixtures(code,D,day).forEach(([a,b])=>{if(!a||!b||!rows[a]||!rows[b])return;const R=lgResult(D,day,a,b);if(!R||R.none||R.wait)return;
    const A=rows[a],B=rows[b],sa=R.sa,sb=R.sb,aw=R.wo?sa>=sb&&!!lgRec(D,day,a,b,a):sa>sb,bw=R.wo?!!lgRec(D,day,a,b,b):sb>sa;
    A.p++;B.p++;A.f+=sa;A.a+=sb;B.f+=sb;B.a+=sa;if(aw){A.w++;B.l++}else if(bw){B.w++;A.l++}else{A.d++;B.d++}})}
- return Object.values(rows).map(r=>Object.assign(r,{pts:r.w*3+r.d})).sort((x,y)=>y.pts-x.pts||(y.f-y.a)-(x.f-x.a)||y.f-x.f||x.name.localeCompare(y.name));
+ const K=lgKick(D);return Object.values(rows).filter(r=>!K[r.id]||r.p).map(r=>Object.assign(r,{pts:r.w*3+r.d})).sort((x,y)=>y.pts-x.pts||(y.f-y.a)-(x.f-x.a)||y.f-x.f||x.name.localeCompare(y.name));
 }
 // my puzzles for a matchday: today's four games plus one question about my club, all Pro and none I've seen
 function lgItems(day){
@@ -5228,6 +5492,11 @@ function lgJoin(c,ln){
 }
 function lgPlayKey(code,day){return code+":"+day}
 function renderLG(){
+ const me0=lgMe();lgCodes().forEach(c=>{const D=LGALL[c];if(D&&D.info&&lgKick(D)[me0]){lgUnlisten(c);saved.lgCodes=lgCodes().filter(x=>x!==c);store();G.lgMsg=`You were removed from "${D.info.name||"League"}" by its creator.`}});
+ renderLG0();
+ if(G.lgMsg&&!G.lgv&&$("view")){const p=document.createElement("p");p.className="msg warn";p.textContent=G.lgMsg;$("view").prepend(p);G.lgMsg=""}
+}
+function renderLG0(){
  const me=lgMe(),codes=lgCodes(),today=utcDay(),w=lgWeek(today);
  $("meta").innerHTML="";
  if(ROOM||!FB){$("sub").innerHTML="Online League";$("view").innerHTML=bpv(`<p class="msg">${typeof ROOMWAIT!=="undefined"&&ROOMWAIT?"Connecting…":"The league is only on the public site."}</p>`);$("play").innerHTML="";return}
@@ -5277,13 +5546,16 @@ function renderLGOne(code){
  const me=lgMe(),D=LGALL[code],today=utcDay(),w=lgWeek(today),prev=lgShift(w,-7);
  if(!D){$("sub").innerHTML="Online League";$("view").innerHTML=bpv(`<p class="msg">Loading the league…</p>`);$("play").innerHTML=`<button class="skip" id="lgback">← My leagues</button>`;$("lgback").addEventListener("click",()=>{G.lgv=null;render()});return}
  const info=D.info||{},mem=D.m||{},nm=id=>id?cleanName(mem[id]&&mem[id].name)||"Player":"Bye";
- const go=lgGo(D),goAt=lgGoAt(D),mine0=mem[me]||null,rec=x=>Object.assign({name:cleanName(saved.name)||"Player",t:mine0&&+mine0.t||Date.now(),fav:saved.fav||""},go||mine0&&mine0.go?{go:+(mine0&&mine0.go)||go}:{},x||{});
+ const K=lgKick(D);
+ if(K[me]){lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;G.lgMsg=`You were removed from "${info.name||"League"}" by its creator.`;render();return}
+ const go=lgGo(D),goAt=lgGoAt(D),mine0=mem[me]||null,rec=x=>Object.assign({name:cleanName(saved.name)||"Player",t:mine0&&+mine0.t||Date.now(),fav:saved.fav||""},go||mine0&&mine0.go?{go:+(mine0&&mine0.go)||go}:{},mine0&&mine0.kick?{kick:String(mine0.kick)}:{},x||{});
+ const kickOut=id=>{if(info.by!==me||id===me||!mem[id])return;if(!confirm(`Remove ${nm(id)} from the league?`))return;const k={...K,[id]:Date.now()};FB.ref(`leagues/${code}/m/${me}`).set(rec({kick:Object.keys(k).map(x=>x+":"+k[x]).join(",").slice(0,2000)})).catch(()=>{});if(!go)FB.ref(`leagues/${code}/m/${id}`).remove().catch(()=>{})};
  // keep my entry up to date; once started, every member keeps the start time too (so it stays if the creator leaves)
  if(!mine0||(cleanName(saved.name)&&mine0.name!==cleanName(saved.name))||(go&&!mine0.go))FB.ref(`leagues/${code}/m/${me}`).set(rec()).catch(()=>{});
  if(!go){
-  const by=info.by,ids=Object.keys(mem).sort((x,y)=>(x===by?-1:y===by?1:(+mem[x].t||0)-(+mem[y].t||0))),boss=by===me,n=ids.length;
+  const by=info.by,ids=Object.keys(mem).filter(id=>!K[id]).sort((x,y)=>(x===by?-1:y===by?1:(+mem[x].t||0)-(+mem[y].t||0))),boss=by===me,n=ids.length;
   const ini=x=>String(x||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
-  const av=id=>{const f=FAN[mem[id]&&mem[id].fav];return `<div class="wrp${id===me?" me":""}"><i style="--c:${f?f.c:"#ffd21f"}">${esc(ini(nm(id)))}${id===by?"<em>👑</em>":""}</i><b>${esc(nm(id))}${id===me?" (you)":""}</b><span>${f?"♥ "+esc(f.s):"&nbsp;"}</span></div>`};
+  const av=id=>{const f=FAN[mem[id]&&mem[id].fav];return `<div class="wrp${id===me?" me":""}"><i style="--c:${f?f.c:"#ffd21f"}">${esc(ini(nm(id)))}${id===by?"<em>👑</em>":""}</i><b>${esc(nm(id))}${id===me?" (you)":""}</b><span>${f?"♥ "+esc(f.s):"&nbsp;"}</span>${boss&&id!==me?`<button class="wrx" data-kick="${esc(id)}" title="Remove">✕ Remove</button>`:""}</div>`};
   const free=Math.max(3,Math.ceil((n+1)/3)*3)-n,slots=Array.from({length:free},()=>`<div class="wrp off"><i>+</i><b>Free spot</b><span>&nbsp;</span></div>`).join("");
   $("sub").innerHTML="";
   $("view").innerHTML=bpv(`<div class="wr">
@@ -5303,6 +5575,7 @@ function renderLGOne(code){
   const kick=t=>{FB.ref(`leagues/${code}/m/${me}`).set(rec({go:Math.round(t)})).catch(()=>{})};
   document.querySelectorAll("[data-ko]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.ko;if(v==="tomorrow"){const d=new Date();d.setDate(d.getDate()+1);d.setHours(18,0,0,0);kick(+d)}else kick(Date.now()+(+v)*60e3)}));
   $("koset")?.addEventListener("click",()=>{const [h,m]=String($("kot").value||"").split(":").map(Number);if(!Number.isFinite(h)||!Number.isFinite(m))return;const d=new Date();d.setHours(h,m,0,0);if(+d<=Date.now()+30e3)d.setDate(d.getDate()+1);kick(+d)});
+  document.querySelectorAll("[data-kick]").forEach(b=>b.addEventListener("click",()=>kickOut(b.dataset.kick)));
   $("lgback").addEventListener("click",()=>{G.lgv=null;render();window.scrollTo(0,0)});
   $("lgleave").addEventListener("click",()=>{if(!confirm("Leave this league?"))return;FB.ref(`leagues/${code}/m/${me}`).remove().catch(()=>{});lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;render()});
   return;
@@ -5330,7 +5603,9 @@ function renderLGOne(code){
    return `<div class="fx${a===me||b===me?" mefx":""}"><span>${esc(nm(x))} – ${esc(nm(y))}</span><b>${esc(res)}</b></div>`}).join("")}
  $("view").innerHTML=bpv(todayH+`<p class="turn" style="margin-top:14px">Week ${lgFmt(w)}–${lgFmt(lgShift(w,6))}</p>${table}`+
   (prevRows.length?(()=>{const t=prevRows.filter(r=>r.pts===prevRows[0].pts&&r.f-r.a===prevRows[0].f-prevRows[0].a&&r.f===prevRows[0].f);return `<p class="msg">Last week's champion${t.length>1?"s":""}: 🏆 <b>${t.map(r=>esc(r.name)).join(" & ")}</b> (${prevRows[0].pts} pts)</p>`})():"")+
-  `<details class="lgw" ${rows.length<=8?"open":""}><summary>This week's draw</summary>${week||`<p class="msg">No matches yet.</p>`}</details>`);
+  `<details class="lgw" ${rows.length<=8?"open":""}><summary>This week's draw</summary>${week||`<p class="msg">No matches yet.</p>`}</details>`+
+  (info.by===me?`<details class="lgw"><summary>Manage players</summary>${Object.keys(mem).filter(id=>id!==me&&!K[id]).map(id=>`<div class="fx"><span>${esc(nm(id))}</span><button class="go sm" data-kick="${esc(id)}">✕ Remove</button></div>`).join("")||`<p class="msg">No other players.</p>`}<p class="msg">A removed player is out of the draw from next Monday. This week's matches against him go to whoever plays.</p></details>`:""));
+ document.querySelectorAll("[data-kick]").forEach(b=>b.addEventListener("click",()=>kickOut(b.dataset.kick)));
  $("play").innerHTML=`<button class="skip" id="lgback">← My leagues</button><button class="skip" id="lgshare">Share the code</button><button class="skip" id="lgleave">Leave this league</button>`;
  $("lgplay")?.addEventListener("click",()=>{let P=saved.lgPlay;if(!P||P.code!==code||P.day!==today||P.opp!==op)P=saved.lgPlay={code,day:today,opp:op,items:lgItems(today),r:0,res:[],L:null};P.go=true;store();render();window.scrollTo(0,0)});
  $("lgback").addEventListener("click",()=>{G.lgv=null;render();window.scrollTo(0,0)});
@@ -5657,11 +5932,16 @@ const intIn=(v,lo,hi,d)=>{v=Math.floor(+v);return v>=lo&&v<=hi?v:d};
 const NATIONS=new Set(["Brazil","Spain","Argentina","Germany","Portugal","France","England","Greece","Italy","Netherlands","Croatia","Egypt","Ghana","Ivory Coast","Nigeria","Senegal"]);
 const CLUBCANON={"tottenham hotspur":"Tottenham","spurs":"Tottenham","inter milan":"Inter","internazionale":"Inter","fc barcelona":"Barcelona","barca":"Barcelona","bayern munchen":"Bayern Munich","bayern":"Bayern Munich","fc bayern":"Bayern Munich","man utd":"Manchester United","man united":"Manchester United","united":"Manchester United","man city":"Manchester City","city":"Manchester City","psg":"Paris Saint-Germain","paris":"Paris Saint-Germain","paris sg":"Paris Saint-Germain","juve":"Juventus","atletico":"Atlético Madrid","atleti":"Atlético Madrid","atletico de madrid":"Atlético Madrid","dortmund":"Borussia Dortmund","bvb":"Borussia Dortmund","wolves":"Wolverhampton Wanderers","wolverhampton":"Wolverhampton Wanderers","west ham":"West Ham United","newcastle":"Newcastle United","leicester":"Leicester City","milan":"AC Milan","ac milan":"AC Milan","real":"Real Madrid","madrid":"Real Madrid","leverkusen":"Bayer Leverkusen","west brom":"West Bromwich Albion","hamburg":"Hamburger SV","hsv":"Hamburger SV","schalke":"Schalke 04","sporting":"Sporting CP","sporting lisbon":"Sporting CP","palace":"Crystal Palace","villa":"Aston Villa","forest":"Nottingham Forest","brighton and hove albion":"Brighton","gladbach":"Borussia Mönchengladbach","monchengladbach":"Borussia Mönchengladbach","vfl wolfsburg":"Wolfsburg","norwich":"Norwich City","stoke":"Stoke City","swansea":"Swansea City","bolton":"Bolton Wanderers","everton fc":"Everton","fulham fc":"Fulham","brentford fc":"Brentford","afc bournemouth":"Bournemouth"};
 const canonClub=n=>CLUBCANON[norm(n)]||n;
-let RLINK=null;
+let RLINK=null,TOP5S=null;
+// Rondo uses only clubs from the top five leagues (Premier League, La Liga, Serie A, Bundesliga, Ligue 1)
+function isTop5(club){
+ if(!TOP5S){TOP5S=new Set();["pl","ll","sa","bl","l1"].forEach(k=>WALG[k][1].split("|").forEach(c=>{TOP5S.add(norm(c));TOP5S.add(norm(canonClub(c)))}))}
+ return TOP5S.has(norm(club))||TOP5S.has(norm(canonClub(club)));
+}
 function rondoIndex(){
  if(RLINK)return RLINK;
  const pl=new Map(),clubs=new Map();
- const add=(player,club)=>{if(!player||!club)return;club=canonClub(club);const pk=norm(player);if(!pl.has(pk))pl.set(pk,{n:player,c:new Map()});pl.get(pk).c.set(norm(club),club);if(!clubs.has(norm(club)))clubs.set(norm(club),{n:club,p:new Set()});clubs.get(norm(club)).p.add(pk)};
+ const add=(player,club)=>{if(!player||!club)return;club=canonClub(club);if(!isTop5(club))return;const pk=norm(player);if(!pl.has(pk))pl.set(pk,{n:player,c:new Map()});pl.get(pk).c.set(norm(club),club);if(!clubs.has(norm(club)))clubs.set(norm(club),{n:club,p:new Set()});clubs.get(norm(club)).p.add(pk)};
  P.forEach(p=>(p.c||[]).forEach(c=>add(p.n,c)));
  [...SN,...SNE].forEach(([n,c])=>add(n,c));
  XI.forEach(x=>{if(!NATIONS.has(x.t))x.r.flat().forEach(n=>add(n,x.t))});
@@ -5692,7 +5972,7 @@ const freshRO=()=>({stage:"setup",say:0,names:["Player 1","Player 2"],score:[0,0
 function roRound(){
  const S=G.ro,I=rondoIndex(),pool=[...I.clubs.values()].filter(c=>c.p.size>=5);
  const club=pool[Math.floor(Math.random()*pool.length)].n;
- S.chain=[{k:"c",n:club}];S.used=[];S.turn=S.first;S.first=1-S.first;S.stage="play";S.pend=null;S.why="";S.msg="";S.end=Date.now()+3000+S.secs*1000;
+ S.rn=(S.rn||0)+1;S.chain=[{k:"c",n:club}];S.used=[];S.turn=S.first;S.first=1-S.first;S.stage="play";S.pend=null;S.why="";S.msg="";S.end=Date.now()+CDMS+(S.rn===1?FXINTRO:0)+300+S.secs*1000;
 }
 function roLose(why){const S=G.ro;S.stage="over";S.why=why;S.score[1-S.turn]++;S.end=0}
 function roAccept(link){const S=G.ro;S.chain.push(link);if(link.k==="p"&&!link.v)S.used.push(norm(link.n));S.turn=1-S.turn;S.pend=null;S.msg="";S.stage="play";S.end=Date.now()+S.secs*1000}
@@ -5730,7 +6010,7 @@ function roAdopt(st){
  S.secs=[10,15,20].includes(+st.secs)?+st.secs:15;
  S.chain=Array.isArray(st.chain)?st.chain.slice(0,300).filter(x=>x&&(x.k==="c"||x.k==="p")).map(x=>Object.assign({k:x.k,n:cleanTxt(x.n,40)},x.v?{v:1}:{})):[];S.say=st.say?1:0;
  S.used=Array.isArray(st.used)?st.used.slice(0,300).map(x=>cleanTxt(x,40)):[];
- S.turn=intIn(st.turn,0,1,0);S.first=intIn(st.first,0,1,0);
+ S.turn=intIn(st.turn,0,1,0);S.first=intIn(st.first,0,1,0);S.rn=intIn(st.rn,0,99999,0);
  S.pend=st.pend&&(st.pend.k==="c"||st.pend.k==="p")?{k:st.pend.k,n:cleanTxt(st.pend.n,40)}:null;
  if(S.stage==="judge"&&!S.pend)S.stage="play";
  S.why=cleanTxt(st.why,100);S.msg=cleanTxt(st.msg,100);
@@ -5742,7 +6022,7 @@ setInterval(()=>{
  if(left<=0){if(!xGuest("ro")){roLose(`${S.names[S.turn]} ran out of time.`);if(XNET)xWrite();render()}return}
  if(!el)return;
  const cd=left>S.secs*1000;
- el.textContent=cd?Math.ceil((left-S.secs*1000)/1000):`⏱ ${Math.ceil(left/1000)} s`;el.classList.toggle("big",cd);el.classList.toggle("low",!cd&&left<5000);
+ el.textContent=cd?"":`⏱ ${Math.ceil(left/1000)} s`;el.classList.toggle("big",false);el.classList.toggle("low",!cd&&left<5000);
  if($("g"))$("g").disabled=cd;
 },200);
 function renderRO(){
@@ -5766,6 +6046,8 @@ function renderRO(){
  const chain=`<div class="rchain">${S.chain.map(x=>`<span class="${x.k}">${esc(x.n)}</span>`).join('<i>→</i>')}</div>`;
  const last=S.chain[S.chain.length-1],board=`<div class="score"><span>${nm(0)}<b>${S.score[0]}</b></span><span><b>${S.score[1]}</b>${nm(1)}</span></div>`;
  if(S.stage==="play"){
+  if(S.rn&&G.roSeen!==S.rn&&S.chain.length===1&&S.end-Date.now()>S.secs*1000+600){G.roSeen=S.rn;
+   fxCountdown("Rondo",S.rn===1?{t:"RONDO",a:S.names[0],b:S.names[1],s:S.secs+" s per answer · no player twice"}:null)}
   const said=last.v,need=said?(last.k==="p"?`a club of the player ${esc(S.names[1-S.turn])} just said`:`a player of the club ${esc(S.names[1-S.turn])} just said`):last.k==="c"?`a player who played for <b>${esc(last.n)}</b>`:`another club <b>${esc(last.n)}</b> played for`;
   $("sub").innerHTML=`Chain of ${S.chain.length}`;
   $("view").innerHTML=bpv(lost+board+chain+`<p class="turn"><b>${esc(S.names[S.turn])}</b>, name ${need}.</p><p class="rot" id="rot"></p>`);
@@ -5840,7 +6122,17 @@ const T10RAW=[{"t": "Premier League all-time top scorers (as of Dec 2026)", "u":
 {"t":"Premier League top scorers 2013/14","u":"goals","l":[["Luis Suárez",31,["suarez"]],["Daniel Sturridge",21],["Yaya Touré",20,["yaya toure","yaya"]],["Sergio Agüero",17,["aguero","kun aguero"]],["Wayne Rooney",17],["Wilfried Bony",16],["Edin Džeko",16,["dzeko"]],["Olivier Giroud",16]]},
 {"t":"Serie A top scorers 2024/25","u":"goals","l":[["Mateo Retegui",25,["retegui"]],["Moise Kean",19,["kean"]],["Ademola Lookman",15,["lookman"]],["Riccardo Orsolini",15,["orsolini"]],["Romelu Lukaku",14],["Marcus Thuram",14]]},
 {"t":"La Liga top scorers 2025/26","u":"goals","l":[["Kylian Mbappé",25,["mbappe"]],["Vedat Muriqi",23,["muriqi"]],["Ante Budimir",17,["budimir"]],["Ferran Torres",16],["Vinícius Júnior",16,["vinicius","vini","vinicius junior"]],["Lamine Yamal",16,["yamal"]],["Mikel Oyarzabal",15,["oyarzabal"]]]},
-{"t":"Ligue 1 top scorers 2025/26","u":"goals","l":[["Esteban Lepaul",21,["lepaul"]],["Mason Greenwood",16,["greenwood"]],["Joaquín Panichelli",16,["panichelli"]],["Folarin Balogun",13,["balogun"]],["Odsonne Édouard",12,["edouard"]],["Wesley Saïd",12,["wesley said"]],["Lassine Sinayoko",12,["sinayoko"]]]}
+{"t":"Ligue 1 top scorers 2025/26","u":"goals","l":[["Esteban Lepaul",21,["lepaul"]],["Mason Greenwood",16,["greenwood"]],["Joaquín Panichelli",16,["panichelli"]],["Folarin Balogun",13,["balogun"]],["Odsonne Édouard",12,["edouard"]],["Wesley Saïd",12,["wesley said"]],["Lassine Sinayoko",12,["sinayoko"]]]},
+{"t": "Most European Championship titles (countries, up to 2024)", "u": "titles", "club": 1, "l": [["Spain", 4], ["Germany", 3, ["west germany"]], ["Italy", 2], ["France", 2], ["Soviet Union", 1, ["ussr"]], ["Czechoslovakia", 1], ["Netherlands", 1, ["holland"]], ["Denmark", 1], ["Greece", 1], ["Portugal", 1]]},
+{"t": "Most European Cup / Champions League final appearances (clubs, up to 2026)", "u": "finals", "club": 1, "l": [["Real Madrid", 18], ["AC Milan", 11, ["milan"]], ["Bayern Munich", 11, ["bayern"]], ["Liverpool", 10], ["Juventus", 9, ["juve"]], ["Barcelona", 8, ["barca"]], ["Benfica", 7], ["Inter", 7, ["inter milan", "internazionale"]], ["Ajax", 6], ["Manchester United", 5, ["man utd", "man united"]]]},
+{"t": "Most UEFA Cup / Europa League titles (clubs, up to 2025)", "u": "titles", "club": 1, "l": [["Sevilla", 7], ["Inter", 3, ["inter milan"]], ["Juventus", 3, ["juve"]], ["Liverpool", 3], ["Atlético Madrid", 3, ["atletico", "atleti"]], ["Tottenham Hotspur", 3, ["tottenham", "spurs"]], ["Borussia Mönchengladbach", 2, ["gladbach", "monchengladbach"]], ["Feyenoord", 2], ["IFK Göteborg", 2, ["goteborg", "gothenburg"]], ["Real Madrid", 2], ["Porto", 2], ["Chelsea", 2], ["Parma", 2], ["Eintracht Frankfurt", 2, ["frankfurt"]]]},
+{"t": "Most Copa Libertadores titles (clubs, up to 2024)", "u": "titles", "club": 1, "l": [["Independiente", 7], ["Boca Juniors", 6, ["boca"]], ["Peñarol", 5, ["penarol"]], ["River Plate", 4, ["river"]], ["Estudiantes", 4], ["Olimpia", 3], ["Nacional", 3], ["São Paulo", 3, ["sao paulo"]], ["Grêmio", 3, ["gremio"]], ["Santos", 3], ["Palmeiras", 3], ["Flamengo", 3]]},
+{"t": "Most Portuguese league titles (clubs, up to 2024/25)", "u": "titles", "club": 1, "l": [["Benfica", 38], ["Porto", 30], ["Sporting CP", 21, ["sporting", "sporting lisbon"]], ["Belenenses", 1], ["Boavista", 1]]},
+{"t": "Most Scottish league titles (clubs, up to 2025/26)", "u": "titles", "club": 1, "l": [["Celtic", 56], ["Rangers", 55], ["Aberdeen", 4], ["Heart of Midlothian", 4, ["hearts"]], ["Hibernian", 4, ["hibs"]], ["Dumbarton", 2], ["Motherwell", 1], ["Dundee", 1], ["Dundee United", 1], ["Kilmarnock", 1], ["Third Lanark", 1]]},
+{"t": "Most Asian Cup titles since 1968 (countries)", "u": "titles", "club": 1, "l": [["Japan", 4], ["Iran", 3], ["Saudi Arabia", 3, ["saudi"]], ["Qatar", 2], ["Kuwait", 1], ["Iraq", 1], ["Australia", 1]]},
+{"t": "Most Coupe de France wins (clubs, up to 2025)", "u": "titles", "club": 1, "l": [["Paris Saint-Germain", 16, ["psg", "paris"]], ["Marseille", 10, ["om"]], ["Saint-Étienne", 6, ["saint etienne", "st etienne"]], ["Lille", 6], ["Monaco", 5], ["Lyon", 5], ["Racing Paris", 5, ["racing club de france", "racing"]], ["Red Star", 5, ["red star paris"]], ["Bordeaux", 4], ["Nantes", 4]]},
+{"t": "Most Scottish Cup wins (clubs, up to 2025)", "u": "titles", "club": 1, "l": [["Celtic", 42], ["Rangers", 34], ["Queen's Park", 10, ["queens park"]], ["Aberdeen", 8], ["Heart of Midlothian", 8, ["hearts"]], ["Clyde", 3], ["Kilmarnock", 3], ["St Mirren", 3], ["Vale of Leven", 3], ["Hibernian", 3, ["hibs"]]]},
+{"t": "Most Turkish league titles (clubs, Süper Lig, up to 2024/25)", "u": "titles", "club": 1, "l": [["Galatasaray", 25], ["Fenerbahçe", 19, ["fenerbahce"]], ["Beşiktaş", 16, ["besiktas"]], ["Trabzonspor", 7], ["Bursaspor", 1], ["İstanbul Başakşehir", 1, ["basaksehir", "istanbul basaksehir"]]]}
 ];
 // Top 10: spots come from the values (equal values share a spot); every list was checked against sources (see verify.md)
 const TOP7=T10RAW.map(x=>({t:x.t,u:x.u,club:x.club,l:x.l.map(([n,v,a])=>[n,1+x.l.filter(y=>y[1]>v).length,v,a||[]])}));

@@ -370,7 +370,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 28.12. 16h.</p>
 </section>
 </main>
 
@@ -5458,8 +5458,8 @@ function lgFixtures(code,D,day){
  const extra=Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)&&!base.includes(id)&&!K[id]&&(+(mem[id]&&mem[id].t)||0)>0&&(+mem[id].t)<=LGEXC.until).sort((a,b)=>(+mem[a].t)-(+mem[b].t)||(a<b?-1:1));
  if(!extra.length)return out;
  let keep=out,pool=extra;
- if(base.length===1)pool=[base[0],...extra];
- else{const bye=out.find(f=>f[0]===null||f[1]===null);if(bye){keep=out.filter(f=>f!==bye);pool=[bye[0]||bye[1],...extra]}}
+ if(base.length===1)pool=K[base[0]]?[...extra]:[base[0],...extra];
+ else{const bye=out.find(f=>f[0]===null||f[1]===null);if(bye){keep=out.filter(f=>f!==bye);const bp=bye[0]||bye[1];pool=K[bp]?[...extra]:[bp,...extra]}}
  // a normal pair with a removed player that nobody has played yet: his opponent gets a newcomer instead (added last, so earlier pairs stay)
  keep.filter(f=>f[0]&&f[1]&&(K[f[0]]||K[f[1]])&&!lgRec(D,day,f[0],f[1],f[0])&&!lgRec(D,day,f[0],f[1],f[1])).forEach(f=>{keep=keep.filter(x=>x!==f);pool.push(K[f[0]]?f[1]:f[0])});
  const add=[];for(let i=0;i<pool.length;i+=2)add.push([pool[i],pool[i+1]===undefined?null:pool[i+1]]);
@@ -5469,10 +5469,14 @@ function lgFix0(code,D,day){
  const w=lgWeek(day),ids=lgMembers(D,day).sort((a,b)=>lgHash(a+code+w)-lgHash(b+code+w)||(a<b?-1:1));
  if(ids.length<2)return [];
  const arr=ids.length%2?[...ids,null]:[...ids],n=arr.length,R=n-1;
- const r=(Math.round(lgDayNo(w)/7)*7+Math.round((dayStart(day)-dayStart(w))/864e5))%R;
- const rot=[arr[0],...arr.slice(1).map((_,i)=>arr[1+((i+r)%R)])],out=[];
- for(let i=0;i<n/2;i++){const a=rot[i],b=rot[n-1-i];out.push([a,b])}
- return out;
+ const r0=(Math.round(lgDayNo(w)/7)*7+Math.round((dayStart(day)-dayStart(w))/864e5))%R;
+ const mk=r=>{const rot=[arr[0],...arr.slice(1).map((_,i)=>arr[1+((i+r)%R)])],out=[];for(let i=0;i<n/2;i++)out.push([rot[i],rot[n-1-i]]);return out};
+ if(day<"20261229"||R<2)return mk(r0);
+ // from 29 Dec 2026: no opponent twice in a week if it can be helped (and no second bye): of all rotations take the one with the fewest repeats
+ const key=f=>f[0]===null||f[1]===null?"bye|"+(f[0]||f[1]):[f[0],f[1]].sort().join("|"),seen=new Set();
+ for(let k=0;k<7;k++){const d=lgShift(w,k);if(d>=day)break;lgFixtures(code,D,d).forEach(f=>seen.add(key(f)))}
+ let best=null,bs=1e9;for(let t=0;t<R;t++){const c=mk((r0+t)%R),sc=c.filter(f=>seen.has(key(f))).length;if(sc<bs){bs=sc;best=c;if(!sc)break}}
+ return best;
 }
 const lgOpp=(fx,me)=>{const f=fx.find(p=>p[0]===me||p[1]===me);return f?(f[0]===me?f[1]:f[0]):undefined};
 const lgRecKey=(day,a,b,uid)=>`${day}q_${lgPair(a,b)}_${uid}`;
@@ -6253,7 +6257,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMO.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMO.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 28.12. 16h.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

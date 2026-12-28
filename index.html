@@ -2842,7 +2842,7 @@ const HOWTO={
  fc:"Pick your club and play 10 rounds about it: shirt numbers, results, scoreboards (who scored which goal), squads and career paths, in random order. Up to 100 points a round, 1000 is perfect. Your best score for each club is saved.",
  n5:"Name any 5 from the list: players, managers, clubs or countries. Surnames are enough. 75 seconds on Easy, 60 on Medium, 45 on Pro. Three wrong names and it's over.",
  wl:"Test of the Weekend League. Two players qualify in duels (5 rounds each, Pro): win 3, draw 1. 1st place opens a Gold and a Silver pack, 2nd a Gold pack. Each pack has 5 real Premier League players, one per position, picked from the season's top scorers, assisters and clean-sheet keepers with the easier fixtures in the next matchweek. Pick 1 goalkeeper, 1 defender, 2 midfielders and 1 forward plus a captain before the deadline. After the matches the creator enters the real results and the points are counted: plays 2, goal (forward 4, midfielder 5, defender or goalkeeper 6), assist 3, clean sheet (goalkeeper or defender 4, midfielder 1), captain double.",
- lg:"Create a league or join one with a code. You can be in several leagues. The creator starts the league right away or sets a kick-off time; everyone who joins before then is in the first draw, made for the rest of the week. After that every Monday there is a new draw with everyone who has joined: one match a day against one opponent, the whole week. Play your match any time that day, your opponent plays on his own. When you have both played you see who won. Each match is 5 rounds on Pro: four games that change every day plus one question about your own club. A win is 3 points, a draw 1. If only one of you plays, he wins. Same points? Rounds won minus rounds lost decides.",
+ lg:"Create a league or join one with a code. You can be in several leagues. The creator starts the league right away or sets a kick-off time; everyone who joins before then is in the first draw. Whoever joins later plays from the next day: the draw for each day includes everyone who was in when that day started. One match a day against one opponent. Play your match any time that day, your opponent plays on his own. When you have both played you see who won. Each match is 5 rounds on Pro: four games that change every day plus one question about your own club. A win is 3 points, a draw 1. If only one of you plays, he wins. Same points? Rounds won minus rounds lost decides.",
  lb:"Points come from the Daily Cup, where everyone gets the same puzzles. <b>Today</b> is today's cup, <b>Week</b> adds up the last 7 days, <b>All time</b> adds up every cup since the Pro reset on 27 December 2026. Same points? Fewer cups played wins, then the faster time.",
  md:"Every weekend from Friday 18:00 to Sunday 23:59 (Berlin time). Play up to 20 duels of 3 puzzles, whenever you like. Everyone gets the same puzzles in each duel, and you are matched with the player who played it just before you. Win more rounds than your opponent: win 3 points, draw 1. Live events at fixed times give one extra duel worth double. To qualify, solve 3 puzzles in a row, each from a different game. One miss and the attempt is over. You get 3 attempts per Matchday, and you can qualify from Monday. Ranks: Bronze 9, Silver 18, Gold 30, Elite 45 points.",
  dc:"Five puzzles, the same for everyone today. One try, up to 100 points each. Ties are split by total time.",
@@ -5441,13 +5441,29 @@ const tDay=t=>{const d=new Date(t);return d.getUTCFullYear()+String(d.getUTCMont
 // who is in the draw on a day: in the start week everyone who was in at the start, later everyone who joined before that Monday
 function lgMembers(D,day){
  const go=lgGo(D);if(!go||day<tDay(go))return [];
- const mem=D.m||{},w=lgWeek(day),cut=w===lgWeek(tDay(go))?go:dayStart(w);
+ // whoever is in when a day starts plays that day (on the kick-off day: whoever was in at kick-off); joining or being removed counts from the next day
+ const mem=D.m||{},cut=day===tDay(go)?go:dayStart(day);
  const K=lgKick(D);return Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)&&!(K[id]&&K[id]<=cut)&&(+(mem[id]&&mem[id].t)||0)<=cut);
 }
-// in the draw from next Monday (joined after this week's draw)
-const lgLate=(D,id)=>{const go=lgGo(D);if(!go)return false;const day=utcDay(),w=lgWeek(day),cut=w===lgWeek(tDay(go))?go:dayStart(w);return (+((D.m||{})[id]&&D.m[id].t)||0)>cut};
+// joined after today's draw: plays from tomorrow
+const lgLate=(D,id)=>{const go=lgGo(D);if(!go)return false;const day=utcDay(),cut=day===tDay(go)?go:dayStart(day),t=+((D.m||{})[id]&&D.m[id].t)||0;return t>cut&&!(day===LGEXC.day&&t<=LGEXC.until)};
 // the draw: round-robin (circle method). Every day of the week is one round, one match per player, odd number = one has a bye
+// one-off: players who joined on Mon 28 Dec 2026 before 17:00 (Berlin) already play that day.
+// The day's normal pairs stay as they are; the newcomers (in order of joining) are paired with whoever had a bye and with each other.
+const LGEXC={day:"20261228",until:Date.UTC(2026,11,28,16,0)};
 function lgFixtures(code,D,day){
+ const out=lgFix0(code,D,day);
+ if(day!==LGEXC.day||!lgGo(D))return out;
+ const base=lgMembers(D,day),K=lgKick(D),mem=D.m||{};
+ const extra=Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)&&!base.includes(id)&&!K[id]&&(+(mem[id]&&mem[id].t)||0)>0&&(+mem[id].t)<=LGEXC.until).sort((a,b)=>(+mem[a].t)-(+mem[b].t)||(a<b?-1:1));
+ if(!extra.length)return out;
+ let keep=out,pool=extra;
+ if(base.length===1)pool=[base[0],...extra];
+ else{const bye=out.find(f=>f[0]===null||f[1]===null);if(bye){keep=out.filter(f=>f!==bye);pool=[bye[0]||bye[1],...extra]}}
+ const add=[];for(let i=0;i<pool.length;i+=2)add.push([pool[i],pool[i+1]===undefined?null:pool[i+1]]);
+ return keep.concat(add);
+}
+function lgFix0(code,D,day){
  const w=lgWeek(day),ids=lgMembers(D,day).sort((a,b)=>lgHash(a+code+w)-lgHash(b+code+w)||(a<b?-1:1));
  if(ids.length<2)return [];
  const arr=ids.length%2?[...ids,null]:[...ids],n=arr.length,R=n-1;
@@ -5513,7 +5529,7 @@ function renderLG0(){
   // what's up today: one clear line and, if there's something to do, a pill
   let st="",cls="",pill="";
   if(!lgGo(D)){cls="wait";st=at&&at>Date.now()?`⏳ Kick-off ${hhmm(at)}${tDay(at)!==utcDay()?" tomorrow":""}`:info.by===me?"⏳ Waiting room · start it when you're ready":"⏳ Waiting for the start";pill=info.by===me&&!(at&&at>Date.now())?"Open":""}
-  else if(op===undefined)st="🗓 In the draw from Monday";
+  else if(op===undefined)st="🗓 First match tomorrow";
   else if(op===null)st="☕ No match today (odd number of players)";
   else{const R=lgResult(D,today,me,op),mine=lgRec(D,today,me,op,me);
    if(!mine){cls="hot";st=`⚽ Today vs <b>${onm(op)}</b>`;pill="Play"}
@@ -5524,7 +5540,7 @@ function renderLG0(){
   return `<button class="lgc ${cls}" data-lg="${c}"><div class="lgc1"><b>${esc(info.name||"League")}</b><em>${c.toUpperCase()}</em></div>
    <div class="lgc2">${medal?`<span class="lgp">${medal}<small>${lgGo(D)?`of ${rows.length}`:""}</small></span>`:""}<span class="lgs">${st}</span>${pill?`<span class="lgpill">${pill} ›</span>`:""}</div>
    <div class="lgc3"><span class="lgav">${avs}</span><small>${ids.length} player${ids.length===1?"":"s"}${lgGo(D)&&rows.find(r=>r.id===me)?` · ${rows.find(r=>r.id===me).pts} pts`:""}</small></div></button>`};
- $("view").innerHTML=bpv(`<div class="lgh"><p class="wrt">My leagues</p><p class="lghs">One match a day, play it whenever you like that day. New draw every Monday.</p></div>`+
+ $("view").innerHTML=bpv(`<div class="lgh"><p class="wrt">My leagues</p><p class="lghs">One match a day, play it whenever you like that day. New players join the draw from the next day.</p></div>`+
   (codes.length?`<div class="lgl">${codes.map(card).join("")}</div>`:`<div class="lge"><span>🏟️</span><b>No league yet</b><p>Create one and send your friends the code, or join a friend's league.</p></div>`)+
   `<div class="lgn2"><div class="lgbox"><p>＋ New league</p><input id="lgn" maxlength="24" placeholder="League name"><button class="go" id="lgnew">Create</button></div>
    <div class="lgbox"><p>🔑 Join with a code</p><input id="jc" class="lgcode" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ABCDE"><button class="go" id="lgjoin">Join</button></div></div>
@@ -5563,7 +5579,7 @@ function renderLGOne(code){
    <div class="wrc"><span>League code</span><b>${esc(code.toUpperCase())}</b><div class="row"><button class="go sm" id="lgcopy">Copy code</button><button class="go sm" id="lgshare">Share invite</button></div></div>
    <p class="wrs"><b>${n}</b> player${n===1?"":"s"} in<span class="dots"><i></i><i></i><i></i></span></p>
    <div class="wrg">${ids.map(av).join("")}${slots}</div>
-   ${goAt&&goAt<=Date.now()?`<p class="wrm">⚠ Kick-off was at ${hhmm(goAt)}, but nobody else had joined. ${boss?"Set a new time or start as soon as someone is in.":`${esc(nm(by))} sets a new time.`}</p>`:goAt?`<div class="wrt2">Kick-off <b>${hhmm(goAt)}</b>${tDay(goAt)!==utcDay()?" tomorrow":""}<span>in <b id="lgcd" data-t="${goAt}">${lgLeft(goAt)}</b></span></div><p class="wrm">Everyone who joins before kick-off is in the first draw. After that, new players are in from next Monday.</p>`
+   ${goAt&&goAt<=Date.now()?`<p class="wrm">⚠ Kick-off was at ${hhmm(goAt)}, but nobody else had joined. ${boss?"Set a new time or start as soon as someone is in.":`${esc(nm(by))} sets a new time.`}</p>`:goAt?`<div class="wrt2">Kick-off <b>${hhmm(goAt)}</b>${tDay(goAt)!==utcDay()?" tomorrow":""}<span>in <b id="lgcd" data-t="${goAt}">${lgLeft(goAt)}</b></span></div><p class="wrm">Everyone who joins before kick-off is in the first draw. After that, new players join the draw from the next day.</p>`
    :`<p class="wrm">${boss?"Start now, or set a kick-off time: everyone who joins until then is in the first draw. You don't have to wait here.":`Waiting for <b>${esc(nm(by))}</b> to start the league.`}</p>`}
    ${boss?`<div class="wrk"><p>${goAt&&goAt>Date.now()?"Change kick-off":"Set a kick-off time"}</p><div class="row"><button class="go sm" data-ko="60">In 1 hour</button><button class="go sm" data-ko="180">In 3 hours</button><button class="go sm" data-ko="tomorrow">Tomorrow 18:00</button></div><div class="row" style="margin-top:6px"><input id="kot" type="time" value="${(d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"))(new Date(Date.now()+3600e3))}" aria-label="Kick-off time"><button class="go sm" id="koset">Set time</button></div></div>`:""}
    <ol class="wrh"><li><b>1</b>Share the code</li><li><b>2</b>Friends join</li><li><b>3</b>Start: weekly draw, one match a day</li></ol></div>`);
@@ -5571,7 +5587,7 @@ function renderLGOne(code){
   const inv=`Join my league "${info.name||"League"}" on ${BRAND}: code ${code.toUpperCase()}`;
   $("lgcopy").addEventListener("click",()=>{navigator.clipboard.writeText(code.toUpperCase()).then(()=>{$("lgcopy").textContent="Copied ✓"}).catch(()=>{})});
   $("lgshare").addEventListener("click",()=>{(navigator.share?navigator.share({text:inv}):navigator.clipboard.writeText(inv)).then(()=>{$("lgshare").textContent=navigator.share?"Shared ✓":"Copied ✓"}).catch(()=>{})});
-  $("lgstart")?.addEventListener("click",()=>{if(!confirm(`Start now with ${n} players? Anyone who joins later plays from next Monday.`))return;FB.ref(`leagues/${code}/m/${me}`).set(rec({go:Date.now()})).catch(()=>{})});
+  $("lgstart")?.addEventListener("click",()=>{if(!confirm(`Start now with ${n} players? Anyone who joins later plays from the next day.`))return;FB.ref(`leagues/${code}/m/${me}`).set(rec({go:Date.now()})).catch(()=>{})});
   const kick=t=>{FB.ref(`leagues/${code}/m/${me}`).set(rec({go:Math.round(t)})).catch(()=>{})};
   document.querySelectorAll("[data-ko]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.ko;if(v==="tomorrow"){const d=new Date();d.setDate(d.getDate()+1);d.setHours(18,0,0,0);kick(+d)}else kick(Date.now()+(+v)*60e3)}));
   $("koset")?.addEventListener("click",()=>{const [h,m]=String($("kot").value||"").split(":").map(Number);if(!Number.isFinite(h)||!Number.isFinite(m))return;const d=new Date();d.setHours(h,m,0,0);if(+d<=Date.now()+30e3)d.setDate(d.getDate()+1);kick(+d)});
@@ -5588,13 +5604,13 @@ function renderLGOne(code){
  $("sub").innerHTML=`${esc(info.name||"League")} · code <b>${esc(code.toUpperCase())}</b>`;
  // today
  let todayH="";
- if(op===undefined)todayH=`<p class="msg">${lgLate(D,me)?"You joined after this week's draw. You're in the draw from next Monday.":"No match for you today."}</p>`;
+ if(op===undefined)todayH=`<p class="msg">${lgLate(D,me)?"You joined after today's draw. Your first match is tomorrow.":"No match for you today."}</p>`;
  else if(op===null)todayH=`<p class="turn">Today: bye. No match for you today.</p>`;
  else{const mine=lgRec(D,today,me,op,me),R=lgResult(D,today,me,op),P=saved.lgPlay&&saved.lgPlay.code===code&&saved.lgPlay.day===today?saved.lgPlay:null;
   if(!mine)todayH=`<div class="inc"><p class="turn">Today: <b>${esc(nm(me))}</b> vs <b>${esc(nm(op))}</b></p><p class="msg">5 rounds on Pro: today's games plus one question about your club. Play any time today (until ${new Date(dayStart(lgShift(today,1))).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}). Your opponent plays on his own; when you've both played you see who won.</p><button class="go big" id="lgplay">${P&&P.r?"Continue your match":"Play now"}</button></div>`;
   else if(R&&R.wait)todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: you've played ✓</p><p class="msg">Waiting for ${esc(nm(op))}. The result shows as soon as he has played.</p>`;
   else{const a=lgPair(me,op).startsWith(me)?0:1,my=me<op?R.sa:R.sb,th=me<op?R.sb:R.sa;todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: <b>${my}–${th}</b> ${my>th?"🏆 Win":my<th?"Loss":"Draw"}</p>`}}
- const table=`<table class="lt lgt"><thead><tr><td></td><td>Player</td><td>P</td><td>W</td><td>D</td><td>L</td><td title="Rounds won minus rounds lost">+/-</td><td>Pts</td></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===me?"me":""}"><td class="${i<3?"md":""}">${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</td><td>${esc(r.name)}${lgLate(D,r.id)?' <small class="t10v">from Mon</small>':""}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.f-r.a>0?"+":""}${r.f-r.a}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table>`;
+ const table=`<table class="lt lgt"><thead><tr><td></td><td>Player</td><td>P</td><td>W</td><td>D</td><td>L</td><td title="Rounds won minus rounds lost">+/-</td><td>Pts</td></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===me?"me":""}"><td class="${i<3?"md":""}">${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</td><td>${esc(r.name)}${lgLate(D,r.id)?' <small class="t10v">from tomorrow</small>':""}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.f-r.a>0?"+":""}${r.f-r.a}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table>`;
  // the whole week
  const lo=(a,b)=>a<b?[a,b]:[b,a];
  let week="";for(let k=0;k<7;k++){const day=lgShift(w,k),f=lgFixtures(code,D,day);if(!f.length)continue;
@@ -5604,7 +5620,7 @@ function renderLGOne(code){
  $("view").innerHTML=bpv(todayH+`<p class="turn" style="margin-top:14px">Week ${lgFmt(w)}–${lgFmt(lgShift(w,6))}</p>${table}`+
   (prevRows.length?(()=>{const t=prevRows.filter(r=>r.pts===prevRows[0].pts&&r.f-r.a===prevRows[0].f-prevRows[0].a&&r.f===prevRows[0].f);return `<p class="msg">Last week's champion${t.length>1?"s":""}: 🏆 <b>${t.map(r=>esc(r.name)).join(" & ")}</b> (${prevRows[0].pts} pts)</p>`})():"")+
   `<details class="lgw" ${rows.length<=8?"open":""}><summary>This week's draw</summary>${week||`<p class="msg">No matches yet.</p>`}</details>`+
-  (info.by===me?`<details class="lgw"><summary>Manage players</summary>${Object.keys(mem).filter(id=>id!==me&&!K[id]).map(id=>`<div class="fx"><span>${esc(nm(id))}</span><button class="go sm" data-kick="${esc(id)}">✕ Remove</button></div>`).join("")||`<p class="msg">No other players.</p>`}<p class="msg">A removed player is out of the draw from next Monday. This week's matches against him go to whoever plays.</p></details>`:""));
+  (info.by===me?`<details class="lgw"><summary>Manage players</summary>${Object.keys(mem).filter(id=>id!==me&&!K[id]).map(id=>`<div class="fx"><span>${esc(nm(id))}</span><button class="go sm" data-kick="${esc(id)}">✕ Remove</button></div>`).join("")||`<p class="msg">No other players.</p>`}<p class="msg">A removed player is out of the draw from tomorrow. Today's match against him goes to whoever plays.</p></details>`:""));
  document.querySelectorAll("[data-kick]").forEach(b=>b.addEventListener("click",()=>kickOut(b.dataset.kick)));
  $("play").innerHTML=`<button class="skip" id="lgback">← My leagues</button><button class="skip" id="lgshare">Share the code</button><button class="skip" id="lgleave">Leave this league</button>`;
  $("lgplay")?.addEventListener("click",()=>{let P=saved.lgPlay;if(!P||P.code!==code||P.day!==today||P.opp!==op)P=saved.lgPlay={code,day:today,opp:op,items:lgItems(today),r:0,res:[],L:null};P.go=true;store();render();window.scrollTo(0,0)});

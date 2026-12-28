@@ -370,7 +370,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 28.12. 16h.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 28.12. 16:10.</p>
 </section>
 </main>
 
@@ -5448,9 +5448,9 @@ function lgMembers(D,day){
 // joined after today's draw: plays from tomorrow
 const lgLate=(D,id)=>{const go=lgGo(D);if(!go)return false;const day=utcDay(),cut=day===tDay(go)?go:dayStart(day),t=+((D.m||{})[id]&&D.m[id].t)||0;return t>cut&&!(day===LGEXC.day&&t<=LGEXC.until)};
 // the draw: round-robin (circle method). Every day of the week is one round, one match per player, odd number = one has a bye
-// one-off: players who joined on Mon 28 Dec 2026 before 18:00 (Berlin) already play that day.
+// one-off: players who joined on Mon 28 Dec 2026 before 20:00 (Berlin) already play that day.
 // The day's normal pairs stay as they are; the newcomers (in order of joining) are paired with whoever had a bye and with each other.
-const LGEXC={day:"20261228",until:Date.UTC(2026,11,28,17,0)};
+const LGEXC={day:"20261228",until:Date.UTC(2026,11,28,19,0)};
 function lgFixtures(code,D,day){
  const out=lgFix0(code,D,day);
  if(day!==LGEXC.day||!lgGo(D))return out;
@@ -5609,13 +5609,16 @@ function renderLGOne(code){
   if(mine.length){saved.lgDraw=Object.assign(saved.lgDraw||{},{[code]:w});store();setTimeout(()=>fxDraw(mine,`${info.name||"League"} · your week`),50)}}
  $("sub").innerHTML=`${esc(info.name||"League")} · code <b>${esc(code.toUpperCase())}</b>`;
  // today
+ // my own rounds of today's match: how many I solved, and each round
+ const myRounds=()=>{const r=op?lgRec(D,today,me,op,me):null;if(!r)return "";const P=saved.lgPlay&&saved.lgPlay.code===code&&saved.lgPlay.day===today?saved.lgPlay:null,n=r.length,ok=r.filter(x=>x&&!x.fail).length;
+  return `<p class="msg">Your result: <b>${ok} of ${n}</b> rounds solved.</p><div class="got">${r.map((x,i)=>{const it=P&&P.items&&P.items[i],g=it?(it.own?"♥ "+FCN[it.g==="cp"?"cp":it.g]:GNAME[it.g]):"Round";return `<span>${i+1}. ${esc(g)}: ${x?(x.fail?"✗ ":"✓ ")+esc(x.label||""):"–"}</span>`}).join("")}</div>`};
  let todayH="";
  if(op===undefined)todayH=`<p class="msg">${lgLate(D,me)?"You joined after today's draw. Your first match is tomorrow.":"No match for you today."}</p>`;
  else if(op===null)todayH=`<p class="turn">Today: bye. No match for you today.</p>`;
  else{const mine=lgRec(D,today,me,op,me),R=lgResult(D,today,me,op),P=saved.lgPlay&&saved.lgPlay.code===code&&saved.lgPlay.day===today?saved.lgPlay:null;
   if(!mine)todayH=`<div class="inc"><p class="turn">Today: <b>${esc(nm(me))}</b> vs <b>${esc(nm(op))}</b></p><p class="msg">5 rounds on Pro: today's games plus one question about your club. Play any time today (until ${new Date(dayStart(lgShift(today,1))).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}). Your opponent plays on his own; when you've both played you see who won.</p><button class="go big" id="lgplay">${P&&P.r?"Continue your match":"Play now"}</button></div>`;
-  else if(R&&R.wait)todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: you've played ✓</p><p class="msg">Waiting for ${esc(nm(op))}. The result shows as soon as he has played.</p>`;
-  else{const a=lgPair(me,op).startsWith(me)?0:1,my=me<op?R.sa:R.sb,th=me<op?R.sb:R.sa;todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: <b>${my}–${th}</b> ${my>th?"🏆 Win":my<th?"Loss":"Draw"}</p>`}}
+  else if(R&&R.wait)todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: you've played ✓</p>${myRounds()}<p class="msg">Waiting for ${esc(nm(op))}. The match score shows as soon as he has played.</p>`;
+  else{const a=lgPair(me,op).startsWith(me)?0:1,my=me<op?R.sa:R.sb,th=me<op?R.sb:R.sa;todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: <b>${my}–${th}</b> ${my>th?"🏆 Win":my<th?"Loss":"Draw"}</p>${myRounds()}`}}
  const table=`<table class="lt lgt"><thead><tr><td></td><td>Player</td><td>P</td><td>W</td><td>D</td><td>L</td><td title="Rounds won minus rounds lost">+/-</td><td>Pts</td></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===me?"me":""}"><td class="${i<3?"md":""}">${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</td><td>${esc(r.name)}${lgLate(D,r.id)?' <small class="t10v">from tomorrow</small>':""}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.f-r.a>0?"+":""}${r.f-r.a}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table>`;
  // the whole week
  const lo=(a,b)=>a<b?[a,b]:[b,a];
@@ -6257,7 +6260,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMO.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 28.12. 16h.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMO.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 28.12. 16:10.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

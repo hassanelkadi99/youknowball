@@ -5433,7 +5433,7 @@ const dayStart=day=>Date.UTC(+day.slice(0,4),+day.slice(4,6)-1,+day.slice(6));
 const lgGoAt=D=>{const mem=D.m||{};let g=0;for(const id in mem){const v=+(mem[id]&&mem[id].go)||0;if(v&&(!g||v<g))g=v}return g};
 // players the creator removed: kept as "id:time,id:time" in the creator's own entry
 const lgKick=D=>{const o={},by=D&&D.info&&D.info.by,m=by&&D.m&&D.m[by];String(m&&m.kick||"").split(",").forEach(x=>{const [id,t]=x.split(":");if(/^[a-z0-9]{10}$/.test(id||"")&&id!==by)o[id]=+t||1});return o};
-const lgGo=D=>{const g=lgGoAt(D),K=lgKick(D);return g&&g<=Date.now()&&Object.keys(D.m||{}).filter(id=>!K[id]&&(+(D.m[id]&&D.m[id].t)||0)<=g).length>=2?g:0};
+const lgGo=D=>{const g=lgGoAt(D),K=lgKick(D);return g&&g<=Date.now()&&Object.keys(D.m||{}).filter(id=>!(K[id]&&K[id]<=g)&&(+(D.m[id]&&D.m[id].t)||0)<=g).length>=2?g:0};
 const hhmm=t=>new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
 const lgLeft=t=>{const s=Math.max(0,Math.round((t-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`};
 setInterval(()=>{if(!G||G.tab!=="lg")return;const el=$("lgcd");if(!el)return;const t=+el.dataset.t;if(Date.now()>=t){render();return}el.textContent=lgLeft(t)},500);
@@ -5448,9 +5448,9 @@ function lgMembers(D,day){
 // joined after today's draw: plays from tomorrow
 const lgLate=(D,id)=>{const go=lgGo(D);if(!go)return false;const day=utcDay(),cut=day===tDay(go)?go:dayStart(day),t=+((D.m||{})[id]&&D.m[id].t)||0;return t>cut&&!(day===LGEXC.day&&t<=LGEXC.until)};
 // the draw: round-robin (circle method). Every day of the week is one round, one match per player, odd number = one has a bye
-// one-off: players who joined on Mon 28 Dec 2026 before 17:00 (Berlin) already play that day.
+// one-off: players who joined on Mon 28 Dec 2026 before 18:00 (Berlin) already play that day.
 // The day's normal pairs stay as they are; the newcomers (in order of joining) are paired with whoever had a bye and with each other.
-const LGEXC={day:"20261228",until:Date.UTC(2026,11,28,16,0)};
+const LGEXC={day:"20261228",until:Date.UTC(2026,11,28,17,0)};
 function lgFixtures(code,D,day){
  const out=lgFix0(code,D,day);
  if(day!==LGEXC.day||!lgGo(D))return out;
@@ -5460,6 +5460,8 @@ function lgFixtures(code,D,day){
  let keep=out,pool=extra;
  if(base.length===1)pool=[base[0],...extra];
  else{const bye=out.find(f=>f[0]===null||f[1]===null);if(bye){keep=out.filter(f=>f!==bye);pool=[bye[0]||bye[1],...extra]}}
+ // a normal pair with a removed player that nobody has played yet: his opponent gets a newcomer instead (added last, so earlier pairs stay)
+ keep.filter(f=>f[0]&&f[1]&&(K[f[0]]||K[f[1]])&&!lgRec(D,day,f[0],f[1],f[0])&&!lgRec(D,day,f[0],f[1],f[1])).forEach(f=>{keep=keep.filter(x=>x!==f);pool.push(K[f[0]]?f[1]:f[0])});
  const add=[];for(let i=0;i<pool.length;i+=2)add.push([pool[i],pool[i+1]===undefined?null:pool[i+1]]);
  return keep.concat(add);
 }

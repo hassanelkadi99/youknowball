@@ -425,7 +425,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 17:15.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 18:05.</p>
 </section>
 </main>
 
@@ -1425,6 +1425,8 @@ function seenPull(){if(!FB)return;lgMe();FB.ref("seen/"+saved.uid+"/d").once("va
 // one name per player: fixed at the first start, the same in every game, and nobody else may have it
 const nameKey=n=>{const k=norm(String(n||"")).replace(/ /g,"");return k||[...String(n||"")].map(c=>c.codePointAt(0).toString(36)).join("-").slice(0,60)};
 function nameTake(n){lgMe();const r=FB.ref("names/"+nameKey(n));return r.once("value").then(sn=>{const v=sn.val();if(v===saved.uid)return true;if(v)return false;return r.set(saved.uid).then(()=>true,()=>r.once("value").then(x=>x.val()===saved.uid))})}
+// a Firebase read that hangs (weak connection) must not block the screen
+const fbTO=(p,ms,v)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(v),ms))]);
 function nameClaim(){if(!FB||!saved.name)return;nameTake(saved.name).then(ok=>{if(ok){FB.ref("uname/"+saved.uid).set(saved.name).catch(()=>{});if(saved.nameTaken){delete saved.nameTaken;store()}}else if(!saved.nameTaken){saved.nameTaken=1;store();render()}}).catch(()=>{})}
 const cKey=it=>{const g=it.g;if(it.fk)return "fc:"+it.fk;return g==="mx"||g==="mf"?"xi:"+it.i:g==="cp"||g==="mp"?"p:"+it.i:g==="fs"?"fb"+ilv(it)+":"+it.i:g==="sn"?g+ilv(it)+":"+it.i:g==="hl"?"hl:"+it.k:g+":"+it.i};
 const rnd=(n,not,key=n,map)=>{
@@ -1586,14 +1588,15 @@ function renderOnb(){
   const done=()=>{saved.name=n;saved.dcName=n;saved.lgName=n;delete saved.nameTaken;saved.fav=b.dataset.k;store();if(FB)FB.ref("uname/"+saved.uid).set(n).catch(()=>{});G.onb=0;G.tab="home";render();window.scrollTo(0,0)};
   if(!edit||!FB){done();return}
   $("pmsg").textContent="Checking the name…";
-  nameTake(n).then(ok=>{if(ok)done();else{$("pmsg").textContent=`"${n}" is already taken. Please pick another name.`;$("obn").focus()}}).catch(()=>{$("pmsg").textContent="No connection. Try again."})}));
+  // no answer within 6 s: go on, the name is checked again as soon as the connection is there (a taken name then has to be changed)
+  let gone=false;fbTO(nameTake(n),6000,"to").then(ok=>{if(gone)return;gone=true;if(ok==="to"){done();setTimeout(nameClaim,4000);return}if(ok)done();else{$("pmsg").textContent=`"${n}" is already taken. Please pick another name.`;$("obn").focus()}}).catch(()=>{$("pmsg").textContent="No connection. Try again."})}));
  $("obx")?.addEventListener("click",()=>{G.onb=0;render()});
  $("obl")?.addEventListener("click",()=>{const c=String($("obc").value||"").replace(/\s/g,"").toLowerCase(),m=$("lmsg"),btn=$("obl");
   if(!/^[a-z0-9]{10}$/.test(c)){m.textContent="The code has 10 letters and numbers.";return}
   if(c===lgMe()){m.textContent="That is the code of this phone. Type the code shown on your other phone.";return}
   if(!FB){m.textContent=ROOM?"Linking works on youknowball.vercel.app.":"Still connecting… try again in a few seconds.";return}
   btn.disabled=true;m.textContent="Checking the code…";
-  const get=r=>FB.ref(r).once("value").then(x=>x.val(),()=>undefined);
+  const get=r=>fbTO(FB.ref(r).once("value").then(x=>x.val(),()=>undefined),8000,undefined);
   Promise.all([get("uname/"+c),get("seen/"+c+"/d")]).then(([nmv,sv])=>{btn.disabled=false;
    if(nmv===undefined&&sv===undefined){m.textContent="Could not check the code. Try again in a moment.";return}
    const v=cleanName(nmv);if(!v&&typeof sv!=="string"){m.textContent="No player found with that code. Open the game once on the other phone, then try again.";return}
@@ -7269,7 +7272,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 17:15.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 18:05.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

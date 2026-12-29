@@ -409,7 +409,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 06:30.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 11:55.</p>
 </section>
 </main>
 
@@ -1401,9 +1401,10 @@ const seenHas=k=>{if(SEENX&&SEENX.has(k))return true;return !!(saved.seen&&saved
 function seenMark(k){if(!k)return;const o=saved.seen||(saved.seen={});o[k]=Date.now();seenPush();const ks=Object.keys(o);if(ks.length>9000){ks.sort((a,b)=>o[a]-o[b]).slice(0,ks.length-9000).forEach(x=>delete o[x])}store()}
 // the seen list also lives online under the player code, so a new phone or browser still knows what you had
 let SYNCT=null,SYNCED=false;
-function seenPush(){if(!FB||!SYNCED||!saved.uid)return;clearTimeout(SYNCT);SYNCT=setTimeout(()=>{try{FB.ref("seen/"+saved.uid).set({d:JSON.stringify(seenPack(18000)),at:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}catch(e){}},3000)}
+function seenPush(){if(!FB||!SYNCED||!saved.uid)return;clearTimeout(SYNCT);SYNCT=setTimeout(()=>{try{FB.ref("seen/"+saved.uid).set({d:JSON.stringify(Object.assign(seenPack(17000),{_lg:lgCodes().join(",")})),at:firebase.database.ServerValue.TIMESTAMP}).catch(()=>{})}catch(e){}},3000)}
 function seenPull(){if(!FB)return;lgMe();FB.ref("seen/"+saved.uid+"/d").once("value").then(sn=>{const v=sn.val();let add=0;
-  if(typeof v==="string"&&v.length<20000){let o=null;try{o=JSON.parse(v)}catch(e){}const mine=saved.seen||(saved.seen={});seenUnpack(o).forEach(k=>{if(!mine[k]){mine[k]=1;add++}})}
+  if(typeof v==="string"&&v.length<20000){let o=null;try{o=JSON.parse(v)}catch(e){}const mine=saved.seen||(saved.seen={});seenUnpack(o).forEach(k=>{if(!mine[k]){mine[k]=1;add++}});
+   if(o&&typeof o._lg==="string"){const cur=lgCodes(),nw=o._lg.split(",").filter(c=>/^[a-z0-9]{5}$/.test(c)&&!cur.includes(c));const me1=lgMe();nw.slice(0,30).forEach(c=>FB.ref(`leagues/${c}/m/${me1}`).once("value").then(x=>{if(!x.exists())return;const L=lgCodes();if(L.includes(c))return;saved.lgCodes=L.concat(c);store();if(G.tab==="lg")render()},()=>{}))}}
   SYNCED=true;if(add)store();seenPush()}).catch(()=>{SYNCED=true})}
 // one name per player: fixed at the first start, the same in every game, and nobody else may have it
 const nameKey=n=>{const k=norm(String(n||"")).replace(/ /g,"");return k||[...String(n||"")].map(c=>c.codePointAt(0).toString(36)).join("-").slice(0,60)};
@@ -6393,7 +6394,7 @@ function lgItems(day){
 }
 function lgJoin(c,ln){
  const me=lgMe(),n=cleanName(saved.name)||"Player",codes=lgCodes();
- if(!codes.includes(c))codes.push(c);saved.lgCodes=codes;delete saved.lgCode;store();
+ if(!codes.includes(c))codes.push(c);saved.lgCodes=codes;delete saved.lgCode;store();seenPush();
  FB.ref(`leagues/${c}/m/${me}`).set({name:n,t:Date.now(),fav:saved.fav||""}).catch(()=>{});
  G.lgv=c;render();window.scrollTo(0,0);
 }
@@ -7218,7 +7219,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 06:30.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 11:55.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

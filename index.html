@@ -426,7 +426,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:36.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:38.</p>
 </section>
 </main>
 
@@ -6417,7 +6417,7 @@ function lgTable(code,D,w){
   lgFixtures(code,D,day).forEach(([a,b])=>{if(!a||!b||!rows[a]||!rows[b])return;const R=lgResult(D,day,a,b);if(!R||R.none||R.wait)return;
    const A=rows[a],B=rows[b],sa=R.sa,sb=R.sb,aw=R.wo?sa>=sb&&!!lgRec(D,day,a,b,a):sa>sb,bw=R.wo?!!lgRec(D,day,a,b,b):sb>sa;
    A.p++;B.p++;A.f+=sa;A.a+=sb;B.f+=sb;B.a+=sa;if(aw){A.w++;B.l++}else if(bw){B.w++;A.l++}else{A.d++;B.d++}})}
- const K=lgKick(D);return Object.values(rows).filter(r=>!K[r.id]||r.p).map(r=>Object.assign(r,{pts:r.w*3+r.d})).sort((x,y)=>y.pts-x.pts||(y.f-y.a)-(x.f-x.a)||y.f-x.f||x.name.localeCompare(y.name));
+ const K=lgKick(D);return Object.values(rows).filter(r=>!K[r.id]).map(r=>Object.assign(r,{pts:r.w*3+r.d})).sort((x,y)=>y.pts-x.pts||(y.f-y.a)-(x.f-x.a)||y.f-x.f||x.name.localeCompare(y.name));
 }
 // my puzzles for a matchday: today's four games plus one question about my club, all Pro and none I've seen
 function lgItems(day){
@@ -7281,7 +7281,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:36.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:38.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

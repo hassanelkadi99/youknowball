@@ -425,7 +425,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 14:12.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 17:15.</p>
 </section>
 </main>
 
@@ -3266,7 +3266,7 @@ const HOWTO={
  fc:"Pick your club and play 10 rounds about it: shirt numbers, results, scoreboards (who scored which goal), squads and career paths, in random order. Up to 100 points a round, 1000 is perfect. Your best score for each club is saved.",
  n5:"Name any 5 from the list: players, managers, clubs or countries. Surnames are enough. 75 seconds on Easy, 60 on Medium, 45 on Pro. Three wrong names and it's over.",
  wl:"Test of the Weekend League. Two players qualify in duels (5 rounds each, Pro): win 3, draw 1. 1st place opens a Gold and a Silver pack, 2nd a Gold pack. Each pack has 5 real Premier League players, one per position, picked from the season's top scorers, assisters and clean-sheet keepers with the easier fixtures in the next matchweek. Pick 1 goalkeeper, 1 defender, 2 midfielders and 1 forward plus a captain before the deadline. After the matches the creator enters the real results and the points are counted: plays 2, goal (forward 4, midfielder 5, defender or goalkeeper 6), assist 3, clean sheet (goalkeeper or defender 4, midfielder 1), captain double.",
- lg:"Create a league or join one with a code. You can be in several leagues. The creator starts the league right away or sets a kick-off time; everyone who joins before then is in the first draw. Whoever joins later plays from the next day: the draw for each day includes everyone who was in when that day started. One match a day against one opponent. Play your match any time that day, your opponent plays on his own. When you have both played you see who won. Each match is 5 rounds: four games that change every day plus one question about your own club. A win is 3 points, a draw 1. If only one of you plays, he wins. Same points? Rounds won minus rounds lost decides.",
+ lg:"Create a league or join one with a code. You can be in several leagues. The creator starts the league right away or sets a kick-off time; everyone who joins before then is in the first draw. Whoever joins later plays the same day if he joins by 20:00 (he gets the player who had no match, or another newcomer); after 20:00 he plays from the next day. One match a day against one opponent. Play your match any time that day, your opponent plays on his own. When you have both played you see who won. Each match is 5 rounds: four games that change every day plus one question about your own club. A round goes to whoever scores more points in it; same points, the faster one. A win is 3 points, a draw 1. If only one of you plays, he wins. Same points? Rounds won minus rounds lost decides.",
  lb:"Points come from the Daily Cup, where everyone gets the same puzzles. <b>Today</b> is today's cup, <b>Week</b> adds up the last 7 days, <b>All time</b> adds up every cup since the Pro reset on 27 December 2026. Same points? Fewer cups played wins, then the faster time.",
  md:"Every weekend from Friday 18:00 to Sunday 23:59 (Berlin time). Play up to 20 duels of 3 puzzles, whenever you like. Everyone gets the same puzzles in each duel, and you are matched with the player who played it just before you. Win more rounds than your opponent: win 3 points, draw 1. Live events at fixed times give one extra duel worth double. To qualify, solve 3 puzzles in a row, each from a different game. One miss and the attempt is over. You get 3 attempts per Matchday, and you can qualify from Monday. Ranks: Bronze 9, Silver 18, Gold 30, Elite 45 points.",
  dc:"Five puzzles, the same for everyone today. One try, up to 100 points each. Ties are split by total time.",
@@ -6353,17 +6353,19 @@ function lgMembers(D,day){
  const mem=D.m||{},cut=day===tDay(go)?go:dayStart(day);
  const K=lgKick(D);return Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)&&!(K[id]&&K[id]<=cut)&&(+(mem[id]&&mem[id].t)||0)<=cut);
 }
-// joined after today's draw: plays from tomorrow
-const lgLate=(D,id)=>{const go=lgGo(D);if(!go)return false;const day=utcDay(),cut=day===tDay(go)?go:dayStart(day),t=+((D.m||{})[id]&&D.m[id].t)||0;return t>cut&&!(day===LGEXC.day&&t<=LGEXC.until)};
+// joining during the day: until 20:00 (Berlin) you still play that day, later from the next day
+const lgJoinBy=day=>dayStart(day)+19*36e5;
+// joined after today's 20:00: plays from tomorrow
+const lgLate=(D,id)=>{const go=lgGo(D);if(!go)return false;const day=utcDay(),cut=day===tDay(go)?go:dayStart(day),t=+((D.m||{})[id]&&D.m[id].t)||0;return t>cut&&!(day===LGEXC.day&&t<=LGEXC.until)&&!(day>="20261229"&&t<=lgJoinBy(day))};
 // the draw: round-robin (circle method). Every day of the week is one round, one match per player, odd number = one has a bye
 // one-off: players who joined on Mon 28 Dec 2026 before 20:00 (Berlin) already play that day.
 // The day's normal pairs stay as they are; the newcomers (in order of joining) are paired with whoever had a bye and with each other.
 const LGEXC={day:"20261228",until:Date.UTC(2026,11,28,19,0)};
 function lgFixtures(code,D,day){
  const out=lgFix0(code,D,day);
- if(day!==LGEXC.day||!lgGo(D))return out;
- const base=lgMembers(D,day),K=lgKick(D),mem=D.m||{};
- const extra=Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)&&!base.includes(id)&&!K[id]&&(+(mem[id]&&mem[id].t)||0)>0&&(+mem[id].t)<=LGEXC.until).sort((a,b)=>(+mem[a].t)-(+mem[b].t)||(a<b?-1:1));
+ if((day!==LGEXC.day&&day<"20261229")||!lgGo(D))return out;
+ const base=lgMembers(D,day),K=lgKick(D),mem=D.m||{},until=day===LGEXC.day?LGEXC.until:lgJoinBy(day);
+ const extra=Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)&&!base.includes(id)&&!K[id]&&(+(mem[id]&&mem[id].t)||0)>0&&(+mem[id].t)<=until).sort((a,b)=>(+mem[a].t)-(+mem[b].t)||(a<b?-1:1));
  if(!extra.length)return out;
  let keep=out,pool=extra;
  if(base.length===1)pool=K[base[0]]?[...extra]:[base[0],...extra];
@@ -6450,12 +6452,12 @@ function renderLG0(){
    if(!mine){cls="hot";st=`⚽ Today vs <b>${onm(op)}</b>`;pill="Play"}
    else if(R&&R.wait)st=`✓ Played · waiting for ${onm(op)}`;
    else{const my=R.sa,th=R.sb;cls=my>th?"win":my<th?"loss":"";st=`${my>th?"🏆 Win":my<th?"❌ Loss":"🤝 Draw"} ${my}–${th} vs ${onm(op)}`}}
-  const ids=Object.keys(mem),avs=ids.slice(0,5).map(id=>{const f=FAN[mem[id]&&mem[id].fav];return `<i style="--c:${f?f.c:"#ffd21f"}">${esc(ini(cleanName(mem[id]&&mem[id].name)))}</i>`}).join("")+(ids.length>5?`<i class="more">+${ids.length-5}</i>`:"");
+  const K0=lgKick(D),ids=Object.keys(mem).filter(id=>!K0[id]),avs=ids.slice(0,5).map(id=>{const f=FAN[mem[id]&&mem[id].fav];return `<i style="--c:${f?f.c:"#ffd21f"}">${esc(ini(cleanName(mem[id]&&mem[id].name)))}</i>`}).join("")+(ids.length>5?`<i class="more">+${ids.length-5}</i>`:"");
   const medal=lgGo(D)&&pos?(pos===1?"🥇":pos===2?"🥈":pos===3?"🥉":pos+"."):"";
   return `<button class="lgc ${cls}" data-lg="${c}"><div class="lgc1"><b>${esc(info.name||"League")}</b><em>${c.toUpperCase()}</em></div>
    <div class="lgc2">${medal?`<span class="lgp">${medal}<small>${lgGo(D)?`of ${rows.length}`:""}</small></span>`:""}<span class="lgs">${st}</span>${pill?`<span class="lgpill">${pill} ›</span>`:""}</div>
    <div class="lgc3"><span class="lgav">${avs}</span><small>${ids.length} player${ids.length===1?"":"s"}${lgGo(D)&&rows.find(r=>r.id===me)?` · ${rows.find(r=>r.id===me).pts} pts`:""}</small></div></button>`};
- $("view").innerHTML=bpv(`<div class="lgh"><p class="wrt">My leagues</p><p class="lghs">One match a day, play it whenever you like that day. New players join the draw from the next day.</p></div>`+
+ $("view").innerHTML=bpv(`<div class="lgh"><p class="wrt">My leagues</p><p class="lghs">One match a day, play it whenever you like that day. Join by 20:00 and you play the same day; later, from the next day.</p></div>`+
   (codes.length?`<div class="lgl">${codes.map(card).join("")}</div>`:`<div class="lge"><span>🏟️</span><b>No league yet</b><p>Create one and send your friends the code, or join a friend's league.</p></div>`)+
   `<div class="lgn2"><div class="lgbox"><p>＋ New league</p><input id="lgn" maxlength="24" placeholder="League name"><button class="go" id="lgnew">Create</button></div>
    <div class="lgbox"><p>🔑 Join with a code</p><input id="jc" class="lgcode" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ABCDE"><button class="go" id="lgjoin">Join</button></div></div>
@@ -6528,7 +6530,7 @@ function renderLGOne(code){
   const inv=`Join my league "${info.name||"League"}" on ${BRAND}: code ${code.toUpperCase()}`;
   $("lgcopy").addEventListener("click",()=>{navigator.clipboard.writeText(code.toUpperCase()).then(()=>{$("lgcopy").textContent="Copied ✓"}).catch(()=>{})});
   $("lgshare").addEventListener("click",()=>{(navigator.share?navigator.share({text:inv}):navigator.clipboard.writeText(inv)).then(()=>{$("lgshare").textContent=navigator.share?"Shared ✓":"Copied ✓"}).catch(()=>{})});
-  $("lgstart")?.addEventListener("click",()=>{if(!confirm(`Start now with ${n} players? Anyone who joins later plays from the next day.`))return;FB.ref(`leagues/${code}/m/${me}`).set(rec({go:Date.now()})).catch(()=>{})});
+  $("lgstart")?.addEventListener("click",()=>{if(!confirm(`Start now with ${n} players? Anyone who joins later still plays the same day if he joins by 20:00.`))return;FB.ref(`leagues/${code}/m/${me}`).set(rec({go:Date.now()})).catch(()=>{})});
   const kick=t=>{FB.ref(`leagues/${code}/m/${me}`).set(rec({go:Math.round(t)})).catch(()=>{})};
   document.querySelectorAll("[data-ko]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.ko;if(v==="tomorrow"){const d=new Date();d.setDate(d.getDate()+1);d.setHours(18,0,0,0);kick(+d)}else kick(Date.now()+(+v)*60e3)}));
   $("koset")?.addEventListener("click",()=>{const [h,m]=String($("kot").value||"").split(":").map(Number);if(!Number.isFinite(h)||!Number.isFinite(m))return;const d=new Date();d.setHours(h,m,0,0);if(+d<=Date.now()+30e3)d.setDate(d.getDate()+1);kick(+d)});
@@ -6548,7 +6550,7 @@ function renderLGOne(code){
  const myRounds=()=>{const r=op?lgRec(D,today,me,op,me):null;if(!r)return "";const P=saved.lgPlay&&saved.lgPlay.code===code&&saved.lgPlay.day===today?saved.lgPlay:null,n=r.length,ok=r.filter(x=>x&&!x.fail).length;
   return `<p class="msg">Your result: <b>${ok} of ${n}</b> rounds solved.</p><div class="got">${r.map((x,i)=>{const it=P&&P.items&&P.items[i],g=it?(it.own?"♥ "+FCN[it.g==="cp"?"cp":it.g]:GNAME[it.g]):(x&&x.n)||lgCatNames(D,today,me)[i]||"Round";return `<span>${i+1}. ${esc(g)}: ${x?(x.fail?"✗ ":"✓ ")+esc(x.label||""):"–"}</span>`}).join("")}</div>`};
  let todayH="";
- if(op===undefined)todayH=`<p class="msg">${lgLate(D,me)?"You joined after today's draw. Your first match is tomorrow.":"No match for you today."}</p>`;
+ if(op===undefined)todayH=`<p class="msg">${lgLate(D,me)?"You joined after 20:00. Your first match is tomorrow.":"No match for you today."}</p>`;
  else if(op===null)todayH=`<p class="turn">Today: bye. No match for you today.</p>`;
  else{const mine=lgRec(D,today,me,op,me),R=lgResult(D,today,me,op),P=saved.lgPlay&&saved.lgPlay.code===code&&saved.lgPlay.day===today?saved.lgPlay:null;
   if(!mine)todayH=`<div class="inc"><p class="turn">Today: <b>${esc(nm(me))}</b> vs <b>${esc(nm(op))}</b></p><p class="msg">5 rounds: today's games plus one question about your club. Play any time today (until ${new Date(dayStart(lgShift(today,1))).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}). Your opponent plays on his own; when you've both played you see who won.</p><button class="go big" id="lgplay">${P&&P.r?"Continue your match":"Play now"}</button></div>`;
@@ -7267,7 +7269,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 14:12.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 17:15.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

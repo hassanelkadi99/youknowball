@@ -426,7 +426,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 19:37.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:20.</p>
 </section>
 </main>
 
@@ -1596,15 +1596,17 @@ function renderOnb(){
   if(!/^[a-z0-9]{10}$/.test(c)){m.textContent="The code has 10 letters and numbers.";return}
   if(c===lgMe()){m.textContent="That is the code of this phone. Type the code shown on your other phone.";return}
   if(!FB){m.textContent=ROOM?"Linking works on youknowball.vercel.app.":"Still connecting… try again in a few seconds.";return}
-  btn.disabled=true;m.textContent="Checking the code…";
-  const get=r=>fbTO(FB.ref(r).once("value").then(x=>x.val(),()=>undefined),8000,undefined);
+  btn.disabled=true;m.textContent=FBCONN?"Checking the code…":"Connecting to the game server…";
+  const get=r=>fbTO(FB.ref(r).once("value").then(x=>x.val(),()=>undefined),15000,undefined);
+  fbWait(15000).then(ok=>{if(!ok){btn.disabled=false;m.textContent="No connection to the game server. Check your internet. If you use an ad or tracker blocker or a VPN, turn it off for this page, or open it in Safari or Chrome. Then tap Link again.";return}
+  m.textContent="Checking the code…";
   Promise.all([get("uname/"+c),get("seen/"+c+"/d")]).then(([nmv,sv])=>{btn.disabled=false;
    if(nmv===undefined&&sv===undefined){m.textContent="Could not check the code. Try again in a moment.";return}
    const v=cleanName(nmv);if(!v&&typeof sv!=="string"){m.textContent="No player found with that code. Open the game once on the other phone, then try again.";return}
    saved.uid=c;SYNCED=false;if(v){saved.name=v;saved.dcName=v;saved.lgName=v;delete saved.nameTaken}store();seenPull();
    if(!v)nameClaim();
    if(first){render();const mm=$("lmsg")||$("pmsg");if(mm)mm.textContent=v?`Linked ✓ Welcome back, ${v}. Now pick your club.`:"Linked ✓";return}
-   $("obmy").textContent=c;$("obc").value="";if(v)$("obn").value=v;m.textContent="Linked ✓ Both phones now share one account."})});
+   $("obmy").textContent=c;$("obc").value="";if(v)$("obn").value=v;m.textContent="Linked ✓ Both phones now share one account."})})});
  if(first&&!saved.name)$("obn").focus();
 }
 function renderHome(){
@@ -2606,12 +2608,14 @@ setInterval(()=>{
 /* online outside Claude: Firebase Realtime Database. Each player writes one node of the room
    (rooms/<code>/host or /guest) and listens to the other's; the node goes away when the tab closes */
 const FBCFG={apiKey:"AIzaSyB4GfUXSYVVigFVDaYDsPyGeY5FSxXmuvM",authDomain:"hksknowball.firebaseapp.com",databaseURL:"https://hksknowball-default-rtdb.europe-west1.firebasedatabase.app",projectId:"hksknowball",storageBucket:"hksknowball.firebasestorage.app",messagingSenderId:"1067556893606",appId:"1:1067556893606:web:7ea2fb94931c0bb92bd567"};
-let FB=null,FBREF=null,FBPEER=null,FBPRES={};
+let FB=null,FBREF=null,FBPEER=null,FBPRES={},FBCONN=false;
+// resolves true as soon as the database is connected, false after ms
+const fbWait=ms=>FBCONN?Promise.resolve(true):new Promise(r=>{const t0=Date.now(),iv=setInterval(()=>{if(FBCONN||Date.now()-t0>ms){clearInterval(iv);r(FBCONN)}},250)});
 function loadFirebase(){
  const v="10.12.2",add=src=>new Promise((ok,no)=>{const el=document.createElement("script");el.src=src;el.onload=ok;el.onerror=no;document.head.appendChild(el)});
  add(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`)
   .then(()=>add(`https://www.gstatic.com/firebasejs/${v}/firebase-database-compat.js`))
-  .then(()=>{firebase.initializeApp(FBCFG);FB=firebase.database();ROOMWAIT=false;seenPull();nameClaim();if(G&&["bp","du","lc","dc","lb","lg","wl","md","ro","t7"].includes(G.tab))render()})
+  .then(()=>{firebase.initializeApp(FBCFG);FB=firebase.database();FB.ref(".info/connected").on("value",x=>{FBCONN=!!x.val()});ROOMWAIT=false;seenPull();nameClaim();if(G&&["bp","du","lc","dc","lb","lg","wl","md","ro","t7"].includes(G.tab))render()})
   .catch(()=>{ROOMWAIT=false;if(G&&["bp","du","lc","dc","ro","t7"].includes(G.tab))render()});
 }
 function fbAttach(){
@@ -7275,7 +7279,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 19:37.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:20.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

@@ -370,7 +370,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 01:04.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 01:09.</p>
 </section>
 </main>
 
@@ -2307,7 +2307,7 @@ function renderSetup(){
  }else{
   const off=!ROOM&&!FB;
   $("view").innerHTML=bpv(seg+(off?`<p class="msg">${ROOMWAIT?"Connecting…":"Online play isn't available right now. Check your internet connection and reload the page."}</p>`:
-   `<div class="sel"><label>Your name<input id="myn" value="${esc(saved.name||"")}" maxlength="16" placeholder="Your name" readonly style="opacity:.75"></label></div>
+   `<p class="msg">You play as <b>${esc(saved.name||"")}</b></p><input id="myn" type="hidden" value="${esc(saved.name||"")}">
     <button class="go big" id="bnew">Create a game</button>
     <div class="sel" style="margin-top:14px"><label>Got a code?<div class="row"><input id="jc" maxlength="4" autocapitalize="characters" placeholder="ABCD" style="text-transform:uppercase"><button class="go" id="bjoin">Join</button></div></label></div>
     <p class="msg" id="pmsg" role="status"></p>`));
@@ -5066,7 +5066,7 @@ function renderDU(full){
   const off=!ROOM&&!FB;
   $("sub").innerHTML="Play the games 1 v 1. Same puzzle for both: fewer clues wins, then the faster one.";
   $("view").innerHTML=bpv(off?`<p class="msg">${ROOMWAIT?"Connecting…":"Online play isn't available right now. Check your internet connection and reload the page."}</p>`:
-   `<div class="sel"><label>Your name<input id="myn" value="${esc(saved.name||"")}" maxlength="16" placeholder="Your name" readonly style="opacity:.75"></label></div>
+   `<p class="msg">You play as <b>${esc(saved.name||"")}</b></p><input id="myn" type="hidden" value="${esc(saved.name||"")}">
     <button class="go big" id="dnew">Create a duel</button>
     <div class="sel" style="margin-top:14px"><label>Got a code?<div class="row"><input id="jc" maxlength="4" autocapitalize="characters" placeholder="ABCD" style="text-transform:uppercase"><button class="go" id="djoin">Join</button></div></label></div>
     <p class="msg" id="pmsg" role="status"></p>`);
@@ -5309,7 +5309,7 @@ function renderLC0(full){
   const off=!ROOM&&!FB;
   $("sub").innerHTML=`Up to ${CUPMAX} players. Everyone gets the same puzzle at the same time. Points by placing every round.`;
   $("view").innerHTML=bpv(off?`<p class="msg">${ROOMWAIT?"Connecting…":"Online play isn't available right now. Check your internet connection and reload the page."}</p>`:
-   `<div class="sel"><label>Your name<input id="myn" value="${esc(saved.name||"")}" maxlength="16" placeholder="Your name" readonly style="opacity:.75"></label></div>
+   `<p class="msg">You play as <b>${esc(saved.name||"")}</b></p><input id="myn" type="hidden" value="${esc(saved.name||"")}">
     <button class="go big" id="cnew">Create a cup</button>
     <div class="sel" style="margin-top:14px"><label>Got a code?<div class="row"><input id="jc" maxlength="4" autocapitalize="characters" placeholder="ABCD" style="text-transform:uppercase"><button class="go" id="cjoin">Join</button></div></label></div>
     <p class="msg" id="pmsg" role="status"></p>`);
@@ -5731,7 +5731,7 @@ function renderDC(){
   if(!D.r&&!L.go){
    $("sub").innerHTML=`Daily Cup · ${day.slice(6)}.${day.slice(4,6)}.`;
    $("view").innerHTML=bpv(`<p class="turn">5 puzzles on Pro level, the same for everyone today. Every puzzle against the clock. One try. Up to 100 points each, so 500 is perfect.</p><p class="msg">Ties are split by total time. A new cup every day.</p>`+dcLB(day));
-   $("play").innerHTML=`<div class="sel"><label>Name for the leaderboard<input id="myn" value="${esc(saved.name||"")}" maxlength="16" placeholder="Your name" readonly style="opacity:.75"></label></div><button class="go big" id="dgo">Start</button><p class="msg" id="pmsg"></p>`;
+   $("play").innerHTML=`<p class="msg">You play as <b>${esc(saved.name||"")}</b></p><input id="myn" type="hidden" value="${esc(saved.name||"")}"><button class="go big" id="dgo">Start</button><p class="msg" id="pmsg"></p>`;
    $("dgo").addEventListener("click",()=>{const n=cleanName($("myn").value);if(!n){$("pmsg").textContent=nameMsg();$("myn").focus();return}saved.dcName=n;L.go=true;L.t0=Date.now();store();render()});
    return;
   }
@@ -6048,7 +6048,7 @@ function renderMD(){
   if(evOpen)btn+=`<button class="go big" id="mdev">Play the live duel · x2</button>`;
   btn+=next?`<button class="${evOpen?"skip":"go big"}" id="mdnx">Play duel ${next} of ${MDMAX}</button>`:`<p class="msg">You've played all ${MDMAX} duels. Watch the table until Sunday night.</p>`;
  }
- $("play").innerHTML=(ok?`<div class="sel"><label>Name in the table<input id="myn" value="${esc(saved.name||"")}" maxlength="16" placeholder="Your name" readonly style="opacity:.75"></label></div>`:"")+btn+`<p class="msg" id="pmsg"></p>`;
+ $("play").innerHTML=(ok?`<p class="msg">You play as <b>${esc(saved.name||"")}</b></p><input id="myn" type="hidden" value="${esc(saved.name||"")}">`:"")+btn+`<p class="msg" id="pmsg"></p>`;
  const go=k=>{const n=cleanName($("myn").value);if(!n){$("pmsg").textContent=nameMsg();$("myn").focus();return}saved.dcName=n;saved.md={id:W.id,k,r:0,res:[],L:null};store();render();window.scrollTo(0,0)};
  $("mdq")?.addEventListener("click",()=>mdQStart(W));
  $("mdev")?.addEventListener("click",()=>go(ev.k));
@@ -7041,7 +7041,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMO.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 01:04.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMO.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 01:09.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

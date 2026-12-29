@@ -422,10 +422,11 @@ h1 span{color:var(--card)}
 .h2n{margin:8px 0 0;font-size:12px;opacity:.75;text-align:center}
 @keyframes fxfade{from{opacity:0}to{opacity:1}}
 .h2tip{margin:6px 0 4px;font-size:13px;opacity:.85;text-align:center}.go.h2btn{display:block;width:100%;margin:8px 0 10px;font-size:15px}
+.pcode{display:block;font-size:12px;opacity:.75;margin-top:2px}.pcode b{letter-spacing:.06em;user-select:all;-webkit-user-select:all}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 18:05.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 19:37.</p>
 </section>
 </main>
 
@@ -6294,11 +6295,13 @@ const lgCatsOld=day=>{const d=lgDayNo(day);return [0,1,2,3].map(j=>LGCATS[(d*4+j
 // from 29 Dec 2026: eleven games, drawn like a roulette wheel. Every game comes once before any game comes again,
 // the order is new in every round of the wheel, so the mix of games changes from day to day. The same for everyone in the league.
 const LGCATS2=["n5","fs","mx","wa","cp","t7","sw","sn","em","tr","mf"];
-const lgWheel=c=>{let a=(c+1)*2654435761>>>0;const r=()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
- const b=[...LGCATS2];for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const lgWheel=(c,L)=>{let a=(c+1)*2654435761>>>0;const r=()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+ const b=[...(L||LGCATS2)];for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+// from 30 Dec 2026 without Top 10 (lists too long for a league round); earlier days stay as they were
+const LGCATS3=LGCATS2.filter(g=>g!=="t7");
 const lgCats=day=>{if(day<="20261228")return lgCatsOld(day);
- const n=LGCATS2.length,pos=(lgDayNo(day)-lgDayNo("20261229"))*4,out=[];
- for(let p=pos;out.length<4&&p<pos+3*n;p++){const g=lgWheel(Math.floor(p/n))[p%n];if(!out.includes(g))out.push(g)}
+ const L=day>="20261230"?LGCATS3:LGCATS2,n=L.length,pos=(lgDayNo(day)-lgDayNo(day>="20261230"?"20261230":"20261229"))*4,out=[];
+ for(let p=pos;out.length<4&&p<pos+3*n;p++){const g=lgWheel(Math.floor(p/n),L)[p%n];if(!out.includes(g))out.push(g)}
  return out};
 const FCTYPES=["fs","gl","sn","sw","cp"];
 const fcHas=(k,t)=>{const X=fcPool(k);return t==="gl"?X.gl.length>=8:t==="cp"?X.cp.length>=4:t==="sw"?X.sw.length>0:true};
@@ -6571,7 +6574,7 @@ function renderLGOne(code){
  $("view").innerHTML=bpv(todayH+`<p class="turn" style="margin-top:14px">Week ${lgFmt(w)}–${lgFmt(lgShift(w,6))}</p>${table}`+
   (prevRows.length?(()=>{const t=prevRows.filter(r=>r.pts===prevRows[0].pts&&r.f-r.a===prevRows[0].f-prevRows[0].a&&r.f===prevRows[0].f);return `<p class="msg">Last week's champion${t.length>1?"s":""}: 🏆 <b>${t.map(r=>esc(r.name)).join(" & ")}</b> (${prevRows[0].pts} pts)</p>`})():"")+
   `<details class="lgw" ${rows.length<=8?"open":""}><summary>This week's draw</summary>${week?`<p class="h2tip">👆 Tap a result to see the match round by round</p>`:""}${week||`<p class="msg">No matches yet.</p>`}</details>`+
-  (info.by===me?`<details class="lgw"><summary>Manage players</summary>${Object.keys(mem).filter(id=>id!==me&&!K[id]).map(id=>`<div class="fx"><span>${esc(nm(id))}</span><button class="go sm" data-kick="${esc(id)}">✕ Remove</button></div>`).join("")||`<p class="msg">No other players.</p>`}<p class="msg">A removed player is out of the draw from tomorrow. Today's match against him goes to whoever plays.</p></details>`:""));
+  (info.by===me?`<details class="lgw"><summary>Manage players</summary>${Object.keys(mem).filter(id=>id!==me&&!K[id]).map(id=>`<div class="fx"><span>${esc(nm(id))}<small class="pcode">Player code: <b>${esc(id)}</b></small></span><button class="go sm" data-kick="${esc(id)}">✕ Remove</button></div>`).join("")||`<p class="msg">No other players.</p>`}<p class="msg">Lost his code? Send him his player code. He enters it on his phone under Change → Link, and he has his account back.</p><p class="msg">A removed player is out of the draw from tomorrow. Today's match against him goes to whoever plays.</p></details>`:""));
  document.querySelectorAll("[data-kick]").forEach(b=>b.addEventListener("click",()=>kickOut(b.dataset.kick)));
  document.querySelectorAll("[data-h2h]").forEach(b=>b.addEventListener("click",()=>{const [d,x,y]=b.dataset.h2h.split("|");lgH2H(D,d,x,y,nm)}));
  $("play").innerHTML=`<button class="skip" id="lgback">← My leagues</button><button class="skip" id="lgshare">Share the code</button><button class="skip" id="lgleave">Leave this league</button>`;
@@ -7272,7 +7275,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 18:05.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 19:37.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

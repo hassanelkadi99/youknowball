@@ -438,7 +438,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 00:00.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 00:22.</p>
 </section>
 </main>
 
@@ -1743,7 +1743,7 @@ function fxConfetti(n){
 function xLobbyBar(){
  const t=G.tab;if(SPLASH||!$("play")||$("lex"))return;
  let host,code,name,other;
- if((t==="ro"||t==="t7")&&XNET&&XNET.g===t){host=XNET.seat===0;code=XNET.code;name=XNET.name;other=G[t].names[1]}
+ if((t==="ro"||t==="t7"||t==="c4")&&XNET&&XNET.g===t){host=XNET.seat===0;code=XNET.code;name=XNET.name;other=G[t].names[1]}
  else if(t==="bp"&&NET&&!NET.cup){host=NET.seat===0;code=NET.code;name=G.bp.myName;other=G.bp.names[1]}
  else return;
  $("play").insertAdjacentHTML("beforeend",lobbyBtns(host));
@@ -1762,7 +1762,7 @@ function render0(){
  $("ttl").innerHTML=g?`${esc(g[1])} <span>${esc(g[2])}</span>`:`YOU KNOW <span>BALL?</span><small class="hks">PROVE IT.</small>`;
  document.title=g&&!SPLASH?`${g[1]} ${g[2]} · ${BRAND}`:BRAND;
  // only keep a Firebase connection open while an online screen is showing (free plan: 100 at once)
- if(FB&&typeof FB.goOnline==="function"){try{["bp","du","lc","dc","lb","lg","wl","md","ro","t7"].includes(t)&&!SPLASH?FB.goOnline():FB.goOffline()}catch(e){}}
+ if(FB&&typeof FB.goOnline==="function"){try{["bp","du","lc","dc","lb","lg","wl","md","ro","t7","c4"].includes(t)&&!SPLASH?FB.goOnline():FB.goOffline()}catch(e){}}
  if(SPLASH){renderSplash();return}
  if(!saved.name||!FAN[saved.fav]||saved.nameTaken||G.onb){$("back").hidden=true;$("how").hidden=true;renderOnb();return}
  if(!g){renderHome();return}
@@ -3296,7 +3296,7 @@ const HOWTO={
  wa:"Five clues, from hard to easy: players I played with (club or country), an achievement, a fun fact, an easier fact and the giveaway. One more clue after every miss. The fewer clues you need, the better. Watch the clock.",
  cp:"Only the clubs, in order (loans not shown). Who is it? Beat the clock.",
  bp:"Bid how many you can name on a topic. Don't believe the last bid? Call it: after 3, 2, 1 the bidder has to prove it against the clock. Answers the game doesn't know are judged by the other player.",
- c4:"Two players, one phone. Seven clubs on top, six clubs or countries on the side. Pick a column: your token drops to the lowest free cell. Name a player who played for the club on top and fits the row of that cell (played there too, or comes from that country). Right: the cell is yours. Wrong, time up or skip: the other one's turn. A player we don't know yet costs nothing, just try another one. No player twice. Four in a row (across, down or diagonal) wins.",
+ c4:"Two players, on one phone or online. Seven clubs on top, six clubs or countries on the side. Pick a column: your token drops to the lowest free cell. Name a player who played for the club on top and fits the row of that cell (played there too, or comes from that country). Right: the cell is yours. Wrong, time up or skip: the other one's turn. A player we don't know yet costs nothing, just try another one. No player twice. Four in a row (across, down or diagonal) wins.",
  ro:"A club comes up. Name a player who played there, then the other names another club of that player, and so on. Clubs can come back, players can't. Unknown links are judged by the other player.",
  t7:"Take turns naming the list. The lower the spot, the more it's worth: No. 1 gives 1 point, No. 10 gives 10. Three misses and you're out of that list.",
  sw:"A question, then 3, 2, 1 and cards. Right if it fits, left if it doesn't. One clock for all cards; ✓ or ✗ shows after each swipe.",
@@ -5209,7 +5209,7 @@ function duPartner(p){
  if(DNET.seat===1){
   if(p&&p.st&&p.st!==DNET.last){DNET.last=p.st;duAdopt(p.st)}
   if(S.st&&S.st.stage==="tobp"){duToBP(1);return}
-  if(S.st&&(S.st.stage==="toro"||S.st.stage==="tot7")){xToGame(S.st.stage.slice(2),1);return}
+  if(S.st&&(S.st.stage==="toro"||S.st.stage==="tot7"||S.st.stage==="toc4")){xToGame(S.st.stage.slice(2),1);return}
  }else if(S.st){
   const n=p?(cleanName(p.name)||"Player 2"):S.st.names[1];
   if(p&&S.st.names[1]!==n){S.st.names[1]=n;duWrite()}
@@ -5223,7 +5223,7 @@ function duAdopt(st){
  const int=(v,lo,hi,d)=>{v=Math.floor(+v);return v>=lo&&v<=hi?v:d};
  const seq=Array.isArray(st.seq)?st.seq.slice(0,9).map(rValid):[];
  if(seq.some(x=>!x))return;
- G.du.st={stage:["lobby","play","over","tobp","toro","tot7"].includes(st.stage)?st.stage:"lobby",
+ G.du.st={stage:["lobby","play","over","tobp","toro","tot7","toc4"].includes(st.stage)?st.stage:"lobby",
   names:Array.isArray(st.names)?[cleanName(st.names[0])||"Player 1",cleanName(st.names[1])||"Player 2"]:["Player 1","Player 2"],
   game:DUGAMES.includes(st.game)||st.game==="mix"?st.game:"mix",rounds:seq.length||int(st.rounds,1,9,3),mid:String(st.mid||"").slice(0,12),seq,
   r:int(st.r,0,Math.max(0,seq.length-1),0),
@@ -5290,7 +5290,7 @@ function renderDU(full){
    S.myName=n;S.st=null;S.loc=null;duOpen(1,code,n);renderDU(true)});
   return;
  }
- if(st&&["tobp","toro","tot7"].includes(st.stage)){$("sub").innerHTML="";$("view").innerHTML=bpv(`<p class="turn">Switching to ${{tobp:"Bid &amp; Prove",toro:"Rondo",tot7:"Top 10"}[st.stage]}…</p>`);$("play").innerHTML="";return}
+ if(st&&["tobp","toro","tot7","toc4"].includes(st.stage)){$("sub").innerHTML="";$("view").innerHTML=bpv(`<p class="turn">Switching to ${{tobp:"Bid &amp; Prove",toro:"Rondo",tot7:"Top 10",toc4:"Connect 4"}[st.stage]}…</p>`);$("play").innerHTML="";return}
  if(!st||st.stage==="lobby"){
   if(S.league&&me===0){
    $("sub").innerHTML="League match";
@@ -5301,7 +5301,7 @@ function renderDU(full){
   if(me===0){
    $("sub").innerHTML="Online duel. Send your friend this code:";
    $("view").innerHTML=bpv(`<div class="code">${esc(DNET.code.toUpperCase())}</div><p class="turn">${DNET.partner?"✅ "+esc(st.names[1])+" has joined.":"Waiting for your friend to join…"}</p>
-    <div class="sel"><label>Game<select id="dg"><option value="mix">Mix of all games</option>${DUGAMES.map(g=>`<option value="${g}" ${S.game===g?"selected":""}>${DUNAME[g]}</option>`).join("")}<option value="bp">Bid &amp; Prove</option><option value="ro">Rondo</option><option value="t7">Top 10</option></select></label>
+    <div class="sel"><label>Game<select id="dg"><option value="mix">Mix of all games</option>${DUGAMES.map(g=>`<option value="${g}" ${S.game===g?"selected":""}>${DUNAME[g]}</option>`).join("")}<option value="bp">Bid &amp; Prove</option><option value="ro">Rondo</option><option value="t7">Top 10</option><option value="c4">Connect 4</option></select></label>
     <label>Rounds<select id="dr">${[3,5,7].map(n=>`<option value="${n}" ${S.rounds===n?"selected":""}>${n} rounds</option>`).join("")}</select></label><label>Level<select id="dl"><option value="2" selected>Pro</option></select></label></div>`);
    if(S.game==="mix")$("dg").value="mix";else if(["bp","ro","t7"].includes(S.game))$("dg").value=S.game;
    $("play").innerHTML=`<button class="go big" id="dstart" ${DNET.partner?"":"disabled"}>Start duel</button><button class="skip" id="dleave">Leave lobby</button>`;
@@ -5310,7 +5310,7 @@ function renderDU(full){
    $("dg").addEventListener("change",e=>{$("dr").closest("label").hidden=$("dl").closest("label").hidden=oneOff(e.target.value)});
    $("dstart").addEventListener("click",()=>{
     if($("dg").value==="bp"){st.stage="tobp";duWrite();$("dstart").disabled=true;setTimeout(()=>{if(DNET)duToBP(0)},1500);return}
-    if($("dg").value==="ro"||$("dg").value==="t7"){const g=$("dg").value;st.stage="to"+g;duWrite();$("dstart").disabled=true;setTimeout(()=>{if(DNET)xToGame(g,0)},1500);return}
+    if($("dg").value==="ro"||$("dg").value==="t7"||$("dg").value==="c4"){const g=$("dg").value;st.stage="to"+g;duWrite();$("dstart").disabled=true;setTimeout(()=>{if(DNET)xToGame(g,0)},1500);return}
     S.game=$("dg").value;S.rounds=+$("dr").value;S.lv=+$("dl").value;
     Object.assign(st,{stage:"play",game:S.game,rounds:S.rounds,mid:rid(6),seq:buildFresh([DNET&&DNET.partner&&DNET.partner.prog],()=>duBuild(S.game,S.rounds,S.lv)),r:0,res:[],score:[0,0],hp:null});duLocal();duWrite();renderDU(true)});
   }else{
@@ -6893,16 +6893,17 @@ function xClose(){
  else if(ROOM)ROOM.presence({g:null,code:null,seat:null,sid:null,name:null,st:null,acts:null}).catch(()=>{});
  XNET=null;
 }
-function xLeave(g){xClose();G[g]=g==="ro"?freshRO():freshT7();render()}
+const xFresh=g=>g==="ro"?freshRO():g==="c4"?freshC4():freshT7();
+function xLeave(g){xClose();G[g]=xFresh(g);render()}
 function xPartner(p){
  if(!XNET)return;
  const g=XNET.g,had=!!XNET.partner;XNET.partner=p;
  if(XNET.seat===0){
   const S=G[g];
   if(p){const n=cleanName(p.name)||"Player 2";if(S.names[1]!==n){S.names[1]=n;xWrite()}}
-  if(p&&Array.isArray(p.acts))p.acts.forEach(a=>{if(a&&Number.isInteger(a.n)&&a.n>XNET.last){XNET.last=a.n;(g==="ro"?roApply:t7Apply)(a,1)}});
+  if(p&&Array.isArray(p.acts))p.acts.forEach(a=>{if(a&&Number.isInteger(a.n)&&a.n>XNET.last){XNET.last=a.n;(g==="ro"?roApply:g==="c4"?c4Apply:t7Apply)(a,1)}});
   xWrite();
- }else if(p&&p.st&&p.raw!==XNET.stStr){XNET.stStr=p.raw;(g==="ro"?roAdopt:t7Adopt)(p.st)}
+ }else if(p&&p.st&&p.raw!==XNET.stStr){XNET.stStr=p.raw;(g==="ro"?roAdopt:g==="c4"?c4Adopt:t7Adopt)(p.st)}
  if(G.tab===g)render();
  else if(!had&&p&&G.tab===g)render();
 }
@@ -6914,7 +6915,7 @@ function t7Do(o){if(xGuest("t7")){xSend(o);return}t7Apply(o,xme("t7"));if(XNET)x
 function xToGame(g,seat){
  const code=DNET.code,n=DNET.name,other=seat===0?(DNET.partner&&cleanName(DNET.partner.name)):(G.du.st&&G.du.st.names[0]);
  duClose();G.du=freshDU();G.du.myName=n;
- G[g]=g==="ro"?freshRO():freshT7();
+ G[g]=xFresh(g);
  const S=G[g];S.names=seat===0?[n,other||"Player 2"]:[other||"Player 1",n];
  G.tab=g;xOpen(g,seat,code,n);render();window.scrollTo(0,0);
 }
@@ -7052,76 +7053,106 @@ function c4Make(){
   if(mn>=2)return {cols:c,rows:r}}
  return null;
 }
-const freshC4=()=>({stage:"setup",names:[cleanName(saved.name)||"Player 1","Player 2"],secs:30,cols:[],rows:[],B:[],turn:0,first:0,used:[],col:-1,end:0,msg:"",win:null,line:[],score:[0,0],pick:null});
-const c4Low=(S,c)=>{for(let r=5;r>=0;r--)if(!S.B[r][c])return r;return -1};
+const freshC4=()=>({stage:"setup",names:[cleanName(saved.name)||"Player 1","Player 2"],secs:30,cols:[],rows:[],B:[],turn:0,first:0,used:[],col:-1,end:0,msg:"",em:null,win:null,line:[],score:[0,0],pick:null,rn:0,last:null});
+const c4Low=(S,c)=>{for(let r=5;r>=0;r--)if(!S.B[r]||!S.B[r][c])return r;return -1};
 function c4Line(S,r,c){const p=S.B[r][c].p;for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){let L=[[r,c]];
  for(const s of [1,-1]){let y=r+dr*s,x=c+dc*s;while(y>=0&&y<6&&x>=0&&x<7&&S.B[y][x]&&S.B[y][x].p===p){L.push([y,x]);y+=dr*s;x+=dc*s}}
  if(L.length>=4)return L}return null}
-function c4Next(S,msg){S.turn=1-S.turn;S.col=-1;S.end=Date.now()+S.secs*1000;S.msg=msg||""}
+function c4Next(S,msg){S.turn=1-S.turn;S.col=-1;S.end=Date.now()+S.secs*1000;S.msg=msg||"";S.em=null}
 function c4Answer(S,raw){
  const X=c4Idx(),r=c4Low(S,S.col);if(r<0)return "This column is full.";
  const a=S.cols[S.col],b=S.rows[r],cand=[...X.I.pl.entries()].filter(([k,p])=>matches(raw,p.n,null,false,true));
  if(!cand.length)return "We don't know that player. Try another one.";
  const hit=cand.find(([k])=>X.S.get(a).has(k)&&X.S.get(b).has(k));
  if(hit){if(S.used.includes(hit[0]))return `${hit[1].n} is already on the board. Try another one.`;
-  S.B[r][S.col]={p:S.turn,n:hit[1].n};S.used.push(hit[0]);S.last=[r,S.col];S.anim=1;const L=c4Line(S,r,S.col);
-  if(L){S.win=S.turn;S.line=L;S.score[S.turn]++;S.stage="end";S.msg="";return ""}
-  if(S.B[0].every(x=>x)){S.win=-1;S.stage="end";S.msg="";return ""}
+  S.B[r][S.col]={p:S.turn,n:hit[1].n};S.used.push(hit[0]);S.last=[r,S.col];const L=c4Line(S,r,S.col);
+  if(L){S.win=S.turn;S.line=L;S.score[S.turn]++;S.stage="end";S.msg="";S.em=null;S.col=-1;return ""}
+  if(S.B[0].every(x=>x)){S.win=-1;S.stage="end";S.msg="";S.em=null;S.col=-1;return ""}
   c4Next(S,`✓ ${hit[1].n}`);return ""}
  // a player whose career and country we know fully is simply wrong; for the others we can't be sure, so no penalty
  const sure=k=>[a,b].every(cat=>cat[0]==="c"?X.full.has(k):X.nat.has(k));
  if(cand.every(([k])=>sure(k))){c4Next(S,`✗ ${cand[0][1].n} doesn't fit ${c4Lab(a)} + ${c4Lab(b)}.`);return ""}
  return `We can't confirm ${cand[0][1].n} for ${c4Lab(a)} + ${c4Lab(b)}. Try another one.`;
 }
-function c4Answers(S,r,c){const X=c4Idx(),A=X.S.get(S.cols[c]),B=X.S.get(S.rows[r]),out=[];for(const k of A)if(B.has(k))out.push(X.I.pl.get(k).n);return out}
+function c4Answers(S,r,c){const X=c4Idx(),A=X.S.get(S.cols[c]),B=X.S.get(S.rows[r]),out=[];if(!A||!B)return out;for(const k of A)if(B.has(k))out.push(X.I.pl.get(k).n);return out}
+function c4New(S){const g=c4Make();if(!g)return false;Object.assign(S,g,{B:Array.from({length:6},()=>Array(7).fill(null)),used:[],turn:S.first,col:-1,win:null,line:[],msg:"",em:null,pick:null,fx:0,last:null,stage:"play",rn:(S.rn||0)+1});S.end=Date.now()+S.secs*1000+3500;return true}
+// one move, made on this phone or sent by the guest; the host's phone (or the single phone) decides
+function c4Apply(o,seat){
+ const S=G.c4||(G.c4=freshC4()),mine=seat===null||seat===S.turn;if(!o)return;
+ if(o.a==="start"){if(seat===1)return;if(Array.isArray(o.names))S.names=[cleanName(o.names[0])||"Player 1",cleanName(o.names[1])||"Player 2"];S.secs=[20,30,45].includes(+o.secs)?+o.secs:30;c4New(S);return}
+ if(o.a==="again"){if(seat===1||S.stage!=="end")return;S.first=1-S.first;c4New(S);return}
+ if(o.a==="setup"){if(seat===1)return;S.stage="setup";return}
+ if(S.stage!=="play"||!mine)return;
+ if(o.a==="col"){const c=intIn(o.c,0,6,-1);if(c>=0&&c4Low(S,c)>=0){S.col=c;S.em=null}return}
+ if(o.a==="ans"){if(S.col<0)return;const e=c4Answer(S,cleanTxt(o.v,40));S.em=e?{s:S.turn,t:e,n:((S.em&&S.em.n)||0)+1}:null;return}
+ if(o.a==="skip"){c4Next(S,`${S.names[S.turn]} skipped.`);return}
+ if(o.a==="time"){if(Date.now()>=S.end-400)c4Next(S,`⏱ Time's up for ${S.names[S.turn]}.`);return}
+}
+function c4Do(o){if(xGuest("c4")){xSend(o);return}c4Apply(o,xme("c4"));if(XNET)xWrite();render()}
+function c4Adopt(st){
+ if(!st||st.g!=="c4")return;
+ const S=G.c4||(G.c4=freshC4()),X=c4Idx(),cat=k=>typeof k==="string"&&X.S.has(k),cnt=B=>B.flat().filter(Boolean).length,before=Array.isArray(S.B)&&S.B.length===6?cnt(S.B):0;
+ S.stage=["setup","play","end"].includes(st.stage)?st.stage:"setup";
+ S.names=Array.isArray(st.names)?[cleanName(st.names[0])||"Player 1",cleanName(st.names[1])||"Player 2"]:S.names;
+ S.secs=[20,30,45].includes(+st.secs)?+st.secs:30;
+ S.cols=Array.isArray(st.cols)&&st.cols.length===7&&st.cols.every(cat)?st.cols:[];S.rows=Array.isArray(st.rows)&&st.rows.length===6&&st.rows.every(cat)?st.rows:[];
+ S.B=Array.from({length:6},(_,r)=>Array.from({length:7},(_,c)=>{const v=st.B&&st.B[r]&&st.B[r][c];return v&&(v.p===0||v.p===1)?{p:v.p,n:cleanTxt(v.n,40)}:null}));
+ S.turn=st.turn===1?1:0;S.first=st.first===1?1:0;S.col=intIn(st.col,-1,6,-1);S.used=Array.isArray(st.used)?st.used.slice(0,60).map(x=>cleanTxt(x,60)):[];
+ S.win=[0,1,-1].includes(st.win)?st.win:null;S.line=Array.isArray(st.line)?st.line.slice(0,8).filter(x=>Array.isArray(x)).map(x=>[intIn(x[0],0,5,0),intIn(x[1],0,6,0)]):[];
+ S.score=Array.isArray(st.score)?[intIn(st.score[0],0,999,0),intIn(st.score[1],0,999,0)]:[0,0];
+ S.msg=cleanTxt(st.msg,120);S.em=st.em&&typeof st.em==="object"?{s:st.em.s===1?1:0,t:cleanTxt(st.em.t,160),n:intIn(st.em.n,0,1e6,0)}:null;
+ S.rn=intIn(st.rn,0,1e6,0);S.last=Array.isArray(st.last)?[intIn(st.last[0],0,5,0),intIn(st.last[1],0,6,0)]:null;
+ S.end=Date.now()+intIn(st.rem,0,6e5,0);if(cnt(S.B)>before)S.anim=1;
+}
 function renderC4(){
  if(!G.c4)G.c4=freshC4();
- const S=G.c4;clearInterval(window.__c4iv);
+ const S=G.c4,me=xme("c4"),mine=i=>me===null||me===i,you=i=>me===i?" (you)":"";clearInterval(window.__c4iv);
  $("meta").innerHTML=`<b>${S.score[0]}–${S.score[1]}</b>Score`;
- if(S.stage==="setup"){
+ const lost=XNET&&XNET.g==="c4"&&!XNET.partner?`<p class="msg warn">${me===0?"Your friend isn't connected.":"The host isn't connected."}</p>`:"";
+ const leave=XNET&&XNET.g==="c4"?`<button class="skip" id="xleave">Leave online game</button>`:"",bindLeave=()=>$("xleave")?.addEventListener("click",()=>xLeave("c4"));
+ if(S.stage==="setup"||!S.cols.length){
   $("sub").innerHTML="Pick a column: your token drops to the lowest free cell. Name a player who fits the club on top and the row of that cell. Four in a row wins.";
-  $("view").innerHTML=bpv(`<div class="sel"><label>Player 1<input id="n0" maxlength="16" value="${esc(S.names[0])}"></label><label>Player 2<input id="n1" maxlength="16" value="${esc(S.names[1])}"></label>
+  if(me===1){$("view").innerHTML=bpv(onlineBar("c4")+lost+`<p class="turn">Waiting for ${esc(S.names[0])} to start…</p>`);$("play").innerHTML=leave;bindLeave();return}
+  $("view").innerHTML=bpv(onlineBar("c4")+lost+`<div class="sel">${me===null?`<label>Player 1<input id="n0" maxlength="16" value="${esc(S.names[0])}"></label><label>Player 2<input id="n1" maxlength="16" value="${esc(S.names[1])}"></label>`:""}
    <label>Time per turn<select id="c4s">${[20,30,45].map(n=>`<option value="${n}" ${S.secs===n?"selected":""}>${n} seconds</option>`).join("")}</select></label></div>`);
-  $("play").innerHTML=`<button class="go big" id="c4go">Start</button>`;
-  $("c4go").addEventListener("click",()=>{const g=c4Make();if(!g){$("sub").textContent="Could not build a board. Try again.";return}
-   S.names=[cleanName($("n0").value)||"Player 1",cleanName($("n1").value)||"Player 2"];S.secs=+$("c4s").value;
-   Object.assign(S,g,{B:Array.from({length:6},()=>Array(7).fill(null)),used:[],turn:S.first,col:-1,win:null,line:[],msg:"",pick:null,stage:"play"});
-   S.end=Date.now()+S.secs*1000+3500;fxCountdown("Connect 4",{t:"CONNECT 4",a:S.names[0],b:S.names[1],s:S.secs+" s per turn · four in a row wins"});render()});
-  return;
+  $("play").innerHTML=`<button class="go big" id="c4go" ${me===0&&!XNET.partner?"disabled":""}>Start</button>`+offerOnline("c4")+leave;
+  $("c4go").addEventListener("click",()=>c4Do({a:"start",secs:+$("c4s").value,names:me===null?[$("n0").value,$("n1").value]:null}));
+  bindOffer("c4");bindLeave();return;
  }
- const on=(r,c)=>S.line.some(([y,x])=>y===r&&x===c),tr=S.stage==="play"?S.col>=0?c4Low(S,S.col):-1:-1;
- let g=`<div></div>`;S.cols.forEach((k,i)=>g+=`<button class="c4h${i===S.col?" sel":""}${c4Lab(k).length>7?" lg":""}" data-c="${i}" ${S.stage!=="play"||c4Low(S,i)<0?"disabled":""}>${esc(c4Lab(k))}</button>`);
+ if(S.stage==="play"&&S.rn&&G.c4Seen!==S.rn){G.c4Seen=S.rn;if(!S.B.flat().some(Boolean))fxCountdown("Connect 4",{t:"CONNECT 4",a:S.names[0],b:S.names[1],s:S.secs+" s per turn · four in a row wins"})}
+ const on=(r,c)=>S.line.some(([y,x])=>y===r&&x===c),play=S.stage==="play",tr=play&&S.col>=0?c4Low(S,S.col):-1,myTurn=play&&mine(S.turn);
+ let g=`<div></div>`;S.cols.forEach((k,i)=>g+=`<button class="c4h${i===S.col?" sel":""}${c4Lab(k).length>7?" lg":""}" data-c="${i}" ${!myTurn||c4Low(S,i)<0?"disabled":""}>${esc(c4Lab(k))}</button>`);
  S.rows.forEach((k,r)=>{g+=`<div class="c4r">${esc(c4Lab(k))}</div>`;S.cols.forEach((_,c)=>{const v=S.B[r][c];
   g+=`<div class="c4c${v?" p"+v.p:""}${r===tr&&c===S.col?" t":""}${on(r,c)?" w":""}${S.anim&&S.last&&S.last[0]===r&&S.last[1]===c?" nw":""}${S.pick&&S.pick[0]===r&&S.pick[1]===c?" pk":""}" data-r="${r}" data-k="${c}" ${v?`title="${esc(v.n)}"`:""}>${v?esc(v.n.split(" ").slice(-1)[0].slice(0,5)):""}</div>`})});
  S.anim=0;
- const head=`<div class="c4top"><span class="c4p0${S.turn===0&&S.stage==="play"?" on":""}"><i></i>${esc(S.names[0])}</span><span class="c4p1${S.turn===1&&S.stage==="play"?" on":""}">${esc(S.names[1])}<i></i></span></div>`;
- if(S.stage==="play"){
-  const r=S.col>=0?c4Low(S,S.col):-1;
-  $("sub").innerHTML=`<b>${esc(S.names[S.turn])}</b>'s turn`;
-  $("view").innerHTML=bpv(head+`<div class="c4g">${g}</div><div class="c4box"><p class="turn" id="c4ask">${S.col<0?`<b>${esc(S.names[S.turn])}</b>, pick a column.`:`Name a player: <b>${esc(c4Lab(S.cols[S.col]))}</b> + <b>${esc(c4Lab(S.rows[r]))}</b>`}</p>
-   <div class="c4in"><input id="c4a" placeholder="Type a player" autocomplete="off" ${S.col<0?"disabled":""}><button class="go" id="c4ok" ${S.col<0?"disabled":""}>Drop</button></div>
-   <p class="msg" id="c4m" role="status">${esc(S.msg)}</p><p class="rot" id="c4t"></p></div>`);
-  $("play").innerHTML=`<button class="skip" id="c4sk">Skip my turn</button><button class="skip" id="c4new">New game</button>`;
-  document.querySelectorAll(".c4h").forEach(b=>b.addEventListener("click",()=>{S.col=+b.dataset.c;S.msg="";render();setTimeout(()=>$("c4a")?.focus(),0)}));
-  const go=()=>{const v=$("c4a").value.trim();if(!v){$("c4m").textContent="Type a player first.";return}const e=c4Answer(S,v);if(e){$("c4m").textContent=e;$("c4a").select();return}render()};
+ const head=onlineBar("c4")+lost+`<div class="c4top"><span class="c4p0${S.turn===0&&play?" on":""}"><i></i>${esc(S.names[0]+you(0))}</span><span class="c4p1${S.turn===1&&play?" on":""}">${esc(S.names[1]+you(1))}<i></i></span></div>`;
+ if(play){
+  const r=tr,who=esc(S.names[S.turn]),em=S.em&&mine(S.em.s)?S.em.t:"";
+  $("sub").innerHTML=myTurn?(me===null?`<b>${who}</b>'s turn`:"<b>Your turn</b>"):`Waiting for <b>${who}</b>…`;
+  $("view").innerHTML=bpv(head+`<div class="c4g">${g}</div><div class="c4box"><p class="turn" id="c4ask">${!myTurn?`<b>${who}</b> is on it${S.col>=0?`: <b>${esc(c4Lab(S.cols[S.col]))}</b> + <b>${esc(c4Lab(S.rows[r]))}</b>`:"…"}`:S.col<0?`<b>${me===null?who:"You"}</b>, pick a column.`:`Name a player: <b>${esc(c4Lab(S.cols[S.col]))}</b> + <b>${esc(c4Lab(S.rows[r]))}</b>`}</p>
+   ${myTurn?`<div class="c4in"><input id="c4a" placeholder="Type a player" autocomplete="off" ${S.col<0?"disabled":""}><button class="go" id="c4ok" ${S.col<0?"disabled":""}>Drop</button></div>`:""}
+   <p class="msg" id="c4m" role="status">${esc(em||S.msg)}</p><p class="rot" id="c4t"></p></div>`);
+  $("play").innerHTML=(myTurn?`<button class="skip" id="c4sk">Skip my turn</button>`:"")+(me!==1?`<button class="skip" id="c4new">New game</button>`:"")+leave;
+  if(em&&G.c4v&&$("c4a"))$("c4a").value=G.c4v;
+  document.querySelectorAll(".c4h").forEach(b=>b.addEventListener("click",()=>{c4Do({a:"col",c:+b.dataset.c});setTimeout(()=>$("c4a")?.focus(),0)}));
+  const go=()=>{const v=$("c4a").value.trim();if(!v){$("c4m").textContent="Type a player first.";return}G.c4v=v;c4Do({a:"ans",v})};
   $("c4ok")?.addEventListener("click",go);$("c4a")?.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
-  $("c4sk").addEventListener("click",()=>{c4Next(S,`${S.names[S.turn]} skipped.`);render()});
-  $("c4new").addEventListener("click",()=>{if(!confirm("End this game and start a new one?"))return;S.stage="setup";render()});
+  $("c4sk")?.addEventListener("click",()=>c4Do({a:"skip"}));
+  $("c4new")?.addEventListener("click",()=>{if(!confirm("End this game and start a new one?"))return;c4Do({a:"setup"})});bindLeave();
   const tick=()=>{if(G.tab!=="c4"||S.stage!=="play"){clearInterval(window.__c4iv);return}const left=Math.ceil((S.end-Date.now())/1000),el=$("c4t");
-   if(left<=0){c4Next(S,`⏱ Time's up for ${S.names[S.turn]}.`);render();return}if(el){el.textContent=left>S.secs?"":left+" s";el.classList.toggle("low",left<=5)}};
+   if(left<=0&&!xGuest("c4")){clearInterval(window.__c4iv);c4Apply({a:"time"},S.turn);if(XNET)xWrite();render();return}
+   if(el){el.textContent=left>S.secs?"":Math.max(0,left)+" s";el.classList.toggle("low",left<=5)}};
   tick();window.__c4iv=setInterval(tick,250);return;
  }
- // end
- const res=S.win===-1?"Board full: draw":`${S.names[S.win]} wins!`;
- $("sub").innerHTML="";S.col=-1;
+ const res=S.win===-1?"Board full: draw":`${S.names[S.win]}${you(S.win)} wins!`;
+ $("sub").innerHTML="";
  const pk=S.pick?c4Answers(S,S.pick[0],S.pick[1]):null;
  $("view").innerHTML=bpv(head+`<p class="turn c4res">${S.win===-1?"🤝":"🏆"} <b>${esc(res)}</b></p><div class="c4g">${g}</div>
   <p class="msg">${pk?`<b>${esc(c4Lab(S.cols[S.pick[1]]))} + ${esc(c4Lab(S.rows[S.pick[0]]))}:</b> ${esc(pk.slice(0,12).join(", "))}${pk.length>12?" …":""}`:"Tap any cell to see players who fit it."}</p>`);
- $("play").innerHTML=`<button class="go big" id="c4again">New board</button><button class="skip" id="c4set">Change players</button>`;
- if(S.win!==-1&&!S.fx){S.fx=1;try{fxConfetti()}catch(e){}}
+ $("play").innerHTML=(me===1?`<p class="turn">Waiting for ${esc(S.names[0])} to start the next board…</p>`:`<button class="go big" id="c4again">New board</button><button class="skip" id="c4set">Change settings</button>`)+leave;
+ if(S.win!==-1&&G.c4Fx!==S.rn){G.c4Fx=S.rn;if(me===null||me===S.win){try{fxConfetti()}catch(e){}}}
  document.querySelectorAll(".c4c").forEach(c=>c.addEventListener("click",()=>{S.pick=[+c.dataset.r,+c.dataset.k];render()}));
- $("c4again").addEventListener("click",()=>{const g2=c4Make();if(!g2)return;S.first=1-S.first;Object.assign(S,g2,{B:Array.from({length:6},()=>Array(7).fill(null)),used:[],turn:S.first,col:-1,win:null,line:[],msg:"",pick:null,fx:0,stage:"play"});S.end=Date.now()+S.secs*1000;render()});
- $("c4set").addEventListener("click",()=>{S.stage="setup";render()});
+ $("c4again")?.addEventListener("click",()=>c4Do({a:"again"}));$("c4set")?.addEventListener("click",()=>c4Do({a:"setup"}));bindLeave();
 }
 function renderRO(){
  if(!G.ro)G.ro=freshRO();
@@ -7402,7 +7433,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 00:00.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 00:22.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

@@ -426,7 +426,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:20.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:29.</p>
 </section>
 </main>
 
@@ -6375,13 +6375,14 @@ function lgFixtures(code,D,day){
  const out=lgFix0(code,D,day);
  if((day!==LGEXC.day&&day<"20261229")||!lgGo(D))return out;
  const base=lgMembers(D,day),K=lgKick(D),mem=D.m||{},until=day===LGEXC.day?LGEXC.until:lgJoinBy(day);
- const extra=Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)&&!base.includes(id)&&!K[id]&&(+(mem[id]&&mem[id].t)||0)>0&&(+mem[id].t)<=until).sort((a,b)=>(+mem[a].t)-(+mem[b].t)||(a<b?-1:1));
+ const d0=dayStart(day),d1=d0+864e5,Kin=id=>K[id]&&K[id]>=d0&&K[id]<d1;
+ const extra=Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)&&!base.includes(id)&&!(K[id]&&K[id]<=d0)&&(+(mem[id]&&mem[id].t)||0)>0&&(+mem[id].t)<=until).sort((a,b)=>(+mem[a].t)-(+mem[b].t)||(a<b?-1:1));
  if(!extra.length)return out;
  let keep=out,pool=extra;
- if(base.length===1)pool=K[base[0]]?[...extra]:[base[0],...extra];
- else{const bye=out.find(f=>f[0]===null||f[1]===null);if(bye){keep=out.filter(f=>f!==bye);const bp=bye[0]||bye[1];pool=K[bp]?[...extra]:[bp,...extra]}}
+ if(base.length===1)pool=Kin(base[0])?[...extra]:[base[0],...extra];
+ else{const bye=out.find(f=>f[0]===null||f[1]===null);if(bye){keep=out.filter(f=>f!==bye);const bp=bye[0]||bye[1];pool=Kin(bp)?[...extra]:[bp,...extra]}}
  // a normal pair with a removed player that nobody has played yet: his opponent gets a newcomer instead (added last, so earlier pairs stay)
- keep.filter(f=>f[0]&&f[1]&&(K[f[0]]||K[f[1]])&&!lgRec(D,day,f[0],f[1],f[0])&&!lgRec(D,day,f[0],f[1],f[1])).forEach(f=>{keep=keep.filter(x=>x!==f);pool.push(K[f[0]]?f[1]:f[0])});
+ keep.filter(f=>f[0]&&f[1]&&(Kin(f[0])||Kin(f[1]))&&!lgRec(D,day,f[0],f[1],f[0])&&!lgRec(D,day,f[0],f[1],f[1])).forEach(f=>{keep=keep.filter(x=>x!==f);pool.push(Kin(f[0])?f[1]:f[0])});
  const add=[];for(let i=0;i<pool.length;i+=2)add.push([pool[i],pool[i+1]===undefined?null:pool[i+1]]);
  return keep.concat(add);
 }
@@ -7279,7 +7280,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:20.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:29.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

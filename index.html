@@ -426,7 +426,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:29.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:36.</p>
 </section>
 </main>
 
@@ -6350,7 +6350,7 @@ const dayStart=day=>Date.UTC(+day.slice(0,4),+day.slice(4,6)-1,+day.slice(6));
 // the creator can also set a start time; until then everyone who joins is in the first draw
 const lgGoAt=D=>{const mem=D.m||{};let g=0;for(const id in mem){const v=+(mem[id]&&mem[id].go)||0;if(v&&(!g||v<g))g=v}return g};
 // players the creator removed: kept as "id:time,id:time" in the creator's own entry
-const lgKick=D=>{const o={},by=D&&D.info&&D.info.by,m=by&&D.m&&D.m[by];String(m&&m.kick||"").split(",").forEach(x=>{const [id,t]=x.split(":");if(/^[a-z0-9]{10}$/.test(id||"")&&id!==by)o[id]=+t||1});return o};
+const lgKick=D=>{const o={},by=D&&D.info&&D.info.by,m=by&&D.m&&D.m[by];String(m&&m.kick||"").split(",").forEach(x=>{const [id,t]=x.split(":");if(/^[a-z0-9]{10}$/.test(id||"")&&id!==by)o[id]=+t||1});Object.keys(D&&D.m||{}).forEach(id=>{const l=+(D.m[id]&&D.m[id].left)||0;if(l>0&&/^[a-z0-9]{10}$/.test(id)&&!(o[id]&&o[id]<=l))o[id]=l});return o};
 const lgGo=D=>{const g=lgGoAt(D),K=lgKick(D);return g&&g<=Date.now()&&Object.keys(D.m||{}).filter(id=>!(K[id]&&K[id]<=g)&&(+(D.m[id]&&D.m[id].t)||0)<=g).length>=2?g:0};
 const hhmm=t=>new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
 const lgLeft=t=>{const s=Math.max(0,Math.round((t-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`:`${m}:${String(x).padStart(2,"0")}`};
@@ -6436,7 +6436,7 @@ function lgJoin(c,ln){
 }
 function lgPlayKey(code,day){return code+":"+day}
 function renderLG(){
- const me0=lgMe();lgCodes().forEach(c=>{const D=LGALL[c];if(D&&D.info&&lgKick(D)[me0]){lgUnlisten(c);saved.lgCodes=lgCodes().filter(x=>x!==c);store();G.lgMsg=`You were removed from "${D.info.name||"League"}" by its creator.`}});
+ const me0=lgMe();lgCodes().forEach(c=>{const D=LGALL[c];if(D&&D.info&&lgKick(D)[me0]){lgUnlisten(c);saved.lgCodes=lgCodes().filter(x=>x!==c);store();G.lgMsg=D.m&&D.m[me0]&&D.m[me0].left?`You left "${D.info.name||"League"}".`:`You were removed from "${D.info.name||"League"}" by its creator.`}});
  renderLG0();
  if(G.lgMsg&&!G.lgv&&$("view")){const p=document.createElement("p");p.className="msg warn";p.textContent=G.lgMsg;$("view").prepend(p);G.lgMsg=""}
 }
@@ -6486,6 +6486,7 @@ function renderLG0(){
    if(Object.keys(D.m||{}).length>=LGMAX){$("pmsg").textContent=`This league is full (${LGMAX} players).`;return}
    // two players with the same name in one league can't be told apart in the table: the second one picks another name
    const myN=norm(cleanName(saved.name)||"Player"),kk=lgKick(D),me=lgMe();
+   if(kk[me]){$("pmsg").textContent=D.m&&D.m[me]&&D.m[me].left?"You left this league, so you can't join it again.":"The creator removed you from this league.";return}
    if(Object.entries(D.m||{}).some(([id,m])=>id!==me&&!kk[id]&&m&&norm(String(m.name||""))===myN)){$("pmsg").textContent=`Someone in this league is already called "${cleanName(saved.name)||"Player"}". Tap "Change" next to your name on the home page, pick another name and join again.`;return}
    lgJoin(c)}).catch(()=>{$("pmsg").textContent="Couldn't reach the league. Try again."})});
 }
@@ -6517,7 +6518,7 @@ function renderLGOne(code){
  if(!D){$("sub").innerHTML="Online League";$("view").innerHTML=bpv(`<p class="msg">Loading the league…</p>`);$("play").innerHTML=`<button class="skip" id="lgback">← My leagues</button>`;$("lgback").addEventListener("click",()=>{G.lgv=null;render()});return}
  const info=D.info||{},mem=D.m||{},nm=id=>id?cleanName(mem[id]&&mem[id].name)||"Player":"Bye";
  const K=lgKick(D);
- if(K[me]){lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;G.lgMsg=`You were removed from "${info.name||"League"}" by its creator.`;render();return}
+ if(K[me]){lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;G.lgMsg=mem[me]&&mem[me].left?`You left "${info.name||"League"}".`:`You were removed from "${info.name||"League"}" by its creator.`;render();return}
  const go=lgGo(D),goAt=lgGoAt(D),mine0=mem[me]||null,rec=x=>Object.assign({name:cleanName(saved.name)||"Player",t:mine0&&+mine0.t||Date.now(),fav:saved.fav||""},go||mine0&&mine0.go?{go:+(mine0&&mine0.go)||go}:{},mine0&&mine0.kick?{kick:String(mine0.kick)}:{},x||{});
  const kickOut=id=>{if(info.by!==me||id===me||!mem[id])return;if(!confirm(`Remove ${nm(id)} from the league?`))return;const k={...K,[id]:Date.now()};FB.ref(`leagues/${code}/m/${me}`).set(rec({kick:Object.keys(k).map(x=>x+":"+k[x]).join(",").slice(0,2000)})).catch(()=>{});if(!go)FB.ref(`leagues/${code}/m/${id}`).remove().catch(()=>{})};
  // keep my entry up to date; once started, every member keeps the start time too (so it stays if the creator leaves)
@@ -6547,7 +6548,7 @@ function renderLGOne(code){
   $("koset")?.addEventListener("click",()=>{const [h,m]=String($("kot").value||"").split(":").map(Number);if(!Number.isFinite(h)||!Number.isFinite(m))return;const d=new Date();d.setHours(h,m,0,0);if(+d<=Date.now()+30e3)d.setDate(d.getDate()+1);kick(+d)});
   document.querySelectorAll("[data-kick]").forEach(b=>b.addEventListener("click",()=>kickOut(b.dataset.kick)));
   $("lgback").addEventListener("click",()=>{G.lgv=null;render();window.scrollTo(0,0)});
-  $("lgleave").addEventListener("click",()=>{if(!confirm("Leave this league?"))return;FB.ref(`leagues/${code}/m/${me}`).remove().catch(()=>{});lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;render()});
+  $("lgleave").addEventListener("click",()=>{if(!confirm("Leave this league?"))return;const D0=LGALL[code];if(D0&&lgGo(D0)&&D0.m&&D0.m[me])FB.ref(`leagues/${code}/m/${me}`).update({left:Date.now()}).catch(()=>{});else FB.ref(`leagues/${code}/m/${me}`).remove().catch(()=>{});lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;render()});
   return;
  }
  const rows=lgTable(code,D,w),prevRows=lgTable(code,D,prev).filter(r=>r.p),fx=lgFixtures(code,D,today),op=lgOpp(fx,me);
@@ -6568,7 +6569,7 @@ function renderLGOne(code){
   else if(R&&R.wait)todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: you've played ✓</p>${myRounds()}<p class="msg">Waiting for ${esc(nm(op))}. The match score shows as soon as he has played.</p>`;
   else{const my=R.sa,th=R.sb;todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: <b>${my}–${th}</b> ${my>th?"🏆 Win":my<th?"Loss":"Draw"}</p><button class="go h2btn" data-h2h="${today}|${me<op?me:op}|${me<op?op:me}">📊 See the match round by round ›</button>${myRounds()}`;
    const rk=code+":"+today+":v2",rv=saved.lgRv&&typeof saved.lgRv==="object"?saved.lgRv:{};if(!rv[rk]){rv[rk]=1;const ks=Object.keys(rv);if(ks.length>40)ks.slice(0,ks.length-40).forEach(k=>delete rv[k]);saved.lgRv=rv;store();setTimeout(()=>lgReveal(nm(me),nm(op),my,th),60)}}}
- const table=`<table class="lt lgt lgx"><thead><tr><td></td><td>Player</td><td>P</td><td>W</td><td>D</td><td>L</td><td title="Rounds won minus rounds lost">+/-</td><td>Pts</td></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===me?"me":""}" style="--i:${i}"><td><span class="rk r${i+1}">${i+1}</span></td><td>${esc(r.name)}${lgLate(D,r.id)?' <small class="t10v">from tomorrow</small>':""}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td class="lgd${r.f-r.a>0?" lgu":r.f-r.a<0?" lgn":""}">${r.f-r.a>0?"+":""}${r.f-r.a}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table>`;
+ const table=`<table class="lt lgt lgx"><thead><tr><td></td><td>Player</td><td>P</td><td>W</td><td>D</td><td>L</td><td title="Rounds won minus rounds lost">+/-</td><td>Pts</td></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===me?"me":""}" style="--i:${i}"><td><span class="rk r${i+1}">${i+1}</span></td><td>${esc(r.name)}${lgKick(D)[r.id]?' <small class="t10v">removed</small>':lgLate(D,r.id)?' <small class="t10v">from tomorrow</small>':""}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td class="lgd${r.f-r.a>0?" lgu":r.f-r.a<0?" lgn":""}">${r.f-r.a>0?"+":""}${r.f-r.a}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table>`;
  // the whole week
  const lo=(a,b)=>a<b?[a,b]:[b,a];
  let week="";for(let k=0;k<7;k++){const day=lgShift(w,k),f=lgFixtures(code,D,day);if(!f.length)continue;
@@ -6586,7 +6587,7 @@ function renderLGOne(code){
  $("lgplay")?.addEventListener("click",()=>{let P=saved.lgPlay;if(!P||P.code!==code||P.day!==today||P.opp!==op)P=saved.lgPlay={code,day:today,opp:op,items:lgItems(today),r:0,res:[],L:null};P.go=true;store();render();window.scrollTo(0,0)});
  $("lgback").addEventListener("click",()=>{G.lgv=null;render();window.scrollTo(0,0)});
  $("lgshare").addEventListener("click",()=>{const t=`Join my league "${info.name||"League"}" on ${BRAND}: code ${code.toUpperCase()}`;(navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)).then(()=>{$("lgshare").textContent="Copied ✓"}).catch(()=>{})});
- $("lgleave").addEventListener("click",()=>{if(!confirm("Leave this league?"))return;FB.ref(`leagues/${code}/m/${me}`).remove().catch(()=>{});lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;render()});
+ $("lgleave").addEventListener("click",()=>{if(!confirm("Leave this league?"))return;const D0=LGALL[code];if(D0&&lgGo(D0)&&D0.m&&D0.m[me])FB.ref(`leagues/${code}/m/${me}`).update({left:Date.now()}).catch(()=>{});else FB.ref(`leagues/${code}/m/${me}`).remove().catch(()=>{});lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;render()});
 }
 // playing my match of the day: the round flow of the Daily Cup
 function renderLGPlay(P){
@@ -7280,7 +7281,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:29.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:36.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

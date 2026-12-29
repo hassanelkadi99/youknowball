@@ -395,6 +395,7 @@ h1 span{color:var(--card)}
 .card:active{transform:scale(.97)}.card{transition:transform .12s ease,box-shadow .2s ease}
 .mxt.low{animation:lowPulse .9s ease-in-out infinite}@keyframes lowPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12);text-shadow:0 0 14px #ff6b6b99}}
 @media(prefers-reduced-motion:reduce){.mxt.low,.lt tbody tr,.lgx tbody tr,.fx{animation:none}}
+.lnkbox{margin:0 0 18px;padding:14px 14px 4px;border-radius:16px;background:#00000026;border:1px solid #ffffff22}
 </style>
  <div class="play" id="play"></div>
 </section>
@@ -408,7 +409,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 03:45.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 06:30.</p>
 </section>
 </main>
 
@@ -1553,13 +1554,14 @@ function renderSplash(){
 function renderOnb(){
  const first=!saved.name||!FAN[saved.fav]||!!saved.nameTaken,edit=!saved.name||!!saved.nameTaken;
  $("meta").innerHTML="";$("sub").innerHTML=first?"Welcome! Two quick things first.":"Your name and your club";$("play").innerHTML="";
- $("view").innerHTML=`<div class="bpv"><div class="sel"><label>1. Your name<input id="obn" value="${esc(saved.name||"")}" maxlength="16" placeholder="Your name" autocomplete="nickname"${edit?"":" readonly style=\"opacity:.75\""}></label></div>${edit?`<p class="msg obhint">${saved.nameTaken?`Someone else already plays as "${esc(saved.name)}". Please pick another name.`:"Pick it well: your name is the same in every game and can't be changed later. Every name exists only once."}</p>`:""}
+ const linkBox=(t,hint)=>`<div class="lnkbox"><p class="ilab" style="margin-top:0">${t}</p><p class="msg obhint">${hint}</p><div class="sel"><label>Player code<input id="obc" maxlength="10" placeholder="e.g. 85xpe74bs2" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div><button class="skip" id="obl">Link</button><p class="msg" id="lmsg" role="status"></p></div>`;
+ $("view").innerHTML=`<div class="bpv">${first&&!saved.name?linkBox("Already playing on another phone?","Enter the player code from that phone (Change → Your other phone). You keep your name and nothing you already had comes again."):""}<div class="sel"><label>1. Your name<input id="obn" value="${esc(saved.name||"")}" maxlength="16" placeholder="Your name" autocomplete="nickname"${edit?"":" readonly style=\"opacity:.75\""}></label></div>${edit?`<p class="msg obhint">${saved.nameTaken?`Someone else already plays as "${esc(saved.name)}". Please pick another name.`:"Pick it well: your name is the same in every game and can't be changed later. Every name exists only once."}</p>`:""}
   <p class="ilab" style="margin-top:16px">2. Your favourite club</p>
   <p class="msg obhint"><b>Why?</b> In the Online League every player gets one question about his own club on every matchday: a score, who scored, a shirt number, a squad or a career path. Fan Check starts with your club too.</p>
   <div class="fcg">${FCK.map(k=>`<button class="fcb${saved.fav===k?" on":""}" data-k="${k}" style="--c:${FAN[k].c}"><b>${esc(FAN[k].n)}</b></button>`).join("")}</div>
   ${first?"":`<p class="ilab" style="margin-top:16px">3. Your other phone</p>
   <p class="msg obhint">Your player code: <b id="obmy">${esc(lgMe())}</b><br>Enter it on your other phone or browser so nothing you already had comes again.</p>
-  <div class="sel"><label>Code from your other phone<input id="obc" maxlength="10" placeholder="Player code" autocomplete="off" autocapitalize="off"></label></div><button class="skip" id="obl">Link</button>`}
+  ${linkBox("Link this phone to another one","Type the code shown on the other phone.")}`}
   <p class="msg" id="pmsg" role="status"></p>${first?"":`<button class="skip" id="obx">Cancel</button>`}</div>`;
  const nm=()=>cleanName($("obn").value);
  $("view").querySelectorAll(".fcb").forEach(b=>b.addEventListener("click",()=>{const n=edit?nm():saved.name;if(!n){$("pmsg").textContent=nameMsg();$("obn").focus();return}
@@ -1568,13 +1570,19 @@ function renderOnb(){
   $("pmsg").textContent="Checking the name…";
   nameTake(n).then(ok=>{if(ok)done();else{$("pmsg").textContent=`"${n}" is already taken. Please pick another name.`;$("obn").focus()}}).catch(()=>{$("pmsg").textContent="No connection. Try again."})}));
  $("obx")?.addEventListener("click",()=>{G.onb=0;render()});
- $("obl")?.addEventListener("click",()=>{const c=String($("obc").value||"").trim().toLowerCase(),m=$("pmsg");
+ $("obl")?.addEventListener("click",()=>{const c=String($("obc").value||"").replace(/\s/g,"").toLowerCase(),m=$("lmsg"),btn=$("obl");
   if(!/^[a-z0-9]{10}$/.test(c)){m.textContent="The code has 10 letters and numbers.";return}
-  if(c===saved.uid){m.textContent="That is this phone's code.";return}
-  if(!FB){m.textContent="Linking works on youknowball.vercel.app.";return}
-  const keep=saved.uid;saved.uid=c;SYNCED=false;store();
-  FB.ref("seen/"+c+"/d").once("value").then(sn=>{if(typeof sn.val()!=="string"){saved.uid=keep;store();SYNCED=true;m.textContent="No player found with that code.";return}
-   seenPull();$("obmy").textContent=c;$("obc").value="";m.textContent="Linked ✓";FB.ref("uname/"+c).once("value").then(x=>{const v=cleanName(x.val());if(v){saved.name=v;saved.dcName=v;saved.lgName=v;delete saved.nameTaken;store();$("obn").value=v}else nameClaim()}).catch(()=>{})}).catch(()=>{saved.uid=keep;store();SYNCED=true;m.textContent="No connection. Try again."})});
+  if(c===lgMe()){m.textContent="That is the code of this phone. Type the code shown on your other phone.";return}
+  if(!FB){m.textContent=ROOM?"Linking works on youknowball.vercel.app.":"Still connecting… try again in a few seconds.";return}
+  btn.disabled=true;m.textContent="Checking the code…";
+  const get=r=>FB.ref(r).once("value").then(x=>x.val(),()=>undefined);
+  Promise.all([get("uname/"+c),get("seen/"+c+"/d")]).then(([nmv,sv])=>{btn.disabled=false;
+   if(nmv===undefined&&sv===undefined){m.textContent="Could not check the code. Try again in a moment.";return}
+   const v=cleanName(nmv);if(!v&&typeof sv!=="string"){m.textContent="No player found with that code. Open the game once on the other phone, then try again.";return}
+   saved.uid=c;SYNCED=false;if(v){saved.name=v;saved.dcName=v;saved.lgName=v;delete saved.nameTaken}store();seenPull();
+   if(!v)nameClaim();
+   if(first){render();const mm=$("lmsg")||$("pmsg");if(mm)mm.textContent=v?`Linked ✓ Welcome back, ${v}. Now pick your club.`:"Linked ✓";return}
+   $("obmy").textContent=c;$("obc").value="";if(v)$("obn").value=v;m.textContent="Linked ✓ Both phones now share one account."})});
  if(first&&!saved.name)$("obn").focus();
 }
 function renderHome(){
@@ -7210,7 +7218,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 03:45.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 06:30.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

@@ -426,7 +426,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:38.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:42.</p>
 </section>
 </main>
 
@@ -6371,7 +6371,17 @@ const lgLate=(D,id)=>{const go=lgGo(D);if(!go)return false;const day=utcDay(),cu
 // one-off: players who joined on Mon 28 Dec 2026 before 20:00 (Berlin) already play that day.
 // The day's normal pairs stay as they are; the newcomers (in order of joining) are paired with whoever had a bye and with each other.
 const LGEXC={day:"20261228",until:Date.UTC(2026,11,28,19,0)};
+// one-off fix asked by the league admin: on 29.12. in league MGBAE Adam (joined that evening) takes the place of
+// Fehler's removed opponent and is measured against the match Fehler already played
+const LGOVR=[{code:"mgbae",day:"20261229",f:"fehler",n:"adam"}];
 function lgFixtures(code,D,day){
+ const out=lgFixtures0(code,D,day),o=LGOVR.find(x=>x.code===code&&x.day===day);if(!o)return out;
+ const mem=D.m||{},K=lgKick(D),ids=Object.keys(mem).filter(id=>/^[a-z0-9]{10}$/.test(id)&&!K[id]),nn=id=>norm(String(mem[id]&&mem[id].name||""));
+ const F=ids.filter(id=>nn(id)===o.f),A=ids.filter(id=>nn(id)===o.n||nn(id).startsWith(o.n+" "));if(F.length!==1||A.length!==1)return out;
+ const f=F[0],a=A[0],pf=out.find(x=>x[0]===f||x[1]===f);if(!pf)return out;const k=pf[0]===f?pf[1]:pf[0];if(!k||!K[k])return out;
+ const pa=out.find(x=>x[0]===a||x[1]===a);if(pa&&pa[0]&&pa[1])return out;
+ D.__ovr={day,f,a,k};return out.filter(x=>x!==pa).map(x=>x===pf?[a,f]:x)}
+function lgFixtures0(code,D,day){
  const out=lgFix0(code,D,day);
  if((day!==LGEXC.day&&day<"20261229")||!lgGo(D))return out;
  const base=lgMembers(D,day),K=lgKick(D),mem=D.m||{},until=day===LGEXC.day?LGEXC.until:lgJoinBy(day);
@@ -6401,7 +6411,7 @@ function lgFix0(code,D,day){
 }
 const lgOpp=(fx,me)=>{const f=fx.find(p=>p[0]===me||p[1]===me);return f?(f[0]===me?f[1]:f[0]):undefined};
 const lgRecKey=(day,a,b,uid)=>`${day}q_${lgPair(a,b)}_${uid}`;
-function lgRec(D,day,a,b,uid){const x=D.r&&D.r[lgWeek(day)]&&D.r[lgWeek(day)][lgRecKey(day,a,b,uid)];if(!x)return null;let res=null;try{res=JSON.parse(x.res)}catch(e){}return Array.isArray(res)?res.map(cleanRes):null}
+function lgRec(D,day,a,b,uid){const O=D.__ovr;if(O&&O.day===day&&uid===O.f&&((a===O.a&&b===O.f)||(a===O.f&&b===O.a)))return lgRec(D,day,O.f,O.k,O.f);const x=D.r&&D.r[lgWeek(day)]&&D.r[lgWeek(day)][lgRecKey(day,a,b,uid)];if(!x)return null;let res=null;try{res=JSON.parse(x.res)}catch(e){}return Array.isArray(res)?res.map(cleanRes):null}
 // the result of a match: round by round (fewer clues / faster wins). Someone who didn't play in time loses
 function lgResult(D,day,a,b){
  const ra=lgRec(D,day,a,b,a),rb=lgRec(D,day,a,b,b),over=day<utcDay();
@@ -6569,7 +6579,7 @@ function renderLGOne(code){
   else if(R&&R.wait)todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: you've played ✓</p>${myRounds()}<p class="msg">Waiting for ${esc(nm(op))}. The match score shows as soon as he has played.</p>`;
   else{const my=R.sa,th=R.sb;todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: <b>${my}–${th}</b> ${my>th?"🏆 Win":my<th?"Loss":"Draw"}</p><button class="go h2btn" data-h2h="${today}|${me<op?me:op}|${me<op?op:me}">📊 See the match round by round ›</button>${myRounds()}`;
    const rk=code+":"+today+":v2",rv=saved.lgRv&&typeof saved.lgRv==="object"?saved.lgRv:{};if(!rv[rk]){rv[rk]=1;const ks=Object.keys(rv);if(ks.length>40)ks.slice(0,ks.length-40).forEach(k=>delete rv[k]);saved.lgRv=rv;store();setTimeout(()=>lgReveal(nm(me),nm(op),my,th),60)}}}
- const table=`<table class="lt lgt lgx"><thead><tr><td></td><td>Player</td><td>P</td><td>W</td><td>D</td><td>L</td><td title="Rounds won minus rounds lost">+/-</td><td>Pts</td></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===me?"me":""}" style="--i:${i}"><td><span class="rk r${i+1}">${i+1}</span></td><td>${esc(r.name)}${lgKick(D)[r.id]?' <small class="t10v">removed</small>':lgLate(D,r.id)?' <small class="t10v">from tomorrow</small>':""}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td class="lgd${r.f-r.a>0?" lgu":r.f-r.a<0?" lgn":""}">${r.f-r.a>0?"+":""}${r.f-r.a}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table>`;
+ const table=`<table class="lt lgt lgx"><thead><tr><td></td><td>Player</td><td>P</td><td>W</td><td>D</td><td>L</td><td title="Rounds won minus rounds lost">+/-</td><td>Pts</td></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===me?"me":""}" style="--i:${i}"><td><span class="rk r${i+1}">${i+1}</span></td><td>${esc(r.name)}${lgKick(D)[r.id]?' <small class="t10v">removed</small>':lgLate(D,r.id)&&!(D.__ovr&&D.__ovr.a===r.id&&D.__ovr.day===utcDay())?' <small class="t10v">from tomorrow</small>':""}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td class="lgd${r.f-r.a>0?" lgu":r.f-r.a<0?" lgn":""}">${r.f-r.a>0?"+":""}${r.f-r.a}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table>`;
  // the whole week
  const lo=(a,b)=>a<b?[a,b]:[b,a];
  let week="";for(let k=0;k<7;k++){const day=lgShift(w,k),f=lgFixtures(code,D,day);if(!f.length)continue;
@@ -7281,7 +7291,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:38.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 22:42.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

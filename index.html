@@ -406,10 +406,25 @@ h1 span{color:var(--card)}
 .how summary{font:400 22px/1.1 Anton,Impact,sans-serif;cursor:pointer}
 .how p{margin:6px 0 0}
 .note{font-size:13px;opacity:.7;margin-top:12px}
+.fx.h2hl{cursor:pointer}.fx.h2hl:active{transform:scale(.98)}
+.h2hov{position:fixed;inset:0;z-index:90;background:#000000b8;display:flex;align-items:flex-end;justify-content:center;padding:10px;animation:fxfade .2s ease}
+.h2hbox{position:relative;width:100%;max-width:520px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#1d5c36,#123f25);border:1px solid #ffffff33;border-radius:20px;padding:18px 14px 14px;color:var(--chalk);box-shadow:0 -10px 40px #0008}
+.h2x{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid #ffffff44;background:#00000033;color:var(--chalk);font-size:16px;cursor:pointer}
+.h2d{margin:0 0 6px;text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.h2h{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:4px 0 14px;text-align:center}.h2h b{font-size:16px;overflow-wrap:anywhere}
+.h2h span{font-family:Anton,Impact,sans-serif;font-size:34px;color:#ffd21f;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.h2r{margin:0 0 10px;padding:10px;border-radius:14px;background:#00000026}.h2k{margin:0 0 8px;font-size:13px;font-weight:700;color:#ffd21f}
+.h2g{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.h2s{align-self:center;font-family:Anton,Impact,sans-serif;font-size:18px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.h2c{display:flex;flex-direction:column;gap:3px;padding:8px;border-radius:10px;border:1px solid #ffffff22;min-width:0}.h2c b{font-size:13px;overflow-wrap:anywhere}
+.h2c small{font-size:12px;opacity:.8}.h2c i{font-size:11px;opacity:.65;font-style:normal;overflow-wrap:anywhere}
+.h2c.h2w{border-color:#ffd21f;background:#ffd21f1f}
+.h2n{margin:8px 0 0;font-size:12px;opacity:.75;text-align:center}
+@keyframes fxfade{from{opacity:0}to{opacity:1}}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 11:55.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 13:58.</p>
 </section>
 </main>
 
@@ -1517,6 +1532,7 @@ function start(d){
  G=d&&d.G&&d.G.tab&&d.G.v===V?d.G:{v:V,tab:"home",mp:dailyMP(),mx:freshMX(),wa:freshWA(),cp:freshCP()};
  if(G.du)G.du=freshDU();
  if(G.tab==="mp"||G.tab==="hl")G.tab="home";
+ try{const nv=JSON.parse(sessionStorage.getItem("ykbNav")||"null");if(nv&&typeof nv.tab==="string"&&!hot){SPLASH=false;const ok=GAMES.some(x=>x[0]===nv.tab)&&!["du","lc","mp","hl"].includes(nv.tab)&&!HIDDEN.includes(nv.tab);G.tab=ok?nv.tab:"home";if(G.tab==="lg"&&typeof nv.lgv==="string")G.lgv=nv.lgv}}catch(e){}
  if(G.cu)G.cu=freshCU();
  if(G.ro&&G.ro.stage!=="setup"&&false)G.ro=freshRO();
  if(G.bp&&G.bp.on){const n=G.bp.myName;G.bp=freshBP();G.bp.view="online";G.bp.myName=n}
@@ -1600,6 +1616,7 @@ function renderHome(){
 let FXKEY="",FXMETA="",FXQ=[],FXT=null;
 function render(){
  const key=SPLASH?"splash":G.tab+"|"+(INTRO.includes(G.tab)&&G.go&&G.go[G.tab]?1:0);
+ if(!SPLASH)try{sessionStorage.setItem("ykbNav",JSON.stringify({tab:G.tab,lgv:G.lgv||null}))}catch(e){}
  render0();
  try{xLobbyBar()}catch(e){}
  try{addLeave()}catch(e){}
@@ -5092,7 +5109,12 @@ const duMyProg=()=>{const L=G.du.loc;return L?{mid:L.mid,r:L.r,done:!!L.done,res
 function seenRecent(n){const o=saved.seen||{};return Object.keys(o).sort((a,b)=>o[b]-o[a]).slice(0,n)}
 // in a league match round with "alt", the guest plays the alt puzzle (a question about his own club)
 const duIt=x=>x&&x.alt&&DNET&&DNET.seat===1?x.alt:x;
-const cleanRes=x=>x&&typeof x==="object"?{fail:!!x.fail,cost:Number.isFinite(+x.cost)?+x.cost:99,time:Math.max(0,Math.min(36e5,+x.time||0)),label:String(x.label||"").slice(0,40)}:null;
+const cleanRes=x=>x&&typeof x==="object"?{fail:!!x.fail,cost:Number.isFinite(+x.cost)?+x.cost:99,time:Math.max(0,Math.min(36e5,+x.time||0)),label:String(x.label||"").slice(0,40),g:typeof x.g==="string"&&/^[a-z0-9]{1,3}$/.test(x.g)?x.g:"",n:String(x.n||"").slice(0,40),a:String(x.a||"").slice(0,60)}:null;
+function lgPts(r){if(!r||!r.g)return null;if(r.g==="t7")return r.fail?0:Math.max(0,100-r.cost);try{const v=rPoints(r.g,r);return Number.isFinite(v)?v:null}catch(e){return null}}
+// league rounds: more points wins the round; same points: the faster one (0.3 s or more); no points on both sides: nobody
+function lgRound(x,y){const pa=lgPts(x),pb=lgPts(y);if(pa===null&&pb===null)return duWinner(x,y);
+ if(pa===null||pb===null){const a=pa===null?(x.fail?0:null):pa,b=pb===null?(y.fail?0:null):pb;if(a===null||b===null)return duWinner(x,y);if(a!==b)return a>b?0:1;return -1}
+ if(pa!==pb)return pa>pb?0:1;if(!pa)return -1;if(Math.abs(x.time-y.time)<300)return -1;return x.time<y.time?0:1}
 function duWinner(a,b){
  if(a.fail!==b.fail)return a.fail?1:0;
  if(a.fail&&b.fail)return -1; // nobody solved it: no point
@@ -6371,7 +6393,7 @@ function lgResult(D,day,a,b){
  const ra=lgRec(D,day,a,b,a),rb=lgRec(D,day,a,b,b),over=day<utcDay();
  if(!ra&&!rb)return over?{none:1}:null;
  if(!ra||!rb){if(!over)return {wait:ra?a:b};const has=ra||rb,s=has.filter(x=>x&&!x.fail).length;return ra?{sa:s,sb:0,wo:1}:{sa:0,sb:s,wo:1}}
- let sa=0,sb=0;for(let i=0;i<Math.max(ra.length,rb.length);i++){const x=ra[i]||{fail:true,cost:99,time:0},y=rb[i]||{fail:true,cost:99,time:0},w=duWinner(x,y);if(w===0)sa++;else if(w===1)sb++}
+ let sa=0,sb=0;for(let i=0;i<Math.max(ra.length,rb.length);i++){const x=ra[i]||{fail:true,cost:99,time:0},y=rb[i]||{fail:true,cost:99,time:0},w=lgRound(x,y);if(w===0)sa++;else if(w===1)sb++}
  return {sa,sb};
 }
 function lgTable(code,D,w){
@@ -6426,7 +6448,7 @@ function renderLG0(){
   else{const R=lgResult(D,today,me,op),mine=lgRec(D,today,me,op,me);
    if(!mine){cls="hot";st=`⚽ Today vs <b>${onm(op)}</b>`;pill="Play"}
    else if(R&&R.wait)st=`✓ Played · waiting for ${onm(op)}`;
-   else{const my=me<op?R.sa:R.sb,th=me<op?R.sb:R.sa;cls=my>th?"win":my<th?"loss":"";st=`${my>th?"🏆 Win":my<th?"❌ Loss":"🤝 Draw"} ${my}–${th} vs ${onm(op)}`}}
+   else{const my=R.sa,th=R.sb;cls=my>th?"win":my<th?"loss":"";st=`${my>th?"🏆 Win":my<th?"❌ Loss":"🤝 Draw"} ${my}–${th} vs ${onm(op)}`}}
   const ids=Object.keys(mem),avs=ids.slice(0,5).map(id=>{const f=FAN[mem[id]&&mem[id].fav];return `<i style="--c:${f?f.c:"#ffd21f"}">${esc(ini(cleanName(mem[id]&&mem[id].name)))}</i>`}).join("")+(ids.length>5?`<i class="more">+${ids.length-5}</i>`:"");
   const medal=lgGo(D)&&pos?(pos===1?"🥇":pos===2?"🥈":pos===3?"🥉":pos+"."):"";
   return `<button class="lgc ${cls}" data-lg="${c}"><div class="lgc1"><b>${esc(info.name||"League")}</b><em>${c.toUpperCase()}</em></div>
@@ -6452,6 +6474,25 @@ function renderLG0(){
    const myN=norm(cleanName(saved.name)||"Player"),kk=lgKick(D),me=lgMe();
    if(Object.entries(D.m||{}).some(([id,m])=>id!==me&&!kk[id]&&m&&norm(String(m.name||""))===myN)){$("pmsg").textContent=`Someone in this league is already called "${cleanName(saved.name)||"Player"}". Tap "Change" next to your name on the home page, pick another name and join again.`;return}
    lgJoin(c)}).catch(()=>{$("pmsg").textContent="Couldn't reach the league. Try again."})});
+}
+// head to head of one match: round by round, both players side by side
+function lgH2H(D,day,x,y,nm){
+ const R=lgResult(D,day,x,y);if(!R||R.none||R.wait)return;
+ const ra=lgRec(D,day,x,y,x),rb=lgRec(D,day,x,y,y),ph={fail:true,cost:99,time:0},n=Math.max((ra||[]).length,(rb||[]).length);
+ const sec=t=>t?`${(t/1000).toFixed(1)} s`:"";
+ const cell=(rr,r,win,why)=>{if(!rr)return `<div class="h2c"><b>–</b><small>not played in time</small></div>`;if(!r)return `<div class="h2c"><b>❌ –</b><small>0 pts</small></div>`;
+  const p=lgPts(r),ok=p!==null?p>0:!r.fail;
+  return `<div class="h2c${win?" h2w":""}"><b>${ok?"✅":"❌"} ${esc(r.label||"")}</b><small>${p!==null?`${p} pts`:""}${p!==null&&r.time?" · ":""}${sec(r.time)}${win&&why?" · faster":""}</small>${r.a?`<i>${esc(r.a)}</i>`:""}</div>`};
+ let rows="";
+ for(let i=0;i<n;i++){const a=ra&&ra[i],b=rb&&rb[i],w=lgRound(a||ph,b||ph),pa=lgPts(a||ph),pb=lgPts(b||ph),why=w>=0&&pa!==null&&pb!==null&&pa===pb;
+  const ca=a&&a.n||"",cb=b&&b.n||"",cat=ca&&cb&&ca!==cb?`${ca} / ${cb}`:ca||cb||`Round ${i+1}`;
+  rows+=`<div class="h2r"><p class="h2k">${i+1}. ${esc(cat)}</p><div class="h2g">${cell(ra,a,w===0,why)}<span class="h2s">${w===0?"1–0":w===1?"0–1":"0–0"}</span>${cell(rb,b,w===1,why)}</div></div>`}
+ const ov=document.createElement("div");ov.className="h2hov";
+ ov.innerHTML=`<div class="h2hbox" role="dialog" aria-label="Head to head"><button class="h2x" aria-label="Close">✕</button><p class="h2d">${esc(lgFmt(day))}</p>
+  <div class="h2h"><b>${esc(nm(x))}</b><span>${R.sa}–${R.sb}</span><b>${esc(nm(y))}</b></div>${R.wo?`<p class="h2d">Won without a match: one player didn't play in time.</p>`:""}
+  ${rows}<p class="h2n">Each round: more points wins it. Same points: the faster player wins it. No points on both sides: 0–0.</p></div>`;
+ const close=()=>ov.remove();ov.addEventListener("click",e=>{if(e.target===ov)close()});ov.querySelector(".h2x").addEventListener("click",close);
+ document.body.appendChild(ov);
 }
 function renderLGOne(code){
  const me=lgMe(),D=LGALL[code],today=utcDay(),w=lgWeek(today),prev=lgShift(w,-7);
@@ -6507,20 +6548,22 @@ function renderLGOne(code){
  else{const mine=lgRec(D,today,me,op,me),R=lgResult(D,today,me,op),P=saved.lgPlay&&saved.lgPlay.code===code&&saved.lgPlay.day===today?saved.lgPlay:null;
   if(!mine)todayH=`<div class="inc"><p class="turn">Today: <b>${esc(nm(me))}</b> vs <b>${esc(nm(op))}</b></p><p class="msg">5 rounds: today's games plus one question about your club. Play any time today (until ${new Date(dayStart(lgShift(today,1))).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}). Your opponent plays on his own; when you've both played you see who won.</p><button class="go big" id="lgplay">${P&&P.r?"Continue your match":"Play now"}</button></div>`;
   else if(R&&R.wait)todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: you've played ✓</p>${myRounds()}<p class="msg">Waiting for ${esc(nm(op))}. The match score shows as soon as he has played.</p>`;
-  else{const a=lgPair(me,op).startsWith(me)?0:1,my=me<op?R.sa:R.sb,th=me<op?R.sb:R.sa;todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: <b>${my}–${th}</b> ${my>th?"🏆 Win":my<th?"Loss":"Draw"}</p>${myRounds()}`;
-   const rk=code+":"+today,rv=saved.lgRv&&typeof saved.lgRv==="object"?saved.lgRv:{};if(!rv[rk]){rv[rk]=1;const ks=Object.keys(rv);if(ks.length>40)ks.slice(0,ks.length-40).forEach(k=>delete rv[k]);saved.lgRv=rv;store();setTimeout(()=>lgReveal(nm(me),nm(op),my,th),60)}}}
+  else{const my=R.sa,th=R.sb;todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: <b>${my}–${th}</b> ${my>th?"🏆 Win":my<th?"Loss":"Draw"}</p>${myRounds()}`;
+   const rk=code+":"+today+":v2",rv=saved.lgRv&&typeof saved.lgRv==="object"?saved.lgRv:{};if(!rv[rk]){rv[rk]=1;const ks=Object.keys(rv);if(ks.length>40)ks.slice(0,ks.length-40).forEach(k=>delete rv[k]);saved.lgRv=rv;store();setTimeout(()=>lgReveal(nm(me),nm(op),my,th),60)}}}
  const table=`<table class="lt lgt lgx"><thead><tr><td></td><td>Player</td><td>P</td><td>W</td><td>D</td><td>L</td><td title="Rounds won minus rounds lost">+/-</td><td>Pts</td></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===me?"me":""}" style="--i:${i}"><td><span class="rk r${i+1}">${i+1}</span></td><td>${esc(r.name)}${lgLate(D,r.id)?' <small class="t10v">from tomorrow</small>':""}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td class="lgd${r.f-r.a>0?" lgu":r.f-r.a<0?" lgn":""}">${r.f-r.a>0?"+":""}${r.f-r.a}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table>`;
  // the whole week
  const lo=(a,b)=>a<b?[a,b]:[b,a];
  let week="";for(let k=0;k<7;k++){const day=lgShift(w,k),f=lgFixtures(code,D,day);if(!f.length)continue;
   week+=`<p class="ilab" style="margin-top:10px">${LGDAY[k]} ${lgFmt(day)}${day===today?" · today":day>today?"":""}</p>`+f.map(([a,b])=>{if(!a||!b){const x=a||b;return `<div class="fx"><span>${esc(nm(x))}</span><b>bye</b></div>`}
    const [x,y]=lo(a,b),R=day<=today?lgResult(D,day,x,y):null,res=!R?(day>today?"":"–"):R.none?"not played":R.wait?nm(R.wait)+" played ✓":`${R.sa}–${R.sb}${R.wo?" w.o.":""}`;
-   return `<div class="fx${a===me||b===me?" mefx":""}"><span>${esc(nm(x))} – ${esc(nm(y))}</span><b>${esc(res)}</b></div>`}).join("")}
+   const hh=R&&!R.none&&!R.wait;
+   return `<div class="fx${a===me||b===me?" mefx":""}${hh?" h2hl":""}"${hh?` data-h2h="${day}|${x}|${y}" role="button" tabindex="0"`:""}><span>${esc(nm(x))} – ${esc(nm(y))}</span><b>${esc(res)}${hh?" ›":""}</b></div>`}).join("")}
  $("view").innerHTML=bpv(todayH+`<p class="turn" style="margin-top:14px">Week ${lgFmt(w)}–${lgFmt(lgShift(w,6))}</p>${table}`+
   (prevRows.length?(()=>{const t=prevRows.filter(r=>r.pts===prevRows[0].pts&&r.f-r.a===prevRows[0].f-prevRows[0].a&&r.f===prevRows[0].f);return `<p class="msg">Last week's champion${t.length>1?"s":""}: 🏆 <b>${t.map(r=>esc(r.name)).join(" & ")}</b> (${prevRows[0].pts} pts)</p>`})():"")+
   `<details class="lgw" ${rows.length<=8?"open":""}><summary>This week's draw</summary>${week||`<p class="msg">No matches yet.</p>`}</details>`+
   (info.by===me?`<details class="lgw"><summary>Manage players</summary>${Object.keys(mem).filter(id=>id!==me&&!K[id]).map(id=>`<div class="fx"><span>${esc(nm(id))}</span><button class="go sm" data-kick="${esc(id)}">✕ Remove</button></div>`).join("")||`<p class="msg">No other players.</p>`}<p class="msg">A removed player is out of the draw from tomorrow. Today's match against him goes to whoever plays.</p></details>`:""));
  document.querySelectorAll("[data-kick]").forEach(b=>b.addEventListener("click",()=>kickOut(b.dataset.kick)));
+ document.querySelectorAll("[data-h2h]").forEach(b=>b.addEventListener("click",()=>{const [d,x,y]=b.dataset.h2h.split("|");lgH2H(D,d,x,y,nm)}));
  $("play").innerHTML=`<button class="skip" id="lgback">← My leagues</button><button class="skip" id="lgshare">Share the code</button><button class="skip" id="lgleave">Leave this league</button>`;
  $("lgplay")?.addEventListener("click",()=>{let P=saved.lgPlay;if(!P||P.code!==code||P.day!==today||P.opp!==op)P=saved.lgPlay={code,day:today,opp:op,items:lgItems(today),r:0,res:[],L:null};P.go=true;store();render();window.scrollTo(0,0)});
  $("lgback").addEventListener("click",()=>{G.lgv=null;render();window.scrollTo(0,0)});
@@ -6530,7 +6573,7 @@ function renderLGOne(code){
 // playing my match of the day: the round flow of the Daily Cup
 function renderLGPlay(P){
  const D=LGALL[P.code]||{},mem=D.m||{},items=P.items,opn=cleanName(mem[P.opp]&&mem[P.opp].name)||"your opponent";
- const done=()=>{const me=lgMe(),k=lgRecKey(P.day,me,P.opp,me),res=P.res.map(x=>x?{fail:!!x.fail,cost:x.cost,time:Math.round(x.time||0),label:String(x.label||"").slice(0,30)}:null);
+ const done=()=>{const me=lgMe(),k=lgRecKey(P.day,me,P.opp,me),res=P.res.map(x=>x?{fail:!!x.fail,cost:x.cost,time:Math.round(x.time||0),label:String(x.label||"").slice(0,30),g:x.g||"",n:String(x.n||"").slice(0,40),a:String(x.a||"").slice(0,60)}:null);
   if(!P.posted){P.posted=true;store();FB.ref(`leagues/${P.code}/r/${lgWeek(P.day)}/${k}`).set({a:me,b:P.opp,sa:res.filter(x=>x&&!x.fail).length,sb:0,res:JSON.stringify(res),t:Date.now()}).catch(()=>{P.posted=false;store()})}};
  if(P.r>=items.length){done();
   $("sub").innerHTML=`League match vs ${esc(opn)}`;
@@ -6544,7 +6587,7 @@ function renderLGPlay(P){
  $("view").innerHTML=bpv(rView(it,L));
  $("play").innerHTML=rControls(it,L);
  rBind({it,L,label:`Round ${P.r+1} of ${items.length} · ${lab}`,intro:P.r===0?{t:"League match",a:cleanName(saved.name)||"You",b:opn,s:"Pro · 5 rounds · against the clock"}:null,
-  finish:res=>{if(L.done)return;L.done=true;P.res[P.r]={fail:!!res.fail,cost:res.cost,label:res.label,time:Date.now()-(L.t0||Date.now())};P.r++;P.L=null;store();
+  finish:res=>{if(L.done)return;L.done=true;P.res[P.r]={fail:!!res.fail,cost:res.cost,label:res.label,time:Date.now()-(L.t0||Date.now()),g:it.g,n:lab,a:(()=>{try{return String(rAnswer(it))}catch(e){return ""}})()};P.r++;P.L=null;store();
    $("view").innerHTML=bpv(`<p class="turn">${res.fail?"❌":"✅"} ${esc(rAnswer(it))}</p>`+rView(it,L));
    $("play").innerHTML=`<button class="go big" id="lnx">${P.r<items.length?"Next round":"Finish"}</button>`;
    $("lnx").addEventListener("click",()=>{render();window.scrollTo(0,0)});$("lnx").focus()},
@@ -6585,7 +6628,7 @@ function wlTable(code,D){
  if(ids.length<2)return rows;
  const [A,B]=rows;
  for(let k=1;k<=n;k++){const ra=wlRec(D,k,A.id,B.id,A.id),rb=wlRec(D,k,A.id,B.id,B.id);if(ra)A.done++;if(rb)B.done++;if(!ra||!rb)continue;
-  let sa=0,sb=0;for(let i=0;i<5;i++){const w=duWinner(ra[i]||{fail:true,cost:99,time:0},rb[i]||{fail:true,cost:99,time:0});if(w===0)sa++;else if(w===1)sb++}
+  let sa=0,sb=0;for(let i=0;i<5;i++){const w=lgRound(ra[i]||{fail:true,cost:99,time:0},rb[i]||{fail:true,cost:99,time:0});if(w===0)sa++;else if(w===1)sb++}
   A.p++;B.p++;A.f+=sa;A.a+=sb;B.f+=sb;B.a+=sa;if(sa>sb){A.w++;B.l++}else if(sb>sa){B.w++;A.l++}else{A.d++;B.d++}}
  rows.forEach(r=>r.pts=r.w*3+r.d);
  return rows.sort((x,y)=>y.pts-x.pts||(y.f-y.a)-(x.f-x.a)||y.f-x.f||lgHash(code+x.id)-lgHash(code+y.id));
@@ -6686,7 +6729,7 @@ function wlOpen(pack,done){
 }
 function renderWLPlay(P,D,opn){
  const items=P.items;
- const post=()=>{const me=lgMe(),k=`W${P.k}q_${lgPair(me,P.opp)}_${me}`,res=P.res.map(x=>x?{fail:!!x.fail,cost:x.cost,time:Math.round(x.time||0),label:String(x.label||"").slice(0,30)}:null);
+ const post=()=>{const me=lgMe(),k=`W${P.k}q_${lgPair(me,P.opp)}_${me}`,res=P.res.map(x=>x?{fail:!!x.fail,cost:x.cost,time:Math.round(x.time||0),label:String(x.label||"").slice(0,30),g:x.g||"",n:String(x.n||"").slice(0,40),a:String(x.a||"").slice(0,60)}:null);
   if(!P.posted){P.posted=true;store();FB.ref(`leagues/${P.code}/r/${wlWeek(D)}/${k}`).set({a:me,b:P.opp,sa:res.filter(x=>x&&!x.fail).length,sb:0,res:JSON.stringify(res),t:Date.now()}).catch(()=>{P.posted=false;store()})}};
  if(P.r>=items.length){post();
   $("sub").innerHTML=`Qualifying duel ${P.k} vs ${esc(opn)}`;
@@ -6699,7 +6742,7 @@ function renderWLPlay(P,D,opn){
  $("sub").innerHTML=`Duel ${P.k} vs ${esc(opn)} · ${esc(lab)} · ${P.r+1} of ${items.length}`;
  $("view").innerHTML=bpv(rView(it,L));$("play").innerHTML=rControls(it,L);
  rBind({it,L,label:`Round ${P.r+1} of ${items.length} · ${lab}`,intro:P.r===0?{t:`Qualifying duel ${P.k}`,a:cleanName(saved.name)||"You",b:opn,s:"Pro · 5 rounds · against the clock"}:null,
-  finish:res=>{if(L.done)return;L.done=true;P.res[P.r]={fail:!!res.fail,cost:res.cost,label:res.label,time:Date.now()-(L.t0||Date.now())};P.r++;P.L=null;store();
+  finish:res=>{if(L.done)return;L.done=true;P.res[P.r]={fail:!!res.fail,cost:res.cost,label:res.label,time:Date.now()-(L.t0||Date.now()),g:it.g,n:lab,a:(()=>{try{return String(rAnswer(it))}catch(e){return ""}})()};P.r++;P.L=null;store();
    $("view").innerHTML=bpv(`<p class="turn">${res.fail?"❌":"✅"} ${esc(rAnswer(it))}</p>`+rView(it,L));
    $("play").innerHTML=`<button class="go big" id="wnx">${P.r<items.length?"Next round":"Finish"}</button>`;
    $("wnx").addEventListener("click",()=>{render();window.scrollTo(0,0)});$("wnx").focus()},
@@ -7219,7 +7262,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 11:55.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 13:58.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

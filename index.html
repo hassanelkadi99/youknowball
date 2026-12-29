@@ -421,10 +421,11 @@ h1 span{color:var(--card)}
 .h2c.h2w{border-color:#ffd21f;background:#ffd21f1f}
 .h2n{margin:8px 0 0;font-size:12px;opacity:.75;text-align:center}
 @keyframes fxfade{from{opacity:0}to{opacity:1}}
+.h2tip{margin:6px 0 4px;font-size:13px;opacity:.85;text-align:center}.go.h2btn{display:block;width:100%;margin:8px 0 10px;font-size:15px}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 13:58.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 14:12.</p>
 </section>
 </main>
 
@@ -6475,6 +6476,10 @@ function renderLG0(){
    if(Object.entries(D.m||{}).some(([id,m])=>id!==me&&!kk[id]&&m&&norm(String(m.name||""))===myN)){$("pmsg").textContent=`Someone in this league is already called "${cleanName(saved.name)||"Player"}". Tap "Change" next to your name on the home page, pick another name and join again.`;return}
    lgJoin(c)}).catch(()=>{$("pmsg").textContent="Couldn't reach the league. Try again."})});
 }
+// the category of each of a player's rounds that day: today's four games plus his club question
+function lgCatNames(D,day,uid){try{const d=lgDayNo(day),cats=lgCats(day),f=(D.m||{})[uid]&&D.m[uid].fav,fav=FAN[f]?f:FCK[0];
+ const ok=FCTYPES.map((_,n)=>FCTYPES[(d+n)%FCTYPES.length]).filter(x=>fcHas(fav,x)),t=ok.find(x=>!cats.includes(x))||ok[0]||"fs";
+ const out=cats.map(g=>GNAME[g]||"");out.splice(d%5,0,`♥ ${FAN[fav]?FAN[fav].s:""} · ${FCN[t==="cp"?"cp":t]||""}`);return out}catch(e){return []}}
 // head to head of one match: round by round, both players side by side
 function lgH2H(D,day,x,y,nm){
  const R=lgResult(D,day,x,y);if(!R||R.none||R.wait)return;
@@ -6483,9 +6488,9 @@ function lgH2H(D,day,x,y,nm){
  const cell=(rr,r,win,why)=>{if(!rr)return `<div class="h2c"><b>–</b><small>not played in time</small></div>`;if(!r)return `<div class="h2c"><b>❌ –</b><small>0 pts</small></div>`;
   const p=lgPts(r),ok=p!==null?p>0:!r.fail;
   return `<div class="h2c${win?" h2w":""}"><b>${ok?"✅":"❌"} ${esc(r.label||"")}</b><small>${p!==null?`${p} pts`:""}${p!==null&&r.time?" · ":""}${sec(r.time)}${win&&why?" · faster":""}</small>${r.a?`<i>${esc(r.a)}</i>`:""}</div>`};
- let rows="";
+ let rows="";const nx=lgCatNames(D,day,x),ny=lgCatNames(D,day,y);
  for(let i=0;i<n;i++){const a=ra&&ra[i],b=rb&&rb[i],w=lgRound(a||ph,b||ph),pa=lgPts(a||ph),pb=lgPts(b||ph),why=w>=0&&pa!==null&&pb!==null&&pa===pb;
-  const ca=a&&a.n||"",cb=b&&b.n||"",cat=ca&&cb&&ca!==cb?`${ca} / ${cb}`:ca||cb||`Round ${i+1}`;
+  const ca=a&&a.n||nx[i]||"",cb=b&&b.n||ny[i]||"",cat=ca&&cb&&ca!==cb?`${ca} / ${cb}`:ca||cb||`Round ${i+1}`;
   rows+=`<div class="h2r"><p class="h2k">${i+1}. ${esc(cat)}</p><div class="h2g">${cell(ra,a,w===0,why)}<span class="h2s">${w===0?"1–0":w===1?"0–1":"0–0"}</span>${cell(rb,b,w===1,why)}</div></div>`}
  const ov=document.createElement("div");ov.className="h2hov";
  ov.innerHTML=`<div class="h2hbox" role="dialog" aria-label="Head to head"><button class="h2x" aria-label="Close">✕</button><p class="h2d">${esc(lgFmt(day))}</p>
@@ -6541,14 +6546,14 @@ function renderLGOne(code){
  // today
  // my own rounds of today's match: how many I solved, and each round
  const myRounds=()=>{const r=op?lgRec(D,today,me,op,me):null;if(!r)return "";const P=saved.lgPlay&&saved.lgPlay.code===code&&saved.lgPlay.day===today?saved.lgPlay:null,n=r.length,ok=r.filter(x=>x&&!x.fail).length;
-  return `<p class="msg">Your result: <b>${ok} of ${n}</b> rounds solved.</p><div class="got">${r.map((x,i)=>{const it=P&&P.items&&P.items[i],g=it?(it.own?"♥ "+FCN[it.g==="cp"?"cp":it.g]:GNAME[it.g]):"Round";return `<span>${i+1}. ${esc(g)}: ${x?(x.fail?"✗ ":"✓ ")+esc(x.label||""):"–"}</span>`}).join("")}</div>`};
+  return `<p class="msg">Your result: <b>${ok} of ${n}</b> rounds solved.</p><div class="got">${r.map((x,i)=>{const it=P&&P.items&&P.items[i],g=it?(it.own?"♥ "+FCN[it.g==="cp"?"cp":it.g]:GNAME[it.g]):(x&&x.n)||lgCatNames(D,today,me)[i]||"Round";return `<span>${i+1}. ${esc(g)}: ${x?(x.fail?"✗ ":"✓ ")+esc(x.label||""):"–"}</span>`}).join("")}</div>`};
  let todayH="";
  if(op===undefined)todayH=`<p class="msg">${lgLate(D,me)?"You joined after today's draw. Your first match is tomorrow.":"No match for you today."}</p>`;
  else if(op===null)todayH=`<p class="turn">Today: bye. No match for you today.</p>`;
  else{const mine=lgRec(D,today,me,op,me),R=lgResult(D,today,me,op),P=saved.lgPlay&&saved.lgPlay.code===code&&saved.lgPlay.day===today?saved.lgPlay:null;
   if(!mine)todayH=`<div class="inc"><p class="turn">Today: <b>${esc(nm(me))}</b> vs <b>${esc(nm(op))}</b></p><p class="msg">5 rounds: today's games plus one question about your club. Play any time today (until ${new Date(dayStart(lgShift(today,1))).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}). Your opponent plays on his own; when you've both played you see who won.</p><button class="go big" id="lgplay">${P&&P.r?"Continue your match":"Play now"}</button></div>`;
   else if(R&&R.wait)todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: you've played ✓</p>${myRounds()}<p class="msg">Waiting for ${esc(nm(op))}. The match score shows as soon as he has played.</p>`;
-  else{const my=R.sa,th=R.sb;todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: <b>${my}–${th}</b> ${my>th?"🏆 Win":my<th?"Loss":"Draw"}</p>${myRounds()}`;
+  else{const my=R.sa,th=R.sb;todayH=`<p class="turn">Today vs <b>${esc(nm(op))}</b>: <b>${my}–${th}</b> ${my>th?"🏆 Win":my<th?"Loss":"Draw"}</p><button class="go h2btn" data-h2h="${today}|${me<op?me:op}|${me<op?op:me}">📊 See the match round by round ›</button>${myRounds()}`;
    const rk=code+":"+today+":v2",rv=saved.lgRv&&typeof saved.lgRv==="object"?saved.lgRv:{};if(!rv[rk]){rv[rk]=1;const ks=Object.keys(rv);if(ks.length>40)ks.slice(0,ks.length-40).forEach(k=>delete rv[k]);saved.lgRv=rv;store();setTimeout(()=>lgReveal(nm(me),nm(op),my,th),60)}}}
  const table=`<table class="lt lgt lgx"><thead><tr><td></td><td>Player</td><td>P</td><td>W</td><td>D</td><td>L</td><td title="Rounds won minus rounds lost">+/-</td><td>Pts</td></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===me?"me":""}" style="--i:${i}"><td><span class="rk r${i+1}">${i+1}</span></td><td>${esc(r.name)}${lgLate(D,r.id)?' <small class="t10v">from tomorrow</small>':""}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td class="lgd${r.f-r.a>0?" lgu":r.f-r.a<0?" lgn":""}">${r.f-r.a>0?"+":""}${r.f-r.a}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table>`;
  // the whole week
@@ -6560,7 +6565,7 @@ function renderLGOne(code){
    return `<div class="fx${a===me||b===me?" mefx":""}${hh?" h2hl":""}"${hh?` data-h2h="${day}|${x}|${y}" role="button" tabindex="0"`:""}><span>${esc(nm(x))} – ${esc(nm(y))}</span><b>${esc(res)}${hh?" ›":""}</b></div>`}).join("")}
  $("view").innerHTML=bpv(todayH+`<p class="turn" style="margin-top:14px">Week ${lgFmt(w)}–${lgFmt(lgShift(w,6))}</p>${table}`+
   (prevRows.length?(()=>{const t=prevRows.filter(r=>r.pts===prevRows[0].pts&&r.f-r.a===prevRows[0].f-prevRows[0].a&&r.f===prevRows[0].f);return `<p class="msg">Last week's champion${t.length>1?"s":""}: 🏆 <b>${t.map(r=>esc(r.name)).join(" & ")}</b> (${prevRows[0].pts} pts)</p>`})():"")+
-  `<details class="lgw" ${rows.length<=8?"open":""}><summary>This week's draw</summary>${week||`<p class="msg">No matches yet.</p>`}</details>`+
+  `<details class="lgw" ${rows.length<=8?"open":""}><summary>This week's draw</summary>${week?`<p class="h2tip">👆 Tap a result to see the match round by round</p>`:""}${week||`<p class="msg">No matches yet.</p>`}</details>`+
   (info.by===me?`<details class="lgw"><summary>Manage players</summary>${Object.keys(mem).filter(id=>id!==me&&!K[id]).map(id=>`<div class="fx"><span>${esc(nm(id))}</span><button class="go sm" data-kick="${esc(id)}">✕ Remove</button></div>`).join("")||`<p class="msg">No other players.</p>`}<p class="msg">A removed player is out of the draw from tomorrow. Today's match against him goes to whoever plays.</p></details>`:""));
  document.querySelectorAll("[data-kick]").forEach(b=>b.addEventListener("click",()=>kickOut(b.dataset.kick)));
  document.querySelectorAll("[data-h2h]").forEach(b=>b.addEventListener("click",()=>{const [d,x,y]=b.dataset.h2h.split("|");lgH2H(D,d,x,y,nm)}));
@@ -7262,7 +7267,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 13:58.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 29.12. 14:12.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

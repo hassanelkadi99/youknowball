@@ -452,7 +452,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 12:45.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 21:02.</p>
 </section>
 </main>
 
@@ -4245,7 +4245,7 @@ const N5=[
 {"lv": 1, "t": "c", "q": "clubs Ronaldinho played for", "a": [["Grêmio", "gremio"], ["Paris Saint-Germain", "psg"], ["Barcelona", "barca"], ["AC Milan", "milan"], ["Flamengo"], ["Atlético Mineiro", "atletico mineiro"], ["Querétaro", "queretaro"], ["Fluminense"]]},
 {"lv": 2, "t": "p", "q": "players who missed in a World Cup final penalty shoot-out", "a": [["Roberto Baggio", "baggio"], ["Franco Baresi", "baresi"], ["Daniele Massaro", "massaro"], ["Márcio Santos", "marcio santos"], ["David Trezeguet", "trezeguet"], ["Kingsley Coman", "coman"], ["Aurélien Tchouaméni", "tchouameni"]]},
 {"lv": 1, "t": "p", "q": "players who played for both Inter and AC Milan", "a": [["Zlatan Ibrahimović", "ibrahimovic", "zlatan"], ["Ronaldo Nazário", "ronaldo", "r9"], ["Andrea Pirlo", "pirlo"], ["Clarence Seedorf", "seedorf"], ["Hakan Çalhanoğlu", "calhanoglu"], ["Christian Vieri", "vieri"], ["Mario Balotelli", "balotelli"], ["Roberto Baggio", "baggio"], ["Hernán Crespo", "crespo"]]},
-{"lv": 2, "t": "p", "q": "players who played for both Liverpool and Real Madrid", "a": [["Michael Owen", "owen"], ["Xabi Alonso", "alonso"], ["Steve McManaman", "mcmanaman"], ["Álvaro Arbeloa", "arbeloa"], ["Nuri Şahin", "sahin"], ["Fernando Morientes", "morientes"], ["Jerzy Dudek", "dudek"], ["Trent Alexander-Arnold", "alexander-arnold", "trent"]]},
+{"lv": 2, "t": "p", "q": "players who played for both Liverpool and Real Madrid", "a": [["Michael Owen", "owen"], ["Xabi Alonso", "alonso"], ["Steve McManaman", "mcmanaman"], ["Álvaro Arbeloa", "arbeloa"], ["Nuri Şahin", "sahin"], ["Fernando Morientes", "morientes"], ["Jerzy Dudek", "dudek"], ["Trent Alexander-Arnold", "alexander-arnold", "trent"], ["Ibrahima Konaté", "konate"], ["Antonio Núñez", "antonio nunez"]]},
 {"lv": 2, "t": "p", "q": "players born in Brazil who played for another national team", "a": [["Deco"], ["Pepe"], ["Diego Costa", "costa"], ["Thiago Motta", "motta"], ["Jorginho"], ["Marcos Senna", "senna"], ["Kevin Kurányi", "kuranyi"], ["Cacau"], ["Emerson Palmieri", "emerson"], ["Liédson", "liedson"], ["Eduardo da Silva", "eduardo"]]},
 {"lv": 1, "t": "p", "q": "Real Madrid managers from 2000 to 2025", "a": [["Vicente del Bosque", "del bosque"], ["Carlos Queiroz", "queiroz"], ["José Antonio Camacho", "camacho"], ["Mariano García Remón", "garcia remon"], ["Vanderlei Luxemburgo", "luxemburgo"], ["Juan Ramón López Caro", "lopez caro"], ["Fabio Capello", "capello"], ["Bernd Schuster", "schuster"], ["Juande Ramos"], ["Manuel Pellegrini", "pellegrini"], ["José Mourinho", "mourinho"], ["Carlo Ancelotti", "ancelotti"], ["Rafael Benítez", "benitez", "rafa"], ["Zinedine Zidane", "zidane", "zizou"], ["Julen Lopetegui", "lopetegui"], ["Santiago Solari", "solari"], ["Xabi Alonso", "alonso"]]},
 {"lv": 1, "t": "p", "q": "players who scored in a Euro final (1996 to 2024)", "a": [["Patrik Berger", "berger"], ["Oliver Bierhoff", "bierhoff"], ["Marco Delvecchio", "delvecchio"], ["Sylvain Wiltord", "wiltord"], ["David Trezeguet", "trezeguet"], ["Angelos Charisteas", "charisteas"], ["Fernando Torres", "torres"], ["David Silva"], ["Jordi Alba", "alba"], ["Juan Mata", "mata"], ["Éder", "eder"], ["Luke Shaw", "shaw"], ["Leonardo Bonucci", "bonucci"], ["Nico Williams"], ["Mikel Oyarzabal", "oyarzabal"], ["Cole Palmer", "palmer"]]},
@@ -4385,6 +4385,7 @@ function n5Guess(ctx,raw){
   if(L.found.length>=5){n5End(ctx);return}
  }else if(strong.length||weak.length){L.msg="Already named.";}
  else if(open(first).length){L.msg="Add the surname.";}
+ else if(L.tries.some(x=>norm(x)===norm(raw)))L.msg="You already tried that one.";
  else{L.tries.push(raw.trim());L.lives--;L.msg="Not on the list.";if(!L.lives){n5End(ctx);return}}
  ctx.redraw();$("g")?.focus();
 }
@@ -4968,7 +4969,7 @@ const SW=[
 {d:1,q:"Has played in the Bundesliga",y:["Robert Lewandowski","Harry Kane","Erling Haaland","Jude Bellingham","Kevin De Bruyne","Son Heung-min","Christian Pulisic","Jadon Sancho","Pierre-Emerick Aubameyang","Arjen Robben","Raúl","Sadio Mané","Xabi Alonso","Shinji Kagawa"],n:["Mohamed Salah","Cristiano Ronaldo","Lionel Messi","Kylian Mbappé","Thierry Henry","Steven Gerrard","Luka Modrić","Andrés Iniesta","Zlatan Ibrahimović","Karim Benzema","Neymar","Virgil van Dijk"]},
 {d:1,q:"Has played in Serie A",y:["Cristiano Ronaldo","Zlatan Ibrahimović","Romelu Lukaku","Paul Pogba","Zinedine Zidane","Thierry Henry","Kaká","Mohamed Salah","Edin Džeko","Diego Maradona","David Beckham","Ronaldo Nazário","Paulo Dybala"],n:["Lionel Messi","Gareth Bale","Wayne Rooney","Steven Gerrard","Kylian Mbappé","Robert Lewandowski","Erling Haaland","Neymar","Karim Benzema","Harry Kane","Frank Lampard"]},
 {d:1,q:"Played for both Real Madrid and Manchester United",y:["Cristiano Ronaldo","David Beckham","Ruud van Nistelrooy","Ángel Di María","Raphaël Varane","Casemiro","Gabriel Heinze","Michael Owen"],n:["Wayne Rooney","Paul Scholes","Zinedine Zidane","Luka Modrić","Gareth Bale","Ryan Giggs","Raúl","Sergio Ramos","Iker Casillas","Rio Ferdinand","Kaká","Bruno Fernandes"]},
-{d:2,q:"Played for both Liverpool and Real Madrid",y:["Michael Owen","Xabi Alonso","Steve McManaman","Álvaro Arbeloa","Nuri Şahin","Fernando Morientes","Jerzy Dudek","Trent Alexander-Arnold"],n:["Steven Gerrard","Fernando Torres","Luis Suárez","Mohamed Salah","Cristiano Ronaldo","Luka Modrić","Sadio Mané","Philippe Coutinho","Jamie Carragher","Raúl","Karim Benzema","Roberto Firmino"]},
+{d:2,q:"Played for both Liverpool and Real Madrid",y:["Michael Owen","Xabi Alonso","Steve McManaman","Álvaro Arbeloa","Nuri Şahin","Fernando Morientes","Jerzy Dudek","Trent Alexander-Arnold","Ibrahima Konaté","Antonio Núñez"],n:["Steven Gerrard","Fernando Torres","Luis Suárez","Mohamed Salah","Cristiano Ronaldo","Luka Modrić","Sadio Mané","Philippe Coutinho","Jamie Carragher","Raúl","Karim Benzema","Roberto Firmino"]},
 {d:2,q:"Played for both Inter and AC Milan",y:["Zlatan Ibrahimović","Ronaldo Nazário","Andrea Pirlo","Clarence Seedorf","Hakan Çalhanoğlu","Christian Vieri","Mario Balotelli","Roberto Baggio","Hernán Crespo"],n:["Paolo Maldini","Javier Zanetti","Kaká","Andriy Shevchenko","Wesley Sneijder","Lautaro Martínez","Diego Milito","Marco Materazzi","Gennaro Gattuso","Filippo Inzaghi","Rafael Leão","Romelu Lukaku"]},
 {d:1,q:"Played for Atlético Madrid",y:["Antoine Griezmann","Fernando Torres","Diego Costa","Luis Suárez","Sergio Agüero","Diego Forlán","Radamel Falcao","Jan Oblak","Koke","Thibaut Courtois","João Félix","Julián Álvarez","Christian Vieri"],n:["Cristiano Ronaldo","Lionel Messi","Karim Benzema","Iker Casillas","Sergio Ramos","Xavi","Gareth Bale","Luka Modrić","Kylian Mbappé","Neymar","Vinícius Júnior","Pedri"]},
 {d:2,q:"Born in Brazil, played for another national team",y:["Deco","Pepe","Diego Costa","Thiago Motta","Jorginho","Marcos Senna","Kevin Kurányi","Cacau","Emerson Palmieri","Liédson","Eduardo da Silva"],n:["Neymar","Kaká","Ronaldinho","Thiago Silva","Roberto Firmino","Philippe Coutinho","Casemiro","Alisson","Fabinho","Marcelo","Dani Alves"]},
@@ -5179,7 +5180,7 @@ function renderSolo(g){
 let DNET=null;
 const DUGAMES=RGAMES;
 const DUNAME=GNAME;
-const freshDU=()=>({st:null,loc:null,myName:"",game:"mix",rounds:3,lv:1});
+const freshDU=()=>({st:null,loc:null,myName:"",game:"mix",rounds:3,lv:2});
 const shuffled=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const duItem=g=>rItem(g);
 function duBuild(game,rounds,lv=1,list=DUGAMES){
@@ -5380,7 +5381,7 @@ function renderDU(full){
    $("sub").innerHTML="Online duel. Send your friend this code:";
    $("view").innerHTML=bpv(`<div class="code">${esc(DNET.code.toUpperCase())}</div><p class="turn">${DNET.partner?"✅ "+esc(st.names[1])+" has joined.":"Waiting for your friend to join…"}</p>
     <div class="sel"><label>Game<select id="dg"><option value="mix">Mix of all games</option>${DUGAMES.map(g=>`<option value="${g}" ${S.game===g?"selected":""}>${DUNAME[g]}</option>`).join("")}<option value="bp">Bid &amp; Prove</option><option value="ro">Rondo</option><option value="t7">Top 10</option><option value="c4">Connect 4</option></select></label>
-    <label>Rounds<select id="dr">${[3,5,7].map(n=>`<option value="${n}" ${S.rounds===n?"selected":""}>${n} rounds</option>`).join("")}</select></label><label>Level<select id="dl"><option value="2" selected>Pro</option></select></label></div>`);
+    <label>Rounds<select id="dr">${[3,5,7].map(n=>`<option value="${n}" ${S.rounds===n?"selected":""}>${n} rounds</option>`).join("")}</select></label><label>Level<select id="dl">${[[0,"Easy"],[1,"Medium"],[2,"Pro"]].map(([v,n])=>`<option value="${v}" ${(S.lv??2)===v?"selected":""}>${n}</option>`).join("")}</select></label></div>`);
    if(S.game==="mix")$("dg").value="mix";else if(["bp","ro","t7"].includes(S.game))$("dg").value=S.game;
    $("play").innerHTML=`<button class="go big" id="dstart" ${DNET.partner?"":"disabled"}>Start duel</button><button class="skip" id="dleave">Leave lobby</button>`;
    const oneOff=v=>["bp","ro","t7"].includes(v);
@@ -5439,7 +5440,7 @@ function renderDU(full){
 // The host's phone owns the cup (st) and shares it; every other phone shares only its own round result.
 let CNET=null;
 const CUPMAX=8,PLACE=[10,8,6,5,4,3,2,1];
-const freshCU=()=>({st:null,loc:null,myName:"",game:"mix",rounds:5,lv:1});
+const freshCU=()=>({st:null,loc:null,myName:"",game:"mix",rounds:5,lv:2});
 const cuMe=()=>CNET&&CNET.sid;
 const cuProg=()=>{const L=G.cu.loc,sk2=seenPack(L?700:1300);return L?{mid:L.mid,r:L.r,done:!!L.done,res:L.res||null,act:G.cu.act||null,sk2}:(G.cu.act?{act:G.cu.act,sk2}:{sk2})};
 // round points by placing: solved beats not solved, then fewer clues, then faster; ties share the better place
@@ -5619,7 +5620,7 @@ function renderLC0(full){
    $("sub").innerHTML="Live Cup. Send your friends this code:";
    $("view").innerHTML=bpv(`<div class="code">${esc(CNET.code.toUpperCase())}</div><p class="turn">${st.pl.length} of ${CUPMAX} players</p>${list}${cuTotHTML(st,false)}
     <div class="sel"><label>Game<select id="cg"><option value="mix">Mix of all games</option><optgroup label="Everyone takes turns"><option value="t7" ${S.game==="t7"?"selected":""}>Top 10 · take turns</option><option value="ro" ${S.game==="ro"?"selected":""}>Rondo · take turns, say it out loud</option>${FB&&!ROOM?`<option value="bp" ${S.game==="bp"?"selected":""}>Bid &amp; Prove · 1 v 1 matches, drawn</option>`:""}</optgroup><optgroup label="Same puzzle for all at once">${RGAMES.map(g=>`<option value="${g}" ${S.game===g?"selected":""}>${GNAME[g]}</option>`).join("")}</optgroup></select></label>
-    <label>Rounds<select id="cr">${[3,5,7,10].map(n=>`<option value="${n}" ${S.rounds===n?"selected":""}>${n} rounds</option>`).join("")}</select></label><label>Rondo answers<select id="crm"><option value="0" ${S.rdm?"":"selected"}>Said out loud</option><option value="1" ${S.rdm?"selected":""}>Typed in</option></select></label><label>Level<select id="cl"><option value="2" selected>Pro</option></select></label></div>`);
+    <label>Rounds<select id="cr">${[3,5,7,10].map(n=>`<option value="${n}" ${S.rounds===n?"selected":""}>${n} rounds</option>`).join("")}</select></label><label>Rondo answers<select id="crm"><option value="0" ${S.rdm?"":"selected"}>Said out loud</option><option value="1" ${S.rdm?"selected":""}>Typed in</option></select></label><label>Level<select id="cl">${[[0,"Easy"],[1,"Medium"],[2,"Pro"]].map(([v,n])=>`<option value="${v}" ${(S.lv??2)===v?"selected":""}>${n}</option>`).join("")}</select></label></div>`);
    if(S.game==="mix")$("cg").value="mix";
    $("cg").addEventListener("change",e=>{S.game=e.target.value});$("cr").addEventListener("change",e=>{S.rounds=+e.target.value});$("cl").addEventListener("change",e=>{S.lv=+e.target.value});
    $("play").innerHTML=`<button class="go big" id="cstart" ${st.pl.length>1?"":"disabled"}>Start cup</button><button class="skip" id="cleave">Leave</button>`;
@@ -7589,7 +7590,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 12:45.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 21:02.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});
@@ -7598,6 +7599,16 @@ $("tBP").addEventListener("click",()=>{G.tab="bp";render()});
 $("tHL").addEventListener("click",()=>{G.tab="hl";render()});
 
 hot?.ready?hot.ready(start):start(hot?.data??{});
+// keep every phone on the newest version: check the live page now and then and reload when it changed (never in the middle of a round)
+(()=>{const mine=(document.getElementById("dnote")&&document.getElementById("dnote").textContent.match(/Version (\d\d\.\d\d\. \d\d:\d\d)/)||[])[1]||((document.documentElement.innerHTML.match(/Version (\d\d\.\d\d\. \d\d:\d\d)/)||[])[1]);
+ if(!mine||ROOM||!/^https?:/.test(location.protocol))return;let busy=false,newer=null;
+ const inRound=()=>RCTX&&RCTX.L&&!RCTX.L.done&&RCTX.tab===G.tab;
+ // "dd.mm. HH:MM", across new year: January is newer than December
+ const vk=v=>{const x=v.match(/(\d\d)\.(\d\d)\. (\d\d):(\d\d)/);return x?[+x[2],+x[1],+x[3],+x[4]]:null},vNewer=(a,b)=>{const A=vk(a),B=vk(b);if(!A||!B)return false;let ma=A[0],mb=B[0];if(ma<=6&&mb>=7)ma+=12;if(mb<=6&&ma>=7)mb+=12;const ka=((ma*32+A[1])*24+A[2])*60+A[3],kb=((mb*32+B[1])*24+B[2])*60+B[3];return ka>kb};
+ const apply=()=>{if(!newer||inRound())return;try{sessionStorage.setItem("ykbUpd",newer)}catch(e){}location.reload()};
+ const check=()=>{if(busy||document.hidden)return;busy=true;fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{const m=(t.match(/Version (\d\d\.\d\d\. \d\d:\d\d)/)||[])[1];if(m&&m!==mine&&vNewer(m,mine)&&(()=>{try{return sessionStorage.getItem("ykbUpd")!==m}catch(e){return true}})()){newer=m;apply()}}).catch(()=>{}).finally(()=>{busy=false})};
+ setTimeout(check,4000);setInterval(()=>{if(newer)apply();else check()},120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(newer)apply();else check()}});
+})();
 }
 </script>
 </body>

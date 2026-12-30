@@ -445,10 +445,14 @@ h1 span{color:var(--card)}
 .lgtd{margin:0 auto 12px;max-width:380px;font-size:15px;line-height:1.5;animation:lgtup .5s ease-out}
 .lgtdots{display:flex;gap:6px;justify-content:center;margin:0 0 12px}.lgtdots i{width:8px;height:8px;border-radius:50%;background:#ffffff44}.lgtdots i.on{background:#ffd21f;width:20px;border-radius:99px}
 @keyframes lgtpop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}@keyframes lgtup{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.tagbox{margin:10px 0 0;padding:10px;border-radius:12px;background:#00000022}.tagsw{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}.tagsw input{width:20px;height:20px}
+.tagf .msg{margin:6px 0}.tagb{margin:0 0 8px;padding:8px 12px;border-radius:99px;background:#ffd21f;color:#1a2a10;text-align:center;font-size:14px}
+.rmany{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}.rmany span{display:flex;gap:6px;align-items:center;padding:5px 10px;border-radius:99px;background:#00000026;font-size:13px}
+.rmany span b{color:#ffd21f}.rmany span.on{background:#ffd21f;color:#1a2a10}.rmany span.on b{color:#1a2a10}.rmany span.out{opacity:.4;text-decoration:line-through}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 02:32.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 12:45.</p>
 </section>
 </main>
 
@@ -1788,6 +1792,7 @@ function render0(){
  lvSync(t);
  if(t==="mp")renderMP();else if(t==="mx")renderMX();else if(t==="wa")renderWA();else if(t==="bp"){renderBP();cuBPDecor()}else if(t==="hl")renderHL();else if(t==="du")renderDU(true);else if(t==="lc")renderLC(true);else if(t==="dc")renderDC();else if(t==="lb")renderLB();else if(t==="fs")renderSolo("fs");else if(t==="tr")renderSolo("tr");else if(t==="lg")renderLG();else if(t==="wl")renderWL();else if(t==="md")renderMD();else if(t==="em"||t==="sn"||t==="sw"||t==="n5")renderSolo(t);else if(t==="ro")renderRO();else if(t==="t7")renderT7();else if(t==="c4")renderC4();else if(t==="fc")renderFC();else renderCP();
  if(["mx","wa","cp","tr","fs","hl","em","sn","sw","n5"].includes(t))onlineLink(t);
+ tagHook();
 }
 
 // a puzzle that hasn't been touched yet follows a level change made in another game
@@ -2561,7 +2566,7 @@ function apply(o,seat){
 }
 function changed(){if(NET&&NET.seat===0)publish();if(NET&&NET.cup&&NET.seat===0&&G.bp.stage==="result"&&G.bp.round>=1&&!NET.rep){NET.rep=1;cuBPReport(NET.cup.m,G.bp.score[0]>G.bp.score[1]?0:1)}render()}
 function bpRound(){
- const S=G.bp;S.round++;
+ const S=G.bp;if(S.round){tagStep(S,0);tagStep(S,1)}S.round++;
  if(S.cat===-1){
   const pl=poolOf(S);S.used=(S.used||[]).filter(i=>pl.includes(i));
   let left=pl.filter(i=>!S.used.includes(i));
@@ -4348,7 +4353,7 @@ function n5Controls(it,L){
  return guessForm(N5[it.i].t==="c"?(/countries/.test(N5[it.i].q)?"Type a country":"Type a club"):"Type a name","Guess",`<button class="skip" id="skip">Give up</button><p class="msg" role="status">${L.msg?esc(L.msg)+" · ":""}${info}</p><div class="tried">${L.tries.map(t=>`<s>${esc(t)}</s>`).join("")}</div>`,true);
 }
 function n5End(ctx){const {L}=ctx,n=L.found.length;if(n>=5)fxQ("big");if(N5T){clearInterval(N5T);N5T=null}ctx.finish({fail:!n,cost:5-n,label:`${n}/5 named`})}
-function n5Bind(ctx){
+function n5Bind(ctx){rResume(ctx);
  const {it,L}=ctx;
  if(N5T){clearInterval(N5T);N5T=null}
  N5T=setInterval(()=>{
@@ -4632,8 +4637,14 @@ const RSEC={kp:[60,45,40],tr:[75,60,45],fs:[60,45,30],t7:[90,75,60],ro:[120,90,7
 let RTT=null;
 const rLeft=(it,L)=>Math.max(0,Math.ceil(((L.t0||Date.now())+RSEC[it.g][ilv(it)]*1000-Date.now())/1000));
 const rClock=(it,L)=>RSEC[it.g]?`<p class="msg" style="text-align:center">⏱ <b id="rtt" class="${rLeft(it,L)<=10?"fxhot":""}">${rLeft(it,L)}</b> s</p>`:"";
+// a reload in the middle of a round: ask first (where the browser allows it) and give back up to 15 s of the time lost while reloading
+let RCTX=null;
+window.addEventListener("beforeunload",e=>{if(RCTX&&RCTX.L&&!RCTX.L.done&&RCTX.tab===G.tab&&!SPLASH){e.preventDefault();e.returnValue="";return ""}});
+function rResume(ctx){const L=ctx.L;RCTX=ctx;ctx.tab=G.tab;if(L.hid){const away=Date.now()-L.hid;if(away>0&&L.t0)L.t0+=Math.min(away,15000);delete L.hid;try{store()}catch(e){}}}
+window.addEventListener("pagehide",()=>{if(RCTX&&RCTX.L&&!RCTX.L.done){RCTX.L.hid=Date.now();try{store()}catch(e){}}});
 function rTimerStart(ctx){
  const {it,L}=ctx;if(RTT){clearInterval(RTT);RTT=null}
+ rResume(ctx);
  if(!RSEC[it.g]||L.done)return;
  const end=()=>{if(RTT){clearInterval(RTT);RTT=null}if(L.done)return;if(it.g==="t7"||it.g==="ro"){xrEnd(ctx);return}
   if(it.g==="hl"){ctx.finish({fail:!L.streak,cost:-L.streak,label:`Time's up · streak ${L.streak}`});return}
@@ -5123,7 +5134,7 @@ function swControls(it,L){
  if(L.ready)return `<button class="go big" id="swgo">Start</button>`;
  return `<div class="two"><button class="go big swno" id="swl">✗ No</button><button class="go big swyes" id="swr">✓ Yes</button></div><p class="msg" style="text-align:center">Swipe the card or use the buttons (← →)</p>`;
 }
-function swBind(ctx){
+function swBind(ctx){rResume(ctx);
  const {it,L}=ctx;SWCTX=ctx;
  if(L.ready){$("swgo").addEventListener("click",()=>{L.ready=false;L.t0=Date.now();ctx.redraw()});return}
  if(!L.cd&&!L.done&&Date.now()<L.t0+2500){L.cd=1;fxCountdown(ctx.label||GNAME.sw)}
@@ -7077,24 +7088,32 @@ function roFindClub(raw){
  const all=[...I.clubs.values()].map(x=>x.n);
  return all.find(n=>close(g,norm(n)))||all.find(n=>catMatch(raw,n,true))||null;
 }
-const freshRO=()=>({stage:"setup",say:0,names:["Player 1","Player 2"],score:[0,0],secs:15,chain:[],used:[],turn:0,first:0,end:0,pend:null,why:"",msg:""});
+const freshRO=()=>({stage:"setup",say:0,names:["Player 1","Player 2"],score:[0,0],secs:15,chain:[],used:[],turn:0,first:0,end:0,pend:null,why:"",msg:"",alive:null,out:[]});
+// Rondo with 3 to 6 players on one phone: who misses is out of the round, the last one left scores
+const roMany=S=>S.names.length>2;
+const roNext=(S,i)=>{const A=S.alive&&S.alive.length?S.alive:S.names.map((_,k)=>k);for(let k=1;k<=S.names.length;k++){const j=(i+k)%S.names.length;if(A.includes(j))return j}return i};
+const roJudge=S=>roMany(S)?roNext(S,S.turn):1-S.turn;
 function roRound(){
  const S=G.ro,I=rondoIndex(),pool=[...I.clubs.values()].filter(c=>c.p.size>=5);
  const club=pool[Math.floor(Math.random()*pool.length)].n;
- S.rn=(S.rn||0)+1;S.chain=[{k:"c",n:club}];S.used=[];S.turn=S.first;S.first=1-S.first;S.stage="play";S.pend=null;S.why="";S.msg="";S.end=Date.now()+CDMS+(S.rn===1?FXINTRO:0)+300+S.secs*1000;
+ S.rn=(S.rn||0)+1;S.chain=[{k:"c",n:club}];S.used=[];S.alive=S.names.map((_,k)=>k);S.out=[];S.turn=S.first%S.names.length;S.first=(S.first+1)%S.names.length;S.stage="play";S.pend=null;S.why="";S.msg="";S.end=Date.now()+CDMS+(S.rn===1?FXINTRO:0)+300+S.secs*1000;
 }
-function roLose(why){const S=G.ro;S.stage="over";S.why=why;S.score[1-S.turn]++;S.end=0}
-function roAccept(link){const S=G.ro;S.chain.push(link);if(link.k==="p"&&!link.v)S.used.push(norm(link.n));S.turn=1-S.turn;S.pend=null;S.msg="";S.stage="play";S.end=Date.now()+S.secs*1000}
+function roLose(why){const S=G.ro;
+ if(roMany(S)){const gone=S.turn;S.alive=S.alive.filter(k=>k!==gone);S.out=[...(S.out||[]),gone];S.pend=null;
+  if(S.alive.length<=1){S.stage="over";S.why=why;S.win=S.alive[0];S.score[S.win]=(S.score[S.win]||0)+1;S.end=0;return}
+  S.turn=roNext(S,gone);S.msg=`${why} ${S.names[gone]} is out.`;S.stage="play";S.end=Date.now()+S.secs*1000;return}
+ S.stage="over";S.why=why;S.win=1-S.turn;S.score[1-S.turn]++;S.end=0}
+function roAccept(link){const S=G.ro;S.chain.push(link);if(link.k==="p"&&!link.v)S.used.push(norm(link.n));tagStep(S,S.turn);S.turn=roMany(S)?roNext(S,S.turn):1-S.turn;S.pend=null;S.msg="";S.stage="play";S.end=Date.now()+S.secs*1000}
 // every move goes through here; seat is null on one phone, 0 for the host, 1 for the guest
 function roApply(o,seat){
  const S=G.ro,any=seat===null;
- if(o.a==="start"){if(!any&&seat!==0)return;if(S.stage!=="setup")return;S.secs=[10,15,20].includes(+o.secs)?+o.secs:15;S.say=o.say?1:0;S.score=[0,0];if(any&&o.names)S.names=o.names;roRound();return}
+ if(o.a==="start"){if(!any&&seat!==0)return;if(S.stage!=="setup")return;S.secs=[10,15,20].includes(+o.secs)?+o.secs:15;if(any&&o.names)S.names=o.names.slice(0,6);S.say=o.say&&S.names.length===2?1:0;S.score=S.names.map(()=>0);S.first=0;roRound();return}
  if(o.a==="next"){if(!any&&seat!==0)return;if(S.stage!=="over")return;roRound();return}
  if(o.a==="setup"){if(!any&&seat!==0)return;S.stage="setup";S.end=0;return}
  if(o.a==="give"){if(S.stage!=="play"||(!any&&seat!==S.turn))return;roLose(`${S.names[S.turn]} gave up.`);return}
  if(o.a==="said"){if(!S.say||S.stage!=="play"||(!any&&seat!==S.turn)||Date.now()<S.end-S.secs*1000)return;const last=S.chain[S.chain.length-1];roAccept({k:last.k==="c"?"p":"c",n:"🗣 "+S.names[S.turn],v:1});return}
  if(o.a==="wrong"){if(!S.say||S.stage!=="play"||S.chain.length<2||!S.chain[S.chain.length-1].v||(!any&&seat!==S.turn))return;S.turn=1-S.turn;roLose(`${S.names[S.turn]} said a wrong one.`);return}
- if(o.a==="judge"){if(S.stage!=="judge"||(!any&&seat!==1-S.turn))return;const last=S.chain[S.chain.length-1];
+ if(o.a==="judge"){if(S.stage!=="judge"||(!any&&seat!==roJudge(S)))return;const last=S.chain[S.chain.length-1];
   if(o.v)roAccept(S.pend);else roLose(S.pend.k==="p"?`${S.pend.n} never played for ${last.n}.`:`${last.n} never played for ${S.pend.n}.`);return}
  if(o.a!=="ans"||S.stage!=="play"||(!any&&seat!==S.turn)||Date.now()<S.end-S.secs*1000)return;
  const t=cleanTxt(o.t,40).trim();if(!norm(t)){S.msg="Type an answer first.";return}
@@ -7166,7 +7185,7 @@ const c4Low=(S,c)=>{for(let r=5;r>=0;r--)if(!S.B[r]||!S.B[r][c])return r;return 
 function c4Line(S,r,c){const p=S.B[r][c].p;for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){let L=[[r,c]];
  for(const s of [1,-1]){let y=r+dr*s,x=c+dc*s;while(y>=0&&y<6&&x>=0&&x<7&&S.B[y][x]&&S.B[y][x].p===p){L.push([y,x]);y+=dr*s;x+=dc*s}}
  if(L.length>=4)return L}return null}
-function c4Next(S,msg){S.turn=1-S.turn;S.col=-1;S.end=Date.now()+S.secs*1000;S.msg=msg||"";S.em=null}
+function c4Next(S,msg){tagStep(S,S.turn);S.turn=1-S.turn;S.col=-1;S.end=Date.now()+S.secs*1000;S.msg=msg||"";S.em=null}
 function c4Answer(S,raw){
  const X=c4Idx(),r=c4Low(S,S.col);if(r<0)return "This column is full.";
  const a=S.cols[S.col],b=S.rows[r],cand=[...X.I.pl.entries()].filter(([k,p])=>matches(raw,p.n,null,false,true));
@@ -7184,6 +7203,33 @@ function c4Answer(S,raw){
 }
 function c4Answers(S,r,c){const X=c4Idx(),A=X.S.get(S.cols[c]),B=X.S.get(S.rows[r]),out=[];if(!A||!B)return out;for(const k of A)if(B.has(k))out.push(X.I.pl.get(k).n);return out}
 function c4New(S){const g=c4Make();if(!g)return false;Object.assign(S,g,{B:Array.from({length:6},()=>Array(7).fill(null)),used:[],turn:S.first,col:-1,win:null,line:[],msg:"",em:null,pick:null,fx:0,last:null,stage:"play",rn:(S.rn||0)+1});S.end=Date.now()+S.secs*1000+3500;return true}
+// Tag team: in the games for two sides each side can be a team; the team members take turns
+const TAGG=["c4","ro","t7","bp"];
+const tagM=(S,i)=>S&&Array.isArray(S.tm)&&Array.isArray(S.tm[i])&&S.tm[i].length?[S.names[i],...S.tm[i]]:null;
+const tagWho=(S,i)=>{const m=tagM(S,i);return m?m[((S.tc&&S.tc[i])||0)%m.length]:null};
+function tagStep(S,i){if(tagM(S,i)){S.tc=Array.isArray(S.tc)?S.tc:[0,0];S.tc[i]=(S.tc[i]||0)+1}}
+function tagHook(){
+ const t=G.tab;if(!TAGG.includes(t)||SPLASH)return;const S=G[t];if(!S||(t==="ro"&&S.names.length>2))return;
+ const online=(XNET&&XNET.g===t)||(t==="bp"&&NET);
+ if(S.stage==="setup"){
+  if(online||!$("n0")||!$("n1")||$("tagbox"))return;
+  const on=!!(S.tm&&(S.tm[0].length||S.tm[1].length)),v=(i,j)=>esc((S.tm&&S.tm[i]&&S.tm[i][j])||"");
+  const box=document.createElement("div");box.id="tagbox";box.className="tagbox";
+  box.innerHTML=`<label class="tagsw"><input type="checkbox" id="tagon" ${on?"checked":""}> Play in teams (2 vs 2, 3 vs 3)</label>
+   <div id="tagf" class="tagf" ${on?"":"hidden"}><p class="msg">Team members take turns. Player 1 and Player 2 are the first of each team.</p>
+   <div class="two"><label>Team 1 · 2nd<input id="t0a" maxlength="16" value="${v(0,0)}"></label><label>Team 2 · 2nd<input id="t1a" maxlength="16" value="${v(1,0)}"></label></div>
+   <div class="two"><label>Team 1 · 3rd<input id="t0b" maxlength="16" value="${v(0,1)}" placeholder="optional"></label><label>Team 2 · 3rd<input id="t1b" maxlength="16" value="${v(1,1)}" placeholder="optional"></label></div></div>`;
+  const host=$("n1").closest(".sel,.two")||$("n1").parentElement;host.insertAdjacentElement("afterend",box);
+  const read=()=>{if(!$("tagon").checked){S.tm=null;return}S.tm=[[$("t0a").value,$("t0b").value],[$("t1a").value,$("t1b").value]].map(a=>a.map(x=>cleanName(x)).filter(Boolean));S.tc=[0,0]};
+  $("tagon").addEventListener("change",()=>{$("tagf").hidden=!$("tagon").checked;read()});box.querySelectorAll("input:not([type=checkbox])").forEach(x=>x.addEventListener("input",read));
+  return;
+ }
+ if(!tagM(S,0)&&!tagM(S,1))return;
+ const side=t==="bp"&&S.stage==="prove"?S.by:S.turn;if(side!==0&&side!==1)return;
+ const who=tagWho(S,side);if(!who||$("tagb"))return;
+ const team=(tagM(S,side)||[S.names[side]]).join(" & ");
+ $("view").insertAdjacentHTML("afterbegin",`<p class="tagb" id="tagb">🔄 <b>${esc(who)}</b> is up for ${esc(team)}</p>`);
+}
 // one move, made on this phone or sent by the guest; the host's phone (or the single phone) decides
 function c4Apply(o,seat){
  const S=G.c4||(G.c4=freshC4()),mine=seat===null||seat===S.turn;if(!o)return;
@@ -7265,27 +7311,29 @@ function renderC4(){
 function renderRO(){
  if(!G.ro)G.ro=freshRO();
  const S=G.ro,me=xme("ro"),nm=i=>esc(S.names[i])+(me===i?" (you)":""),mine=i=>me===null||me===i;
- $("meta").innerHTML=`<b>${S.score[0]}–${S.score[1]}</b>Score`;
+ $("meta").innerHTML=roMany(S)?`<b>${Math.max(0,...S.score.map(x=>x||0))}</b>Best`:`<b>${S.score[0]}–${S.score[1]}</b>Score`;
  const lost=XNET&&XNET.g==="ro"&&!XNET.partner?`<p class="msg warn">${me===0?"Your friend isn't connected.":"The host isn't connected."}</p>`:"";
  const leave=XNET&&XNET.g==="ro"?`<button class="skip" id="xleave">Leave online game</button>`:"";
  const bindLeave=()=>$("xleave")?.addEventListener("click",()=>xLeave("ro"));
  if(S.stage==="setup"){
   $("sub").innerHTML="A club comes up. Name a player who played there, then the other names another club of that player, and so on. No player twice. Miss, repeat or run out of time and the other scores.";
   if(me===1){$("view").innerHTML=bpv(onlineBar("ro")+lost+`<p class="turn">Waiting for ${esc(S.names[0])} to start…</p>`);$("play").innerHTML=leave;bindLeave();return}
-  $("view").innerHTML=bpv(onlineBar("ro")+lost+`<div class="sel">${me===null?`<label>Player 1<input id="n0" maxlength="16" value="${esc(S.names[0])}"></label><label>Player 2<input id="n1" maxlength="16" value="${esc(S.names[1])}"></label>`:""}
+  const np=me===null?Math.max(2,Math.min(6,G.roNp||S.names.length)):2;
+  $("view").innerHTML=bpv(onlineBar("ro")+lost+`<div class="sel">${me===null?`<label>Players<select id="rnp">${[2,3,4,5,6].map(n=>`<option value="${n}" ${np===n?"selected":""}>${n} players${n>2?" · last one standing":""}</option>`).join("")}</select></label>`+Array.from({length:np},(_,i)=>`<label>Player ${i+1}<input id="n${i}" maxlength="16" value="${esc(S.names[i]||`Player ${i+1}`)}"></label>`).join(""):""}
    <label>Time per answer<select id="rs">${[10,15,20].map(n=>`<option value="${n}" ${S.secs===n?"selected":""}>${n} seconds</option>`).join("")}</select></label>
    <label>Answers<select id="rsay"><option value="0" ${S.say?"":"selected"}>Typed in</option><option value="1" ${S.say?"selected":""}>Said out loud</option></select></label></div>`);
   $("play").innerHTML=`<button class="go big" id="rgo" ${me===0&&!XNET.partner?"disabled":""}>Start</button>`+offerOnline("ro")+leave;
-  $("rs").addEventListener("change",e=>{S.secs=+e.target.value});["n0","n1"].forEach((id,i)=>$(id)?.addEventListener("input",e=>{S.names[i]=e.target.value.slice(0,16)}));
-  $("rgo").addEventListener("click",()=>roDo({a:"start",secs:+$("rs").value,say:+$("rsay").value,names:me===null?[cleanName($("n0").value)||"Player 1",cleanName($("n1").value)||"Player 2"]:null}));
+  $("rs").addEventListener("change",e=>{S.secs=+e.target.value});Array.from({length:np},(_,i)=>$("n"+i)?.addEventListener("input",e=>{S.names[i]=e.target.value.slice(0,16)}));
+  $("rnp")?.addEventListener("change",e=>{G.roNp=+e.target.value;S.names=Array.from({length:G.roNp},(_,i)=>S.names[i]||`Player ${i+1}`);if(G.roNp>2)S.tm=null;render()});
+  $("rgo").addEventListener("click",()=>roDo({a:"start",secs:+$("rs").value,say:+$("rsay").value,names:me===null?Array.from({length:np},(_,i)=>cleanName($("n"+i).value)||`Player ${i+1}`):null}));
   bindOffer("ro");bindLeave();return;
  }
  const chain=`<div class="rchain">${S.chain.map(x=>`<span class="${x.k}">${esc(x.n)}</span>`).join('<i>→</i>')}</div>`;
- const last=S.chain[S.chain.length-1],board=`<div class="score"><span>${nm(0)}<b>${S.score[0]}</b></span><span><b>${S.score[1]}</b>${nm(1)}</span></div>`;
+ const last=S.chain[S.chain.length-1],board=roMany(S)?`<div class="rmany">${S.names.map((n,i)=>`<span class="${i===S.turn&&S.stage!=="over"?"on":""} ${(S.alive||[]).includes(i)||S.stage==="over"&&S.win===i?"":"out"}">${esc(n)}<b>${S.score[i]||0}</b></span>`).join("")}</div>`:`<div class="score"><span>${nm(0)}<b>${S.score[0]}</b></span><span><b>${S.score[1]}</b>${nm(1)}</span></div>`;
  if(S.stage==="play"){
   if(S.rn&&G.roSeen!==S.rn&&S.chain.length===1&&S.end-Date.now()>S.secs*1000+600){G.roSeen=S.rn;
    fxCountdown("Rondo",S.rn===1?{t:"RONDO",a:S.names[0],b:S.names[1],s:S.secs+" s per answer · no player twice"}:null)}
-  const said=last.v,need=said?(last.k==="p"?`a club of the player ${esc(S.names[1-S.turn])} just said`:`a player of the club ${esc(S.names[1-S.turn])} just said`):last.k==="c"?`a player who played for <b>${esc(last.n)}</b>`:`another club <b>${esc(last.n)}</b> played for`;
+  const said=last.v,pv=roMany(S)?S.names[S.turn]:S.names[1-S.turn],need=said?(last.k==="p"?`a club of the player ${esc(pv)} just said`:`a player of the club ${esc(pv)} just said`):last.k==="c"?`a player who played for <b>${esc(last.n)}</b>`:`another club <b>${esc(last.n)}</b> played for`;
   $("sub").innerHTML=`Chain of ${S.chain.length}`;
   $("view").innerHTML=bpv(lost+board+chain+`<p class="turn"><b>${esc(S.names[S.turn])}</b>, name ${need}.</p><p class="rot" id="rot"></p>`);
   if(mine(S.turn)&&S.say){
@@ -7302,17 +7350,17 @@ function renderRO(){
  if(S.stage==="judge"){
   const q=S.pend.k==="p"?`Did <b>${esc(S.pend.n)}</b> play for <b>${esc(last.n)}</b>?`:`Did <b>${esc(last.n)}</b> play for <b>${esc(S.pend.n)}</b>?`;
   $("sub").innerHTML="The game doesn't know this one.";
-  $("view").innerHTML=bpv(lost+chain+`<p class="turn">${q}</p><p class="msg"><b>${esc(S.names[1-S.turn])}</b> decides. Be fair!</p>`);
-  if(mine(1-S.turn)){
+  $("view").innerHTML=bpv(lost+chain+`<p class="turn">${q}</p><p class="msg"><b>${esc(S.names[roJudge(S)])}</b> decides. Be fair!</p>`);
+  if(mine(roJudge(S))){
    $("play").innerHTML=`<div class="two"><button class="skip big" id="rno">✗ No</button><button class="go big" id="ryes">✓ Yes</button></div>`+leave;
    $("ryes").addEventListener("click",()=>roDo({a:"judge",v:1}));$("rno").addEventListener("click",()=>roDo({a:"judge",v:0}));
-  }else $("play").innerHTML=`<p class="msg">Waiting for ${esc(S.names[1-S.turn])} to decide…</p>`+leave;
+  }else $("play").innerHTML=`<p class="msg">Waiting for ${esc(S.names[roJudge(S)])} to decide…</p>`+leave;
   bindLeave();return;
  }
- const w=1-S.turn,txt=`Rondo · ${BRAND}\nChain of ${S.chain.length}: ${S.chain.map(x=>x.n).join(" → ")}\n${S.names[0]} ${S.score[0]}–${S.score[1]} ${S.names[1]}`;
+ const w=roMany(S)?S.win:1-S.turn,sc=roMany(S)?S.names.map((n,i)=>`${n} ${S.score[i]||0}`).join(" · "):`${S.names[0]} ${S.score[0]}–${S.score[1]} ${S.names[1]}`,txt=`Rondo · ${BRAND}\nChain of ${S.chain.length}: ${S.chain.map(x=>x.n).join(" → ")}\n${sc}`;
  $("sub").innerHTML=esc(S.why);
  $("view").innerHTML=bpv(lost+board+chain);
- $("play").innerHTML=endBlock(me===null?`Point to ${S.names[w]}`:me===w?"You win the point!":`Point to ${S.names[w]}`,`Chain of ${S.chain.length}`,`${S.names[0]} ${S.score[0]}–${S.score[1]} ${S.names[1]}`,txt,me===1?"Waiting for host…":"Next round")+(me===1?"":`<button class="skip" id="rset">Change ${me===null?"players or ":""}time</button>`)+leave;
+ $("play").innerHTML=endBlock(me===null?`Point to ${S.names[w]}`:me===w?"You win the point!":`Point to ${S.names[w]}`,`Chain of ${S.chain.length}`,sc,txt,me===1?"Waiting for host…":"Next round")+(me===1?"":`<button class="skip" id="rset">Change ${me===null?"players or ":""}time</button>`)+leave;
  bindEnd(txt,()=>roDo({a:"next"}));if(me===1)$("next").disabled=true;
  $("rset")?.addEventListener("click",()=>roDo({a:"setup"}));bindLeave();
 }
@@ -7459,7 +7507,7 @@ function t7List(){const S=G.t7;S.li=S.pick>=0?S.pick:T7POOL[rnd(T7POOL.length,T7
 function t7Next(){
  const S=G.t7,L=TOP7[S.li].l;
  if(S.found.length>=L.length||(!S.lives[0]&&!S.lives[1])){S.stage="over";S.end=0;return}
- const o=1-S.turn;if(S.lives[o])S.turn=o;
+ const o=1-S.turn;tagStep(S,S.turn);if(S.lives[o])S.turn=o;
  S.end=Date.now()+S.secs*1000;
 }
 function t7Apply(o,seat){
@@ -7541,7 +7589,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 02:32.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 12:45.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

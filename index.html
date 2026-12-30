@@ -452,7 +452,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 21:02.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 00:45.</p>
 </section>
 </main>
 
@@ -1439,11 +1439,14 @@ const dateKey=()=>{const d=today();return d.getFullYear()+"-"+(d.getMonth()+1)+"
 const BAGS={};
 // shuffled deck per game size: every puzzle comes once before any repeats
 // every puzzle a player has seen, in any game or mode, so nothing comes twice on this account
-let SEENX=null,LGMODE=false;
+let SEENX=null,LGMODE=false,XIEASY=false;
 // league rounds should be hard but fair: well-known teams and players only
 let LGKN=null,LGXIL=null,LGEML=null;
 const lgKnown=n=>{if(!LGKN){LGKN=new Set();P.forEach(p=>LGKN.add(p.n));[...SN,...SNE].forEach(x=>LGKN.add(x[0]));T.forEach(t=>LGKN.add(t.n))}return LGKN.has(n)};
 const LGXT=new Set(["Arsenal","Chelsea","Manchester United","Manchester City","Liverpool","Tottenham","Real Madrid","Barcelona","Atlético Madrid","Bayern Munich","Borussia Dortmund","Juventus","Inter","AC Milan","Milan","Roma","Napoli","Paris Saint-Germain","Ajax","Porto","Benfica","Monaco","Marseille","Bayer Leverkusen","Atalanta","Sevilla","Valencia","Brazil","Spain","Argentina","Germany","Portugal","France","England","Italy","Netherlands","Croatia","Belgium","Uruguay"]);
+const XIEZ={};
+// line-ups of well-known teams with enough well-known players to hide (lv+1 of them)
+const xiEasy=lv=>XIEZ[lv]||(XIEZ[lv]=(()=>{const need=Math.min(3,(lv|0)+1),L=XI.map((x,i)=>i).filter(i=>LGXT.has(XI[i].t)&&XI[i].h.filter(lgKnown).length>=need);return L.length>=20?L:lgXI()})());
 const lgXI=()=>LGXIL||(LGXIL=XI.map((x,i)=>i).filter(i=>LGXT.has(XI[i].t)&&XI[i].h.filter(lgKnown).length>=2));
 const lgEM=()=>LGEML||(LGEML=EMPOOL.filter(i=>{const q=EMO[i];if(/Stadium|mascot|symbol|trademark|Trophy/i.test(q.k))return false;if(/Player/i.test(q.k))return lgKnown(q.a);return true}));
 const seenHas=k=>{if(SEENX&&SEENX.has(k))return true;return !!(saved.seen&&saved.seen[k])};
@@ -1538,9 +1541,9 @@ const V=3;
 function dailyMP(){const k=dateKey();return saved.day&&saved.day.key===k&&saved.day.v===V?saved.day.S:freshMP(ORDER[dayNo()%ORDER.length])}
 function freshMX(not){
  const lv=LV(),want=lv+1;
- const i=rnd(XI.length,not,"mx",i=>"xi:"+i),flat=XI[i].r.flat();
- // hide the less obvious players this line-up is known for
- const pool=XI[i].h.map(n=>flat.indexOf(n)).filter(j=>j>=0);
+ const LX=xiEasy(lv),i=LX[rnd(LX.length,not==null?not:LX.indexOf(not),"mx",k=>"xi:"+LX[k])],flat=XI[i].r.flat();
+ // hide well-known players of well-known teams (not reserves nobody remembers)
+ let pool=XI[i].h.filter(lgKnown).map(n=>flat.indexOf(n)).filter(j=>j>=0);if(pool.length<want)pool=XI[i].h.map(n=>flat.indexOf(n)).filter(j=>j>=0);
  const pick=[];while(pick.length<want&&pick.length<pool.length){const j=pool[Math.floor(Math.random()*pool.length)];if(!pick.includes(j))pick.push(j)}
  return {i,lv,hide:pick.sort((a,b)=>a-b),found:[],lives:3,tries:[],done:false,msg:""};
 }
@@ -1596,7 +1599,7 @@ const BRAND="You Know Ball? Prove It.";
 // id, title (first part, highlighted part), icon, one line
 const GAMES=[["dc","Daily","Cup","📅","5 Pro puzzles a day, against the clock. One try. Leaderboard."],["md","","Matchday","⚡","Every weekend: up to 20 duels, live events, one table."],["lc","Live","Cup","🏆","Up to 8 friends, same puzzles, live table."],["du","Online","Duel","1v1","Any game 1 v 1 against a friend, online."],["lg","Online","League","🏟️","Leagues with your friends. Weekly draw, one match a day, play it when you like."],["wl","Weekend","League","⭐","Test: qualify in duels, open packs, pick a 5-a-side team for the real Premier League matchweek."],["lb","","Leaderboard","🏅","Daily Cup points: today, this week, all time."],["fc","Fan","Check","♥","Pick your club. 10 random rounds about it."],["n5","Name","5","5","Name any 5 from a list. Against the clock."],["tr","Forgotten","Transfers","⇄","Guess the player from a transfer you forgot."],["fs","Final","Score","2–1","Famous matches: guess the final score."],["mx","Missing","XI","XI","Line-ups with gaps. Names or flags, against the clock."],["wa","Who Am","I?","WHO","Facts and team-mates as clues. Two minutes."],["cp","Career","Path","→","Just the clubs, in order. One minute."],["bp","Bid &","Prove","VS","Bluff your mate, then prove it against the clock."],["ro","Rondo","Chain","⟳","Club, player, club… no player twice. Two players."],["t7","Top","10","10","Name the list. The lower the spot, the more points."],["c4","Connect","4","4","Four in a row: name a player who fits the club and the row."],["sw","Swipe","It","⇆","A question, then swipe the cards. Against the clock."],["sn","Shirt","Numbers","#","Guess the number he wore."],["em","Emoji","Riddles","😈","Which club or player do the emojis stand for?"]];
 // modes switched off for now (Matchday stays in the code)
-const HIDDEN=["md"];
+const HIDDEN=["md","em"];
 let SPLASH=true;
 function renderSplash(){
  $("meta").innerHTML="";$("sub").innerHTML="";
@@ -4059,8 +4062,10 @@ const TRL=["Transfer 🔁","The deal 📝","Numbers 📊","Who ⚽","Giveaway �
 const trPool=lv=>{const out=[];TR.forEach((x,i)=>{if(lv===2?x.d>0:lv===1?x.d<2:x.d===0)out.push(i)});return out};
 const HG={wa:()=>T,tr:()=>TR};
 const RGAMES=["wa","cp","tr","mx","mf","fs","em","sn","sw","n5"];
+// games drawn from 31 Dec 2026: no Emoji, Career Picker instead (RGAMES stays for older items and past cups)
+const RGAMES2=["wa","cp","tr","mx","mf","fs","kp","sn","sw","n5"];
 // Live Cup also plays Top 10 (in turns) and Rondo (solo); not in Daily Cup or Matchday
-const CUGAMES=[...RGAMES,"t7","ro"],CUSEL=[...CUGAMES,"bp"];
+const CUGAMES=[...RGAMES2,"t7","ro"],CUSEL=[...CUGAMES,"bp"];
 // a seeded random source, so the Daily Cup is the same for everyone
 const seeded=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 /* ---------- Name 5: name any 5 from a list, against the clock ---------- */
@@ -4485,6 +4490,9 @@ function rItem(g,rand,lv=1,sec){
   let guard=0;while(h.length<lv+1&&h.length<pool.length&&guard++<80){const j=pool[Math.floor(Math.random()*pool.length)];if(!h.includes(j))h.push(j)}
   return {g,lv,i,h:h.sort((a,b)=>a-b)}}
  if(g==="em"&&LGMODE&&!rand){const LE=lgEM();return {g,lv,i:LE[pick(LE.length,"r-eml",k=>"em:"+LE[k])]}}
+ if(g==="mx"&&(XIEASY||(!rand&&!old))){const LX=xiEasy(lv),i=LX[pick(LX.length,"r-mxe",k=>"xi:"+LX[k])],flat=XI[i].r.flat(),pool=XI[i].h.filter(lgKnown).map(n=>flat.indexOf(n)).filter(j=>j>=0),h=[];
+  let guard=0;while(h.length<lv+1&&h.length<pool.length&&guard++<80){const j=pool[Math.floor((rand||Math.random)()*pool.length)];if(!h.includes(j))h.push(j)}
+  return {g,lv,i,h:h.sort((a,b)=>a-b)}}
  if(g==="mx"){const i=pick(rand&&XICAP?XICAP:old?old.xi:XI.length,"r-mx",v=>"xi:"+v),flat=XI[i].r.flat(),pool=XI[i].h.map(n=>flat.indexOf(n)).filter(j=>j>=0),h=[];
   let guard=0;while(h.length<lv+1&&h.length<pool.length&&guard++<80){const j=pool[Math.floor((rand||Math.random)()*pool.length)];if(!h.includes(j))h.push(j)}
   return {g,lv,i,h:h.sort((a,b)=>a-b)}}
@@ -5178,7 +5186,7 @@ function renderSolo(g){
 // The host's phone owns the match (st) and shares it; the guest shares only its own round result.
 // Online goes through Claude's room inside Claude, or Firebase anywhere else.
 let DNET=null;
-const DUGAMES=RGAMES;
+const DUGAMES=RGAMES2;
 const DUNAME=GNAME;
 const freshDU=()=>({st:null,loc:null,myName:"",game:"mix",rounds:3,lv:2});
 const shuffled=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -5993,12 +6001,12 @@ function dcItems(day){
  if(day==="20261229")return DCMEMO[day]=[{"g":"wa","lv":2,"i":187},{"g":"fs","lv":2,"i":92},{"g":"em","lv":2,"i":86},{"g":"n5","lv":2,"i":164},{"g":"mx","lv":2,"i":17,"h":[1,4,8]}];
  const used=new Set();
  if(day>DCEPOCH)for(let n=1;n<=400;n++){const d=lgShift(day,-n);if(d<DCEPOCH)break;dcItems(d).forEach(it=>used.add(rKey(it)))}
- const rand=seeded(+day*7919+4),games=[...RGAMES];
+ const rand=seeded(+day*7919+4),games=[...(day>="20261231"?RGAMES2:RGAMES)];
  for(let i=games.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[games[i],games[j]]=[games[j],games[i]]}
  const pick=games.slice(0,5);
  if(pick.includes("mx")&&pick.includes("mf"))pick[pick.indexOf("mf")]=games[5];
- const cap=XICAP;XICAP=day<"20261227"?79:0;CPKEEP=day==="20261227"?1:day<="20261228"?2:0;
- try{return DCMEMO[day]=pick.map(g=>rItemU(g,rand,day>=DCPRO?2:undefined,used))}finally{XICAP=cap;CPKEEP=0}
+ const cap=XICAP;XICAP=day<"20261227"?79:0;CPKEEP=day==="20261227"?1:day<="20261228"?2:0;XIEASY=day>="20261231";
+ try{return DCMEMO[day]=pick.map(g=>rItemU(g,rand,day>=DCPRO?2:undefined,used))}finally{XICAP=cap;CPKEEP=0;XIEASY=false}
 }
 let DCLB=null,DCREF=null,DCPOST=false;
 function dcBoard(day){
@@ -6395,8 +6403,9 @@ const lgWheel=(c,L)=>{let a=(c+1)*2654435761>>>0;const r=()=>{a=a+0x6D2B79F5>>>0
  const b=[...(L||LGCATS2)];for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 // from 30 Dec 2026 without Top 10 (lists too long for a league round); earlier days stay as they were
 const LGCATS3=LGCATS2.filter(g=>g!=="t7");
+const LGCATS4=[...LGCATS3.filter(g=>g!=="em"&&g!=="sw"),"kp"];
 const lgCats=day=>{if(day<="20261228")return lgCatsOld(day);
- const L=day>="20261230"?LGCATS3:LGCATS2,n=L.length,pos=(lgDayNo(day)-lgDayNo(day>="20261230"?"20261230":"20261229"))*4,out=[];
+ const L=day>="20261231"?LGCATS4:day>="20261230"?LGCATS3:LGCATS2,n=L.length,pos=(lgDayNo(day)-lgDayNo(day>="20261231"?"20261231":day>="20261230"?"20261230":"20261229"))*4,out=[];
  for(let p=pos;out.length<4&&p<pos+3*n;p++){const g=lgWheel(Math.floor(p/n),L)[p%n];if(!out.includes(g))out.push(g)}
  // test week: Career Picker takes Swipe It's place
  return day>="20261231"&&day<="20270103"?out.map(g=>g==="sw"?"kp":g):out};
@@ -7590,7 +7599,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${EMPOOL.length} emoji riddles, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 30.12. 21:02.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 00:45.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

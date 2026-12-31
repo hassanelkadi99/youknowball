@@ -452,7 +452,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 00:45.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 17:45.</p>
 </section>
 </main>
 
@@ -6534,18 +6534,20 @@ function lgTable(code,D,w){
 // my puzzles for a matchday: today's four games plus one question about my club, all Pro and none I've seen
 // the four game rounds of one league match are the same for both players (only the club question differs):
 // the first of the two draws them from puzzles neither has seen and stores them, the other one plays the same
+let LGSHW="";
 function lgShared(code,day,me,op){
  return new Promise(done=>{
-  if(!FB||ROOM||!op)return done(null);
+  LGSHW="";if(!FB||ROOM||!op){LGSHW=!FB?"no server connection":"";return done(null)}
   const ref=FB.ref(`leagues/${code}/q/${day}_${lgPair(me,op)}`),parse=v=>{try{const a=JSON.parse(v),b=Array.isArray(a)&&a.length===4?a.map(rValid):null;return b&&b.every(Boolean)?b:null}catch(e){return null}};
   fbTO(ref.once("value").then(x=>x.val(),()=>undefined),8000,undefined).then(v=>{
-   const have=typeof v==="string"&&parse(v);if(have)return done(have);
+   if(v===undefined)LGSHW="server didn't answer";
+   const have=typeof v==="string"&&parse(v);if(have)return done({it:have,ok:1});if(typeof v==="string")LGSHW="stored questions unreadable";
    fbTO(FB.ref("seen/"+op+"/d").once("value").then(x=>x.val(),()=>null),6000,null).then(sv=>{
     let opp=new Set();try{if(typeof sv==="string")opp=seenUnpack(JSON.parse(sv))}catch(e){}
     let items;const keep=SEENX;SEENX=opp;LGMODE=true;try{items=lgCats(day).map(g=>rItem(g,null,1))}finally{SEENX=keep;LGMODE=false}
     const val=JSON.stringify(items);
     // if both start at the same moment, the one stored first wins and both play that
-    fbTO(ref.transaction(cur=>cur===null?val:undefined).then(r=>{const got=r&&r.snapshot&&r.snapshot.val();return typeof got==="string"&&parse(got)},()=>null),8000,null).then(a=>done(a||items));
+    fbTO(ref.transaction(cur=>cur===null?val:undefined).then(r=>{const got=r&&r.snapshot&&r.snapshot.val();return typeof got==="string"&&parse(got)},e=>{LGSHW=/permission/i.test(String(e&&(e.code||e.message)))?"Firebase rules missing (q)":"couldn't store: "+String(e&&(e.code||e.message)||"error").slice(0,40);return null}),8000,null).then(a=>{if(!a&&!LGSHW)LGSHW="no answer when storing";done(a?{it:a,ok:1}:{it:items,ok:0})});
    })});
  });
 }
@@ -6709,7 +6711,8 @@ function renderLGOne(code){
  // today
  // my own rounds of today's match: how many I solved, and each round
  const myRounds=()=>{const r=op?lgRec(D,today,me,op,me):null;if(!r)return "";const P=saved.lgPlay&&saved.lgPlay.code===code&&saved.lgPlay.day===today?saved.lgPlay:null,n=r.length,ok=r.filter(x=>x&&!x.fail).length;
-  return `<p class="msg">Your result: <b>${ok} of ${n}</b> rounds solved.</p><div class="got">${r.map((x,i)=>{const it=P&&P.items&&P.items[i],g=it?(it.own?"♥ "+FCN[it.g==="cp"?"cp":it.g]:GNAME[it.g]):(x&&x.n)||lgCatNames(D,today,me)[i]||"Round";return `<span>${i+1}. ${esc(g)}: ${x?(x.fail?"✗ ":"✓ ")+esc(x.label||""):"–"}</span>`}).join("")}</div>`};
+  const shq=P&&P.code===code&&P.day===today?(P.sh?`<p class="msg">✓ Same 4 questions as your opponent (only the club question is your own).</p>`:`<p class="msg warn">⚠ This match had its own questions${P.shw?`: ${esc(P.shw)}`:""}.</p>`):"";
+  return `<p class="msg">Your result: <b>${ok} of ${n}</b> rounds solved.</p>${shq}<div class="got">${r.map((x,i)=>{const it=P&&P.items&&P.items[i],g=it?(it.own?"♥ "+FCN[it.g==="cp"?"cp":it.g]:GNAME[it.g]):(x&&x.n)||lgCatNames(D,today,me)[i]||"Round";return `<span>${i+1}. ${esc(g)}: ${x?(x.fail?"✗ ":"✓ ")+esc(x.label||""):"–"}</span>`}).join("")}</div>`};
  let todayH="";
  if(op===undefined)todayH=`<p class="msg">${lgLate(D,me)?"You joined after 20:00. Your first match is tomorrow.":"No match for you today."}</p>`;
  else if(op===null)todayH=`<p class="turn">Today: bye. No match for you today.</p>`;
@@ -6736,7 +6739,7 @@ function renderLGOne(code){
  $("lgplay")?.addEventListener("click",()=>{let P=saved.lgPlay;const go=()=>{saved.lgPlay.go=true;store();render();window.scrollTo(0,0)};
   if(P&&P.code===code&&P.day===today&&P.opp===op){go();return}
   const b=$("lgplay");if(b){b.disabled=true;b.textContent="Getting your match ready…"}
-  lgShared(code,today,me,op).then(sh=>{saved.lgPlay={code,day:today,opp:op,items:lgItems(today,sh),r:0,res:[],L:null,sh:sh?1:0};go()})});
+  lgShared(code,today,me,op).then(sh=>{saved.lgPlay={code,day:today,opp:op,items:lgItems(today,sh&&sh.it),r:0,res:[],L:null,sh:sh&&sh.ok?1:0,shw:sh&&sh.ok?"":LGSHW};go()})});
  $("lgback").addEventListener("click",()=>{G.lgv=null;render();window.scrollTo(0,0)});
  $("lgshare").addEventListener("click",()=>{const t=`Join my league "${info.name||"League"}" on ${BRAND}: code ${code.toUpperCase()}`;(navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)).then(()=>{$("lgshare").textContent="Copied ✓"}).catch(()=>{})});
  $("lgleave").addEventListener("click",()=>{if(!confirm("Leave this league?"))return;const D0=LGALL[code];if(D0&&lgGo(D0)&&D0.m&&D0.m[me])FB.ref(`leagues/${code}/m/${me}`).update({left:Date.now()}).catch(()=>{});else FB.ref(`leagues/${code}/m/${me}`).remove().catch(()=>{});lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;render()});
@@ -7599,7 +7602,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 00:45.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 17:45.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

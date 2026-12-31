@@ -449,10 +449,11 @@ h1 span{color:var(--card)}
 .tagf .msg{margin:6px 0}.tagb{margin:0 0 8px;padding:8px 12px;border-radius:99px;background:#ffd21f;color:#1a2a10;text-align:center;font-size:14px}
 .rmany{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}.rmany span{display:flex;gap:6px;align-items:center;padding:5px 10px;border-radius:99px;background:#00000026;font-size:13px}
 .rmany span b{color:#ffd21f}.rmany span.on{background:#ffd21f;color:#1a2a10}.rmany span.on b{color:#1a2a10}.rmany span.out{opacity:.4;text-decoration:line-through}
+.h2q{margin:-6px 0 12px;text-align:center;font-size:13px;color:#b9f5a6}.h2q.bad{color:#ffb4a8}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 17:45.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 18:20.</p>
 </section>
 </main>
 
@@ -6657,9 +6658,11 @@ function lgH2H(D,day,x,y,nm){
  for(let i=0;i<n;i++){const a=ra&&ra[i],b=rb&&rb[i],w=lgRound(a||ph,b||ph),pa=lgPts(a||ph),pb=lgPts(b||ph),why=w>=0&&pa!==null&&pb!==null&&pa===pb;
   const ca=a&&a.n||nx[i]||"",cb=b&&b.n||ny[i]||"",cat=ca&&cb&&ca!==cb?`${ca} / ${cb}`:ca||cb||`Round ${i+1}`;
   rows+=`<div class="h2r"><p class="h2k">${i+1}. ${esc(cat)}</p><div class="h2g">${cell(ra,a,w===0,why)}<span class="h2s">${w===0?"1–0":w===1?"0–1":"0–0"}</span>${cell(rb,b,w===1,why)}</div></div>`}
+ let same=0,diff=0;for(let i=0;i<n;i++){const a=ra&&ra[i],b=rb&&rb[i];if(!a||!b||!a.a||!b.a||/^♥/.test(a.n||"")||/^♥/.test(b.n||""))continue;if(a.a===b.a)same++;else diff++}
+ const shn=same+diff?(diff?`<p class="h2q bad">⚠ Different questions in this match</p>`:`<p class="h2q">✓ Same questions for both (club question aside)</p>`):"";
  const ov=document.createElement("div");ov.className="h2hov";
  ov.innerHTML=`<div class="h2hbox" role="dialog" aria-label="Head to head"><button class="h2x" aria-label="Close">✕</button><p class="h2d">${esc(lgFmt(day))}</p>
-  <div class="h2h"><b>${esc(nm(x))}</b><span>${R.sa}–${R.sb}</span><b>${esc(nm(y))}</b></div>${R.wo?`<p class="h2d">Won without a match: one player didn't play in time.</p>`:""}
+  <div class="h2h"><b>${esc(nm(x))}</b><span>${R.sa}–${R.sb}</span><b>${esc(nm(y))}</b></div>${shn}${R.wo?`<p class="h2d">Won without a match: one player didn't play in time.</p>`:""}
   ${rows}<p class="h2n">Each round: more points wins it. Same points: the faster player wins it. No points on both sides: 0–0.</p></div>`;
  const close=()=>ov.remove();ov.addEventListener("click",e=>{if(e.target===ov)close()});ov.querySelector(".h2x").addEventListener("click",close);
  document.body.appendChild(ov);
@@ -6711,7 +6714,7 @@ function renderLGOne(code){
  // today
  // my own rounds of today's match: how many I solved, and each round
  const myRounds=()=>{const r=op?lgRec(D,today,me,op,me):null;if(!r)return "";const P=saved.lgPlay&&saved.lgPlay.code===code&&saved.lgPlay.day===today?saved.lgPlay:null,n=r.length,ok=r.filter(x=>x&&!x.fail).length;
-  const shq=P&&P.code===code&&P.day===today?(P.sh?`<p class="msg">✓ Same 4 questions as your opponent (only the club question is your own).</p>`:`<p class="msg warn">⚠ This match had its own questions${P.shw?`: ${esc(P.shw)}`:""}.</p>`):"";
+  const shq=P&&P.code===code&&P.day===today&&P.shw!==undefined?(P.sh?`<p class="msg">✓ Same 4 questions as your opponent (only the club question is your own).</p>`:`<p class="msg warn">⚠ This match had its own questions${P.shw?`: ${esc(P.shw)}`:""}.</p>`):"";
   return `<p class="msg">Your result: <b>${ok} of ${n}</b> rounds solved.</p>${shq}<div class="got">${r.map((x,i)=>{const it=P&&P.items&&P.items[i],g=it?(it.own?"♥ "+FCN[it.g==="cp"?"cp":it.g]:GNAME[it.g]):(x&&x.n)||lgCatNames(D,today,me)[i]||"Round";return `<span>${i+1}. ${esc(g)}: ${x?(x.fail?"✗ ":"✓ ")+esc(x.label||""):"–"}</span>`}).join("")}</div>`};
  let todayH="";
  if(op===undefined)todayH=`<p class="msg">${lgLate(D,me)?"You joined after 20:00. Your first match is tomorrow.":"No match for you today."}</p>`;
@@ -7602,7 +7605,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 17:45.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 18:20.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

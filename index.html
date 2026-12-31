@@ -450,10 +450,11 @@ h1 span{color:var(--card)}
 .rmany{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}.rmany span{display:flex;gap:6px;align-items:center;padding:5px 10px;border-radius:99px;background:#00000026;font-size:13px}
 .rmany span b{color:#ffd21f}.rmany span.on{background:#ffd21f;color:#1a2a10}.rmany span.on b{color:#1a2a10}.rmany span.out{opacity:.4;text-decoration:line-through}
 .h2q{margin:-6px 0 12px;text-align:center;font-size:13px;color:#b9f5a6}.h2q.bad{color:#ffb4a8}
+.lgupd{margin:10px 0;padding:12px;border-radius:14px;background:#ffd21f;color:#1a2a10;text-align:center}.lgupd p{margin:0 0 10px}.lgupd .go{background:#14532d;color:#fff}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 18:20.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 19:02.</p>
 </section>
 </main>
 
@@ -6742,7 +6743,9 @@ function renderLGOne(code){
  $("lgplay")?.addEventListener("click",()=>{let P=saved.lgPlay;const go=()=>{saved.lgPlay.go=true;store();render();window.scrollTo(0,0)};
   if(P&&P.code===code&&P.day===today&&P.opp===op){go();return}
   const b=$("lgplay");if(b){b.disabled=true;b.textContent="Getting your match ready…"}
-  lgShared(code,today,me,op).then(sh=>{saved.lgPlay={code,day:today,opp:op,items:lgItems(today,sh&&sh.it),r:0,res:[],L:null,sh:sh&&sh.ok?1:0,shw:sh&&sh.ok?"":LGSHW};go()})});
+  // everyone plays the match on the newest version (same questions, same rules)
+  fbTO(YKBFRESH(),6000,true).then(fresh=>{if(!fresh){if(b){b.outerHTML=`<div class="lgupd"><p><b>🔄 A new version of the game is out.</b><br>Reload the page first, then play your match.</p><button class="go big" id="lgreload">Reload now</button></div>`;$("lgreload").addEventListener("click",()=>location.reload())}return}
+  lgShared(code,today,me,op).then(sh=>{saved.lgPlay={code,day:today,opp:op,items:lgItems(today,sh&&sh.it),r:0,res:[],L:null,sh:sh&&sh.ok?1:0,shw:sh&&sh.ok?"":LGSHW};go()})})});
  $("lgback").addEventListener("click",()=>{G.lgv=null;render();window.scrollTo(0,0)});
  $("lgshare").addEventListener("click",()=>{const t=`Join my league "${info.name||"League"}" on ${BRAND}: code ${code.toUpperCase()}`;(navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)).then(()=>{$("lgshare").textContent="Copied ✓"}).catch(()=>{})});
  $("lgleave").addEventListener("click",()=>{if(!confirm("Leave this league?"))return;const D0=LGALL[code];if(D0&&lgGo(D0)&&D0.m&&D0.m[me])FB.ref(`leagues/${code}/m/${me}`).update({left:Date.now()}).catch(()=>{});else FB.ref(`leagues/${code}/m/${me}`).remove().catch(()=>{});lgUnlisten(code);saved.lgCodes=lgCodes().filter(c=>c!==code);store();G.lgv=null;render()});
@@ -7605,7 +7608,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 18:20.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 31.12. 19:02.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});
@@ -7614,9 +7617,19 @@ $("tBP").addEventListener("click",()=>{G.tab="bp";render()});
 $("tHL").addEventListener("click",()=>{G.tab="hl";render()});
 
 hot?.ready?hot.ready(start):start(hot?.data??{});
+let YKBFRESH=()=>Promise.resolve(true);
+// back after more than 30 minutes away from the tab: reload, so the page is fresh (never in the middle of a round)
+(()=>{if(ROOM||!/^https?:/.test(location.protocol))return;let away=0;const AWAY=30*60*1000;
+ const back=()=>{if(away&&Date.now()-away>AWAY&&!(RCTX&&RCTX.L&&!RCTX.L.done&&RCTX.tab===G.tab)){away=0;location.reload();return}away=0};
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)away=Date.now();else back()});
+ window.addEventListener("pagehide",()=>{try{sessionStorage.setItem("ykbAway",String(Date.now()))}catch(e){}});
+ window.addEventListener("pageshow",e=>{if(e.persisted){let t=0;try{t=+sessionStorage.getItem("ykbAway")||0}catch(x){}if(t){away=t;back()}}});
+})();
 // keep every phone on the newest version: check the live page now and then and reload when it changed (never in the middle of a round)
 (()=>{const mine=(document.getElementById("dnote")&&document.getElementById("dnote").textContent.match(/Version (\d\d\.\d\d\. \d\d:\d\d)/)||[])[1]||((document.documentElement.innerHTML.match(/Version (\d\d\.\d\d\. \d\d:\d\d)/)||[])[1]);
  if(!mine||ROOM||!/^https?:/.test(location.protocol))return;let busy=false,newer=null;
+ // before a league match: is this phone on the newest version? (true if it is, or if the check is not possible)
+ YKBFRESH=()=>fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{const m=(t.match(/Version (\d\d\.\d\d\. \d\d:\d\d)/)||[])[1];return !(m&&m!==mine&&vNewer(m,mine))}).catch(()=>true);
  const inRound=()=>RCTX&&RCTX.L&&!RCTX.L.done&&RCTX.tab===G.tab;
  // "dd.mm. HH:MM", across new year: January is newer than December
  const vk=v=>{const x=v.match(/(\d\d)\.(\d\d)\. (\d\d):(\d\d)/);return x?[+x[2],+x[1],+x[3],+x[4]]:null},vNewer=(a,b)=>{const A=vk(a),B=vk(b);if(!A||!B)return false;let ma=A[0],mb=B[0];if(ma<=6&&mb>=7)ma+=12;if(mb<=6&&ma>=7)mb+=12;const ka=((ma*32+A[1])*24+A[2])*60+A[3],kb=((mb*32+B[1])*24+B[2])*60+B[3];return ka>kb};

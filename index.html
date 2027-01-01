@@ -446,7 +446,7 @@ h1 span{color:var(--card)}
 .lgtdots{display:flex;gap:6px;justify-content:center;margin:0 0 12px}.lgtdots i{width:8px;height:8px;border-radius:50%;background:#ffffff44}.lgtdots i.on{background:#ffd21f;width:20px;border-radius:99px}
 @keyframes lgtpop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}@keyframes lgtup{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
 .tagbox{margin:10px 0 0;padding:10px;border-radius:12px;background:#00000022}.tagsw{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}.tagsw input{width:20px;height:20px}
-.tagf .msg{margin:6px 0}.tagb{margin:0 0 8px;padding:8px 12px;border-radius:99px;background:#ffd21f;color:#1a2a10;text-align:center;font-size:14px}
+.c4tmg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.c4tmg label{display:block;font-size:13px;font-weight:700}.c4tmg input{width:100%;box-sizing:border-box;margin-top:4px}#c4tmbox .msg{margin:6px 0}.tagf .msg{margin:6px 0}.tagb{margin:0 0 8px;padding:8px 12px;border-radius:99px;background:#ffd21f;color:#1a2a10;text-align:center;font-size:14px}
 .rmany{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}.rmany span{display:flex;gap:6px;align-items:center;padding:5px 10px;border-radius:99px;background:#00000026;font-size:13px}
 .rmany span b{color:#ffd21f}.rmany span.on{background:#ffd21f;color:#1a2a10}.rmany span.on b{color:#1a2a10}.rmany span.out{opacity:.4;text-decoration:line-through}
 .h2q{margin:-6px 0 12px;text-align:center;font-size:13px;color:#b9f5a6}.h2q.bad{color:#ffb4a8}
@@ -454,7 +454,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 01.01. 20:41.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 01.01. 21:39.</p>
 </section>
 </main>
 
@@ -7339,7 +7339,11 @@ function tagHook(){
 // one move, made on this phone or sent by the guest; the host's phone (or the single phone) decides
 function c4Apply(o,seat){
  const S=G.c4||(G.c4=freshC4()),mine=seat===null||seat===S.turn;if(!o)return;
- if(o.a==="start"){if(seat===1)return;if(Array.isArray(o.names))S.names=[cleanName(o.names[0])||"Player 1",cleanName(o.names[1])||"Player 2"];S.secs=[20,30,45].includes(+o.secs)?+o.secs:30;c4New(S);return}
+ const tmL=m=>Array.isArray(m)?m.slice(0,3).map(x=>cleanName(x)).filter(Boolean):[];
+ // online teams: each phone is one team, its members take turns on that phone
+ if(o.a==="team"){if(seat!==1||S.stage==="play")return;S.tm=[(S.tm&&S.tm[0])||[],tmL(o.m)];return}
+ if(o.a==="start"){if(seat===1)return;if(Array.isArray(o.names))S.names=[cleanName(o.names[0])||"Player 1",cleanName(o.names[1])||"Player 2"];S.secs=[20,30,45].includes(+o.secs)?+o.secs:30;
+  if(seat===0){S.tm=[tmL(o.tm0),(S.tm&&S.tm[1])||[]];if(!S.tm[0].length&&!S.tm[1].length)S.tm=null;S.tc=[0,0]}else if(S.tm)S.tc=[0,0];c4New(S);return}
  if(o.a==="again"){if(seat===1||S.stage!=="end")return;S.first=1-S.first;c4New(S);return}
  if(o.a==="setup"){if(seat===1)return;S.stage="setup";return}
  if(S.stage!=="play"||!mine)return;
@@ -7362,6 +7366,8 @@ function c4Adopt(st){
  S.score=Array.isArray(st.score)?[intIn(st.score[0],0,999,0),intIn(st.score[1],0,999,0)]:[0,0];
  S.msg=cleanTxt(st.msg,120);S.em=st.em&&typeof st.em==="object"?{s:st.em.s===1?1:0,t:cleanTxt(st.em.t,160),n:intIn(st.em.n,0,1e6,0)}:null;
  S.rn=intIn(st.rn,0,1e6,0);S.last=Array.isArray(st.last)?[intIn(st.last[0],0,5,0),intIn(st.last[1],0,6,0)]:null;
+ S.tm=Array.isArray(st.tm)&&st.tm.length===2?st.tm.map(a=>Array.isArray(a)?a.slice(0,3).map(x=>cleanName(x)).filter(Boolean):[]):null;
+ S.tc=Array.isArray(st.tc)?[intIn(st.tc[0],0,1e4,0),intIn(st.tc[1],0,1e4,0)]:[0,0];
  S.end=Date.now()+intIn(st.rem,0,6e5,0);if(cnt(S.B)>before)S.anim=1;
 }
 function renderC4(){
@@ -7372,14 +7378,21 @@ function renderC4(){
  const leave=XNET&&XNET.g==="c4"?`<button class="skip" id="xleave">Leave online game</button>`:"",bindLeave=()=>$("xleave")?.addEventListener("click",()=>xLeave("c4"));
  if(S.stage==="setup"||!S.cols.length){
   $("sub").innerHTML="Pick a column: your token drops to the lowest free cell. Name a player who fits the club on top and the row of that cell. Four in a row wins.";
-  if(me===1){$("view").innerHTML=bpv(onlineBar("c4")+lost+`<p class="turn">Waiting for ${esc(S.names[0])} to start…</p>`);$("play").innerHTML=leave;bindLeave();return}
+  // online: each phone can be a team; the teammates take turns on that phone
+  const draft=G.c4tm||(G.c4tm=["","",""]),them=S.tm&&S.tm[1-me]&&S.tm[1-me].length?`<p class="msg">👥 ${esc([S.names[1-me],...S.tm[1-me]].join(" & "))}</p>`:"";
+  const teamBox=me===null?"":`<div class="tagbox" id="c4tmbox"><b>👥 Playing as a team?</b><p class="msg">Add your teammates. You take turns on this phone, one answer each.</p>
+   <div class="c4tmg">${[0,1,2].map(j=>`<label>${["2nd","3rd","4th"][j]}<input id="c4tm${j}" maxlength="16" value="${esc(draft[j])}" placeholder="optional"></label>`).join("")}</div><div id="c4them">${them}</div></div>`;
+  const bindTeam=()=>{let tt=0;[0,1,2].forEach(j=>$("c4tm"+j)?.addEventListener("input",e=>{draft[j]=e.target.value;if(me===1){clearTimeout(tt);tt=setTimeout(()=>c4Do({a:"team",m:draft}),500)}}))};
+  // while someone types a teammate, only refresh the other team's line (no re-render, so the keyboard stays)
+  if(me!==null&&$("c4tmbox")&&/^c4tm\d$/.test((document.activeElement||{}).id||"")){$("c4them").innerHTML=them;return}
+  if(me===1){$("view").innerHTML=bpv(onlineBar("c4")+lost+`<p class="turn">Waiting for ${esc(S.names[0])} to start…</p>`+teamBox);$("play").innerHTML=leave;bindTeam();bindLeave();return}
   $("view").innerHTML=bpv(onlineBar("c4")+lost+`<div class="sel">${me===null?`<label>Player 1<input id="n0" maxlength="16" value="${esc(S.names[0])}"></label><label>Player 2<input id="n1" maxlength="16" value="${esc(S.names[1])}"></label>`:""}
-   <label>Time per turn<select id="c4s">${[20,30,45].map(n=>`<option value="${n}" ${S.secs===n?"selected":""}>${n} seconds</option>`).join("")}</select></label></div>`);
+   <label>Time per turn<select id="c4s">${[20,30,45].map(n=>`<option value="${n}" ${S.secs===n?"selected":""}>${n} seconds</option>`).join("")}</select></label></div>`+teamBox);
   $("play").innerHTML=`<button class="go big" id="c4go" ${me===0&&!XNET.partner?"disabled":""}>Start</button>`+offerOnline("c4")+leave;
-  $("c4go").addEventListener("click",()=>c4Do({a:"start",secs:+$("c4s").value,names:me===null?[$("n0").value,$("n1").value]:null}));
-  bindOffer("c4");bindLeave();return;
+  $("c4go").addEventListener("click",()=>c4Do({a:"start",secs:+$("c4s").value,names:me===null?[$("n0").value,$("n1").value]:null,tm0:me===0?draft:null}));
+  bindTeam();bindOffer("c4");bindLeave();return;
  }
- if(S.stage==="play"&&S.rn&&G.c4Seen!==S.rn){G.c4Seen=S.rn;if(!S.B.flat().some(Boolean))fxCountdown("Connect 4",{t:"CONNECT 4",a:S.names[0],b:S.names[1],s:S.secs+" s per turn · four in a row wins"})}
+ if(S.stage==="play"&&S.rn&&G.c4Seen!==S.rn){G.c4Seen=S.rn;if(!S.B.flat().some(Boolean))fxCountdown("Connect 4",{t:"CONNECT 4",a:(tagM(S,0)||[S.names[0]]).join(" & "),b:(tagM(S,1)||[S.names[1]]).join(" & "),s:S.secs+" s per turn · four in a row wins"})}
  const on=(r,c)=>S.line.some(([y,x])=>y===r&&x===c),play=S.stage==="play",tr=play&&S.col>=0?c4Low(S,S.col):-1,myTurn=play&&mine(S.turn);
  let g=`<div></div>`;S.cols.forEach((k,i)=>g+=`<button class="c4h${i===S.col?" sel":""}${c4Lab(k).length>7?" lg":""}" title="${esc(c4Full(k))}" data-c="${i}" ${!myTurn||c4Low(S,i)<0?"disabled":""}>${esc(c4Lab(k))}</button>`);
  S.rows.forEach((k,r)=>{g+=`<div class="c4r" title="${esc(c4Full(k))}">${esc(c4Lab(k))}</div>`;S.cols.forEach((_,c)=>{const v=S.B[r][c];
@@ -7695,7 +7708,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 01.01. 20:41.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 01.01. 21:39.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});

@@ -454,7 +454,7 @@ h1 span{color:var(--card)}
 </style>
 <section class="how" id="how" hidden>
  <details open><summary>How to play</summary><p id="howt"></p></details>
- <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 01.01. 21:39.</p>
+ <p class="note" id="dnote">Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 01.01. 21:54.</p>
 </section>
 </main>
 
@@ -2313,11 +2313,12 @@ function wheelSVG(pool,used){
   return `<path d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${fills[k]}" stroke="#0f5c34" stroke-width="2" ${used.includes(pool[i])?'opacity=".35"':""}/><text transform="rotate(${mid-90} ${cx} ${cy})" x="${cx+r-12}" y="${cy+4}" text-anchor="end" font-size="12" font-weight="700" fill="${ink[k]}">${esc(c.s)}</text>`}).join("")
   +`<circle cx="150" cy="150" r="20" fill="#0f5c34" stroke="#f4f7f2" stroke-width="3"/></svg>`;
 }
+const bpTeams=S=>S.bpt?`<p class="msg" style="text-align:center">👥 <b>${esc([S.names[0],...S.bpt[0]].join(" & "))}</b> vs <b>${esc([S.names[1],...S.bpt[1]].join(" & "))}</b></p>`:"";
 function renderBP(){
  if(!G.bp)G.bp=freshBP();
  const S=G.bp,mine=me(),nm=i=>esc(S.names[i])+(mine===i?" (you)":"");
  $("meta").innerHTML=`<b>${S.score[0]}–${S.score[1]}</b>Score`;
- const board=`<div class="score"><span>${nm(0)}<b>${S.score[0]}</b></span><span><b>${S.score[1]}</b>${nm(1)}</span></div>`;
+ const board=`<div class="score"><span>${nm(0)}<b>${S.score[0]}</b></span><span><b>${S.score[1]}</b>${nm(1)}</span></div>`+bpTeams(S);
  const lost=NET&&!NET.partner&&S.stage!=="setup"?`<p class="msg warn">${NET.seat===0?"Your opponent has left.":"The host has left."} <button class="link" id="bleave">Leave game</button></p>`:"";
  if(S.stage==="setup"){renderSetup();return}
  const c=bpCat(S);
@@ -2444,14 +2445,14 @@ function renderSetup(){
   if(NET.seat===0){
    $("sub").innerHTML=`Online game. Send your friend this code:`;
    $("view").innerHTML=bpv(`<div class="code">${esc(NET.code.toUpperCase())}</div>
-    <p class="turn">${NET.partner?"✅ "+esc(S.names[1])+" has joined.":"Waiting for your friend to join…"}</p>
+    <p class="turn">${NET.partner?"✅ "+esc(S.names[1])+" has joined.":"Waiting for your friend to join…"}</p>${bpTeams(S)}<p class="msg" style="text-align:center">Teams: friends tap <b>Online</b>, type the code and pick <b>Team 1</b> or <b>Team 2</b>.</p>
     <div class="sel">${setupFields(S,false)}</div>`);
    $("play").innerHTML=`<button class="go big" id="bgo" ${NET.partner?"":"disabled"}>Start</button><button class="skip" id="bleave">Leave game</button>`;
    wireSetupFields();
    $("bgo").addEventListener("click",()=>{if(!readSetup(false))return;S.on=true;act({a:"start"})});
   }else{
    $("sub").innerHTML=`Online game <b>${esc(NET.code.toUpperCase())}</b>`;
-   $("view").innerHTML=bpv(`<p class="turn">${NET.partner?"You're in. Waiting for "+esc(S.names[0])+" to start…":"Looking for the game…"}</p>`);
+   $("view").innerHTML=bpv(`<p class="turn">${NET.partner?"You're in"+(NET.seat>=4?` · 👥 you play for ${esc(S.names[NET.seat%2])}'s team`:"")+". Waiting for "+esc(S.names[0])+" to start…":"Looking for the game…"}</p>${bpTeams(S)}`);
    $("play").innerHTML=`<button class="skip" id="bleave">Leave game</button>`;
   }
   bindLeave();return;
@@ -2469,7 +2470,7 @@ function renderSetup(){
   $("view").innerHTML=bpv(seg+(off?`<p class="msg">${ROOMWAIT?"Connecting…":"Online play isn't available right now. Check your internet connection and reload the page."}</p>`:
    `<p class="msg">You play as <b>${esc(saved.name||"")}</b></p><input id="myn" type="hidden" value="${esc(saved.name||"")}">
     <button class="go big" id="bnew">Create a game</button>
-    <div class="sel" style="margin-top:14px"><label>Got a code?<div class="row"><input id="jc" maxlength="4" autocapitalize="characters" placeholder="ABCD" style="text-transform:uppercase"><button class="go" id="bjoin">Join</button></div></label></div>
+    <div class="sel" style="margin-top:14px"><label>Got a code?<div class="row"><input id="jc" maxlength="4" autocapitalize="characters" placeholder="ABCD" style="text-transform:uppercase"><button class="go" id="bjoin">Join</button></div></label><p class="msg" style="margin:8px 0 4px">👥 Playing in teams? Join a side with the code:</p><div class="two"><button class="skip" data-bt="0">Team 1</button><button class="skip" data-bt="1">Team 2</button></div></div>
     <p class="msg" id="pmsg" role="status"></p>`));
   $("play").innerHTML="";
   $("bnew")?.addEventListener("click",()=>{const n=cleanName($("myn").value);if(!n){$("pmsg").textContent=nameMsg();$("myn").focus();return}S.myName=n;newGame(n)});
@@ -2477,6 +2478,9 @@ function renderSetup(){
    if(!n){$("pmsg").textContent=nameMsg();$("myn").focus();return}
    if(!/^[a-z0-9]{4}$/.test(code)){$("pmsg").textContent="The code has 4 characters.";$("jc").focus();return}
    S.myName=n;joinGame(n,code)});
+  document.querySelectorAll("[data-bt]").forEach(b=>b.addEventListener("click",async()=>{const n=cleanName($("myn").value),code=$("jc").value.trim().toLowerCase();
+   if(!n){$("pmsg").textContent=nameMsg();return}if(!/^[a-z0-9]{4}$/.test(code)){$("pmsg").textContent="The code has 4 characters.";$("jc").focus();return}
+   $("pmsg").textContent="Joining…";const e=await bpJoinTeam(n,code,+b.dataset.bt);if(e&&$("pmsg"))$("pmsg").textContent=e}));
  }
  $("vl").addEventListener("click",()=>{S.view="local";render()});
  $("vo").addEventListener("click",()=>{S.view="online";render()});
@@ -2513,10 +2517,11 @@ function readSetup(names){
 }
 
 /* rules: every change goes through apply(), so one phone and online play behave the same */
-const GAMEKEYS=["stage","names","score","secs","cat","own","mode","first","round","ci","turn","bid","by","got","scored","spun","rot","pool","used","wo"];
+const GAMEKEYS=["bpt","stage","names","score","secs","cat","own","mode","first","round","ci","turn","bid","by","got","scored","spun","rot","pool","used","wo"];
 let ROOM=null,ROOMWAIT=true,NET=null,ANIM=-1,lastPub=0;
 const me=()=>NET?NET.seat:null;
-const can=w=>me()===null||me()===w;
+// online teams in Bid & Prove: seats 4/6/8 play with the host, 5/7/9 with the guest; everyone in a team may move for it
+const can=w=>me()===null||me()===w||(me()>=4&&me()%2===w);
 const cleanName0=x=>String(x||"").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g,"").trim().slice(0,16);
 // racist, antisemitic or Nazi names are never shown or saved: they come out as an empty name ("Player")
 const BADN=["nigger","nigga","niga","negro","neger","kanake","kanacke","zigeuner","gypsy","gyppo","kike","yid","paki","chink","gook","spic","wetback","beaner","coon","raghead","towelhead","sandnigger","kaffir","kameltreiber","schlitzauge","fidschi","hitler","nazi","siegheil","heilhitler","heil","kkk","whitepower","1488","88heil","judensau","holocaust","auschwitz","terrorist","monkey","affe","ape"];
@@ -2529,23 +2534,23 @@ const nameMsg=()=>{const v=($("myn")||$("obn")||{}).value;return v&&cleanName0(v
 const rid=n=>Array.from({length:n},()=>"abcdefghjkmnpqrstuvwxyz23456789"[Math.floor(Math.random()*31)]).join("");
 function act(o){
  if(NET&&NET.seat===2)return;
- if(NET&&NET.seat===1){
+ if(NET&&(NET.seat===1||NET.seat>=4)){
   if(!NET.partner)return;
   NET.n++;NET.acts=[...NET.acts,{...o,n:NET.n}].slice(-20);pres({acts:NET.acts});return;
  }
  apply(o,NET?0:null);
 }
 function apply(o,seat){
- const S=G.bp,ok=w=>seat===null||seat===w,pv=S.by,ch=1-S.by;
+ const S=G.bp,ok=w=>seat===null||seat===w||(seat>=4&&seat%2===w),pv=S.by,ch=1-S.by;
  if(!o||typeof o!=="object")return;
  switch(o.a){
-  case "start": if(seat===1||S.stage!=="setup")return; S.score=[0,0];S.round=0;S.first=0;S.used=[];bpRound();break;
+  case "start": if((seat!==null&&seat>0)||S.stage!=="setup")return; S.score=[0,0];S.round=0;S.first=0;S.used=[];bpRound();break;
   case "spin": if(S.stage!=="spin"||S.spun||!ok(S.turn))return;
    {const pl=wheelOrder(S),n=pl.length,mid=(pl.indexOf(S.ci)+.5)*360/n,jit=(Math.random()-.5)*(360/n)*.6;S.rot=360*6+((360-mid-jit)%360+360)%360;S.spun=true}break;
   case "startbid": if(S.stage!=="spin"||!S.spun||!ok(S.turn))return; S.stage="bid";S.bend=Date.now()+BIDSEC*1000;break;
   case "bid": {const v=Math.floor(+o.v);if(S.stage!=="bid"||!ok(S.turn)||!(v>S.bid)||v>99)return;S.bid=v;S.by=S.turn;S.turn=1-S.turn;S.bend=Date.now()+BIDSEC*1000}break;
   // 10 seconds per bid: no bid yet = 1, otherwise not raising means "prove it"
-  case "btime": if(seat===1||S.stage!=="bid"||!S.bend||Date.now()<S.bend)return;
+  case "btime": if((seat!==null&&seat>0)||S.stage!=="bid"||!S.bend||Date.now()<S.bend)return;
    if(!S.bid){S.bid=1;S.by=S.turn;S.turn=1-S.turn;S.bend=Date.now()+BIDSEC*1000}else{S.stage="prove";S.got=[];S.ends=Date.now()+3000+S.secs*1000;S.bend=null}break;
   case "liar": if(S.stage!=="bid"||!S.bid||!ok(S.turn))return; S.stage="prove";S.got=[];S.ends=Date.now()+3000+S.secs*1000;S.bend=null;break;
   case "add": if(S.stage!=="prove"||S.mode!=="typed"||!ok(pv)||bpCounting())return; if(!addAnswer(String(o.t||"").slice(0,40)))return;break;
@@ -2558,9 +2563,9 @@ function apply(o,seat){
    if(seat!==1&&o.cat!==undefined){const k=Math.floor(+o.cat),ow=String(o.own||"").trim().slice(0,80);
     if(k===-2){if(ow){S.cat=-2;S.own=ow}}else if(k>=-1&&k<CATS.length){if(k!==S.cat)S.used=[];S.cat=k}}
    bpRound();break;
-  case "settings": if(seat===1||S.stage!=="result")return; S.stage="setup";break;
+  case "settings": if((seat!==null&&seat>0)||S.stage!=="result")return; S.stage="setup";break;
   // topic and proving time during the game: time from the next proof, a new topic at once if nobody has bid yet
-  case "cfg": {if(seat===1)return;const sc=Math.floor(+o.secs);if([20,30,45,60].includes(sc)&&S.stage!=="prove")S.secs=sc;
+  case "cfg": {if((seat!==null&&seat>0))return;const sc=Math.floor(+o.secs);if([20,30,45,60].includes(sc)&&S.stage!=="prove")S.secs=sc;
    if(o.cat!==undefined){const k=Math.floor(+o.cat),ow=String(o.own||"").trim().slice(0,80);
     if(k===-2&&!ow)return;if(k>=-2&&k<CATS.length){if(k!==S.cat)S.used=[];S.cat=k;if(k===-2)S.own=ow;
      if(S.stage==="spin"&&!S.spun||S.stage==="bid"&&!S.bid||S.stage==="spin"){S.round--;S.first=1-S.first;bpRound()}}}}break;
@@ -2658,8 +2663,9 @@ function loadFirebase(){
 }
 function fbAttach(){
  fbDetach();
- const room=FB.ref("rooms/"+NET.code),mine=NET.seat===2?null:room.child(NET.seat===0?"host":"guest"),theirs=room.child(NET.seat===0?"guest":"host");
+ const room=FB.ref("rooms/"+NET.code),mine=NET.seat===2?null:room.child(NET.seat>=4?"m/"+NET.seat:NET.seat===0?"host":"guest"),theirs=room.child(NET.seat===0?"guest":"host");
  FBREF={mine,theirs};
+ if(NET.seat===0){NET.lastM={};NET.sidM={};const mm=room.child("m");FBREF.mm=mm;mm.on("value",snap=>bpMembers(snap.val()),()=>{})}
  if(mine)mine.onDisconnect().remove();
  // keep the same parsed object while the text is unchanged, so "new state?" checks stay cheap
  let stStr=null,stObj=null,acStr=null,acObj=null;
@@ -2674,8 +2680,29 @@ function fbAttach(){
  },()=>{});
 }
 function fbDetach(){
- if(FBREF){FBREF.theirs.off();if(FBREF.mine){FBREF.mine.onDisconnect().cancel();FBREF.mine.remove().catch(()=>{})}FBREF=null}
+ if(FBREF){FBREF.theirs.off();if(FBREF.mm)FBREF.mm.off();if(FBREF.mine){FBREF.mine.onDisconnect().cancel();FBREF.mine.remove().catch(()=>{})}FBREF=null}
  FBPEER=null;FBPRES={};
+}
+// host: the teammates of both sides, their moves
+function bpMembers(v){
+ if(!NET||NET.seat!==0)return;
+ const S=G.bp,t=[[],[]];v=v&&typeof v==="object"?v:{};
+ Object.keys(v).map(Number).filter(x=>x>=4&&x<=9).sort((a,b)=>a-b).forEach(seat=>{const x=v[seat];if(!x||typeof x!=="object")return;
+  t[seat%2].push(cleanName(x.name)||"Player");
+  const sid=String(x.sid||"");if(NET.sidM[seat]!==sid){NET.sidM[seat]=sid;NET.lastM[seat]=0}
+  let acts=null;try{if(typeof x.acts==="string")acts=JSON.parse(x.acts)}catch(e){}
+  if(Array.isArray(acts))acts.forEach(a=>{if(a&&typeof a==="object"&&(a.n|0)>(NET.lastM[seat]||0)){NET.lastM[seat]=a.n|0;apply(a,seat)}})});
+ S.bpt=t[0].length||t[1].length?t:null;publish();render();
+}
+async function bpJoinTeam(name,code,team){
+ if(!FB)return "Online play isn't available here.";
+ const room=FB.ref("rooms/"+code),h=await fbTO(room.child("host").once("value").then(x=>x.val()).catch(()=>null),8000,null);
+ let st=null;try{st=h&&typeof h.st==="string"?JSON.parse(h.st):null}catch(e){}
+ if(!h)return "No open game with this code.";if(st&&st.g)return "This code is for another game.";
+ const m=await fbTO(room.child("m").once("value").then(x=>x.val()||{}).catch(()=>({})),8000,{});
+ const seat=[team+4,team+6,team+8].find(x=>!m[x]);if(!seat)return "This team is full (4 players).";
+ if(DNET)duClose();G.bp.myName=name;NET={code,seat,sid:rid(8),n:0,acts:[],lastN:0,partner:null,lastSt:null};
+ G.bp.stage="setup";fbAttach();pres({acts:[]});render();onRoom();return "";
 }
 function fbWrite(patch){
  FBPRES={...FBPRES,...patch};
@@ -2749,6 +2776,7 @@ function adopt(st){
  S.scored=!!st.scored;S.spun=!!st.spun;S.rot=Number.isFinite(+st.rot)?+st.rot:0;
  S.ends=st.rem==null?null:Date.now()+Math.min(Math.max(+st.rem||0,0),125000);
  S.bend=st.brem==null?null:Date.now()+Math.min(Math.max(+st.brem||0,0),BIDSEC*1000);
+ S.bpt=Array.isArray(st.bpt)&&st.bpt.length===2?st.bpt.map(a=>Array.isArray(a)?a.slice(0,3).map(x=>cleanName(x)).filter(Boolean):[]):null;
  if(S.stage==="spin"&&!S.spun)ANIM=-1;
 }
 (function getRoom(tries){
@@ -7007,19 +7035,64 @@ function renderLB(){
 /* ---------- Online for Rondo and Top 10: the host's phone owns the game, the guest sends its moves ---------- */
 let XNET=null;
 const xme=g=>XNET&&XNET.g===g?XNET.seat:null;          // null = one phone
-const xGuest=g=>XNET&&XNET.g===g&&XNET.seat===1;
+const xGuest=g=>XNET&&XNET.g===g&&XNET.seat>0;
+// online teams: seat 0 = host (team 1), 1 = guest (team 2), 2/4/6 = more players of team 1, 3/5/7 = more of team 2.
+// S.tsx = the seats of each team in turn order; only the player whose turn it is in that team may move
+const xOk=(S,side,seat)=>seat===null||(Array.isArray(S.tsx)&&Array.isArray(S.tsx[side])&&S.tsx[side].length?S.tsx[side][((S.tc&&S.tc[side])||0)%S.tsx[side].length]===seat:seat===side);
+const xTeamOf=seat=>seat===null?null:seat%2;
 function xOpen(g,seat,code,name){
  if(XNET)xClose();
  XNET={g,code,seat,sid:rid(8),name,partner:null,seq:0,acts:[],last:0,stStr:null};
  if(FB&&!ROOM){
-  const room=FB.ref("rooms/"+code),mine=room.child(seat?"guest":"host"),theirs=room.child(seat?"host":"guest");
+  const room=FB.ref("rooms/"+code),mine=room.child(seat>=2?"m/"+seat:seat?"guest":"host"),theirs=room.child(seat?"host":"guest");
   XNET.fb={mine,theirs};mine.onDisconnect().remove();
+  // the host also hears the teammates
+  if(seat===0){XNET.mem={};XNET.lastM={};XNET.sidM={};const mm=room.child("m");XNET.fb.mm=mm;mm.on("value",snap=>xMembers(snap.val()),()=>{})}
   theirs.on("value",snap=>{const v=snap.val();if(!v||typeof v!=="object"){xPartner(null);return}
    let st=null,acts=null;try{if(typeof v.st==="string")st=JSON.parse(v.st)}catch(e){}try{if(typeof v.acts==="string")acts=JSON.parse(v.acts)}catch(e){}
    if(st&&st.back&&XNET&&XNET.seat===1){const c=XNET.code,n=XNET.name;xClose();backToDuel(1,c,n);return}
    xPartner({name:v.name,st,acts,raw:v.st})},()=>{});
  }
  xWrite();
+}
+// host: teammates joined, left or moved
+function xMembers(v){
+ if(!XNET||XNET.seat!==0)return;
+ const g=XNET.g,S=G[g],mem={};v=v&&typeof v==="object"?v:{};
+ Object.keys(v).forEach(k=>{const seat=+k,x=v[k];if(!(seat>=2&&seat<=7)||!x||typeof x!=="object")return;
+  mem[seat]=cleanName(x.name)||("Player "+(seat+1));
+  const sid=String(x.sid||"");if(XNET.sidM[seat]!==sid){XNET.sidM[seat]=sid;XNET.lastM[seat]=0}
+  let acts=null;try{if(typeof x.acts==="string")acts=JSON.parse(x.acts)}catch(e){}
+  if(Array.isArray(acts))acts.forEach(a=>{if(a&&Number.isInteger(a.n)&&a.n>(XNET.lastM[seat]||0)){XNET.lastM[seat]=a.n;(g==="ro"?roApply:g==="c4"?c4Apply:t7Apply)(a,seat)}})});
+ XNET.mem=mem;if(S.stage==="setup")xTeams(S);xWrite();if(G.tab===g)render();
+}
+// the teams as they start: captain first, then the others in the order they joined
+function xTeams(S){
+ const m=(XNET&&XNET.mem)||{},seats=Object.keys(m).map(Number).sort((a,b)=>a-b);
+ if(!seats.length){if(S.tsx){S.tsx=null;S.tm=null}return}
+ S.tsx=[[0],[1]];S.tm=[[],[]];seats.forEach(x=>{S.tsx[x%2].push(x);S.tm[x%2].push(m[x])});S.tc=[0,0];
+}
+const xTeamLine=S=>Array.isArray(S.tsx)?`<p class="msg" style="text-align:center">👥 <b>${esc((tagM(S,0)||[S.names[0]]).join(" & "))}</b> vs <b>${esc((tagM(S,1)||[S.names[1]]).join(" & "))}</b></p>`:"";
+// a teammate joins a game that is already open, with its code
+async function xJoinTeam(g,code,team){
+ code=String(code||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ if(!/^[a-z0-9]{4}$/.test(code))return "The code has 4 characters.";
+ if(!FB)return "Online play isn't available here.";
+ const room=FB.ref("rooms/"+code),h=await fbTO(room.child("host").once("value").then(x=>x.val()).catch(()=>null),8000,null);
+ let st=null;try{st=h&&typeof h.st==="string"?JSON.parse(h.st):null}catch(e){}
+ if(!st)return "No open game with this code.";
+ if(st.g!==g)return "This code is for another game.";
+ const m=await fbTO(room.child("m").once("value").then(x=>x.val()||{}).catch(()=>({})),8000,{});
+ const seat=[team+2,team+4,team+6].find(x=>!m[x]);if(!seat)return "This team is full (4 players).";
+ G[g]=xFresh(g);const S=G[g];S.names=[cleanName(st.names&&st.names[0])||"Player 1",cleanName(st.names&&st.names[1])||"Player 2"];
+ xOpen(g,seat,code,cleanName(saved.name)||"Player");(g==="ro"?roAdopt:g==="c4"?c4Adopt:t7Adopt)(st);xTeamAdopt(S,st);render();return "";
+}
+// teams and turn counters from the host's state
+function xTeamAdopt(S,st){
+ const sn=a=>Array.isArray(a)?a.slice(0,3).map(x=>cleanName(x)).filter(Boolean):[];
+ S.tm=Array.isArray(st.tm)&&st.tm.length===2?st.tm.map(sn):null;
+ S.tsx=Array.isArray(st.tsx)&&st.tsx.length===2?st.tsx.map(a=>Array.isArray(a)?a.slice(0,4).map(x=>intIn(x,0,7,0)):[]):null;
+ S.tc=Array.isArray(st.tc)?[intIn(st.tc[0],0,1e4,0),intIn(st.tc[1],0,1e4,0)]:[0,0];
 }
 function xState(){
  const S=G[XNET.g],o=JSON.parse(JSON.stringify(S));o.g=XNET.g;o.rem=S.end?Math.max(0,S.end-Date.now()):0;delete o.end;return o;
@@ -7042,7 +7115,7 @@ function xRoom(){
 }
 function xClose(){
  if(!XNET)return;
- if(XNET.fb){XNET.fb.theirs.off();XNET.fb.mine.onDisconnect().cancel();XNET.fb.mine.remove().catch(()=>{})}
+ if(XNET.fb){XNET.fb.theirs.off();if(XNET.fb.mm)XNET.fb.mm.off();XNET.fb.mine.onDisconnect().cancel();XNET.fb.mine.remove().catch(()=>{})}
  else if(ROOM)ROOM.presence({g:null,code:null,seat:null,sid:null,name:null,st:null,acts:null}).catch(()=>{});
  XNET=null;
 }
@@ -7056,7 +7129,7 @@ function xPartner(p){
   if(p){const n=cleanName(p.name)||"Player 2";if(S.names[1]!==n){S.names[1]=n;xWrite()}}
   if(p&&Array.isArray(p.acts))p.acts.forEach(a=>{if(a&&Number.isInteger(a.n)&&a.n>XNET.last){XNET.last=a.n;(g==="ro"?roApply:g==="c4"?c4Apply:t7Apply)(a,1)}});
   xWrite();
- }else if(p&&p.st&&p.raw!==XNET.stStr){XNET.stStr=p.raw;(g==="ro"?roAdopt:g==="c4"?c4Adopt:t7Adopt)(p.st)}
+ }else if(p&&p.st&&p.raw!==XNET.stStr){XNET.stStr=p.raw;(g==="ro"?roAdopt:g==="c4"?c4Adopt:t7Adopt)(p.st);xTeamAdopt(G[g],p.st)}
  if(G.tab===g)render();
  else if(!had&&p&&G.tab===g)render();
 }
@@ -7072,12 +7145,16 @@ function xToGame(g,seat){
  const S=G[g];S.names=seat===0?[n,other||"Player 2"]:[other||"Player 1",n];
  G.tab=g;xOpen(g,seat,code,n);render();window.scrollTo(0,0);
 }
-const onlineBar=g=>XNET&&XNET.g===g?`<p class="msg" style="text-align:center">Online · code <b>${esc(XNET.code.toUpperCase())}</b> · ${XNET.partner?"✅ "+esc(G[g].names[1-XNET.seat])+" is here":"waiting for your friend…"}</p>`:"";
-const offerOnline=g=>XNET?"":(g==="t7"||g==="ro")?`<button class="skip" id="xgo">⚔ Play online · Live Cup with friends (2–8)</button><button class="skip" id="xgo1">⚔ 1 v 1 online duel</button>`:`<button class="skip" id="xgo">⚔ Play online with a friend</button>`;
+const onlineBar=g=>XNET&&XNET.g===g?`<p class="msg" style="text-align:center">Online · code <b>${esc(XNET.code.toUpperCase())}</b> · ${XNET.seat>=2?`👥 you play for ${esc(G[g].names[XNET.seat%2])}'s team`:XNET.partner?"✅ "+esc(G[g].names[1-XNET.seat])+" is here":"waiting for your friend…"}</p>`+xTeamLine(G[g])+(XNET.seat===0&&G[g].stage==="setup"?`<p class="msg" style="text-align:center">Teams: friends open this game, tap <b>👥 Join as teammate</b> and type the code.</p>`:""):"";
+const offerOnline=g=>(XNET?"":(g==="t7"||g==="ro")?`<button class="skip" id="xgo">⚔ Play online · Live Cup with friends (2–8)</button><button class="skip" id="xgo1">⚔ 1 v 1 online duel</button>`:`<button class="skip" id="xgo">⚔ Play online with a friend</button>`)+(XNET?"":`<button class="skip" id="xteam">👥 Join as teammate (2 vs 2, 3 vs 3, 4 vs 4)</button>`);
 function bindOffer(g){
  const duel=()=>{if(!G.du)G.du=freshDU();G.du.game=g;G.tab="du";render();window.scrollTo(0,0)};
  $("xgo")?.addEventListener("click",()=>{if(g==="t7"||g==="ro"){if(!G.cu)G.cu=freshCU();G.cu.game=g;G.tab="lc";render();window.scrollTo(0,0)}else duel()});
  $("xgo1")?.addEventListener("click",duel);
+ $("xteam")?.addEventListener("click",()=>{const b=$("xteam");b.outerHTML=`<div class="tagbox" id="xtbox"><b>👥 Join a friend's game</b><p class="msg">The host starts the online game and tells you the code.</p>
+  <input id="xtcode" maxlength="4" placeholder="Code" autocapitalize="characters" style="text-transform:uppercase;width:100%;box-sizing:border-box">
+  <div class="two" style="margin-top:8px"><button class="go" data-tt="0">Team 1</button><button class="go" data-tt="1">Team 2</button></div><p class="msg" id="xtmsg"></p></div>`;
+  document.querySelectorAll("[data-tt]").forEach(x=>x.addEventListener("click",async()=>{const m=$("xtmsg");m.textContent="Joining…";const e=await xJoinTeam(g,$("xtcode").value,+x.dataset.tt);if(e&&$("xtmsg"))$("xtmsg").textContent=e}))});
 }
 const cleanTxt=(v,n)=>String(v||"").replace(/[\u0000-\u001f]/g,"").slice(0,n);
 const intIn=(v,lo,hi,d)=>{v=Math.floor(+v);return v>=lo&&v<=hi?v:d};
@@ -7144,15 +7221,15 @@ function roAccept(link){const S=G.ro;S.chain.push(link);if(link.k==="p"&&!link.v
 // every move goes through here; seat is null on one phone, 0 for the host, 1 for the guest
 function roApply(o,seat){
  const S=G.ro,any=seat===null;
- if(o.a==="start"){if(!any&&seat!==0)return;if(S.stage!=="setup")return;S.secs=[10,15,20].includes(+o.secs)?+o.secs:15;if(any&&o.names)S.names=o.names.slice(0,6);S.say=o.say&&S.names.length===2?1:0;S.score=S.names.map(()=>0);S.first=0;roRound();return}
+ if(o.a==="start"){if(!any&&seat!==0)return;if(S.stage!=="setup")return;if(seat===0)xTeams(S);else if(S.tm)S.tc=[0,0];S.secs=[10,15,20].includes(+o.secs)?+o.secs:15;if(any&&o.names)S.names=o.names.slice(0,6);S.say=o.say&&S.names.length===2?1:0;S.score=S.names.map(()=>0);S.first=0;roRound();return}
  if(o.a==="next"){if(!any&&seat!==0)return;if(S.stage!=="over")return;roRound();return}
  if(o.a==="setup"){if(!any&&seat!==0)return;S.stage="setup";S.end=0;return}
- if(o.a==="give"){if(S.stage!=="play"||(!any&&seat!==S.turn))return;roLose(`${S.names[S.turn]} gave up.`);return}
- if(o.a==="said"){if(!S.say||S.stage!=="play"||(!any&&seat!==S.turn)||Date.now()<S.end-S.secs*1000)return;const last=S.chain[S.chain.length-1];roAccept({k:last.k==="c"?"p":"c",n:"🗣 "+S.names[S.turn],v:1});return}
- if(o.a==="wrong"){if(!S.say||S.stage!=="play"||S.chain.length<2||!S.chain[S.chain.length-1].v||(!any&&seat!==S.turn))return;S.turn=1-S.turn;roLose(`${S.names[S.turn]} said a wrong one.`);return}
- if(o.a==="judge"){if(S.stage!=="judge"||(!any&&seat!==roJudge(S)))return;const last=S.chain[S.chain.length-1];
+ if(o.a==="give"){if(S.stage!=="play"||!xOk(S,S.turn,seat))return;roLose(`${S.names[S.turn]} gave up.`);return}
+ if(o.a==="said"){if(!S.say||S.stage!=="play"||!xOk(S,S.turn,seat)||Date.now()<S.end-S.secs*1000)return;const last=S.chain[S.chain.length-1];roAccept({k:last.k==="c"?"p":"c",n:"🗣 "+S.names[S.turn],v:1});return}
+ if(o.a==="wrong"){if(!S.say||S.stage!=="play"||S.chain.length<2||!S.chain[S.chain.length-1].v||!xOk(S,S.turn,seat))return;S.turn=1-S.turn;roLose(`${S.names[S.turn]} said a wrong one.`);return}
+ if(o.a==="judge"){if(S.stage!=="judge"||(!any&&seat%2!==roJudge(S)))return;const last=S.chain[S.chain.length-1];
   if(o.v)roAccept(S.pend);else roLose(S.pend.k==="p"?`${S.pend.n} never played for ${last.n}.`:`${last.n} never played for ${S.pend.n}.`);return}
- if(o.a!=="ans"||S.stage!=="play"||(!any&&seat!==S.turn)||Date.now()<S.end-S.secs*1000)return;
+ if(o.a!=="ans"||S.stage!=="play"||!xOk(S,S.turn,seat)||Date.now()<S.end-S.secs*1000)return;
  const t=cleanTxt(o.t,40).trim();if(!norm(t)){S.msg="Type an answer first.";return}
  const last=S.chain[S.chain.length-1];
  if(last.k==="c"){
@@ -7338,12 +7415,9 @@ function tagHook(){
 }
 // one move, made on this phone or sent by the guest; the host's phone (or the single phone) decides
 function c4Apply(o,seat){
- const S=G.c4||(G.c4=freshC4()),mine=seat===null||seat===S.turn;if(!o)return;
- const tmL=m=>Array.isArray(m)?m.slice(0,3).map(x=>cleanName(x)).filter(Boolean):[];
- // online teams: each phone is one team, its members take turns on that phone
- if(o.a==="team"){if(seat!==1||S.stage==="play")return;S.tm=[(S.tm&&S.tm[0])||[],tmL(o.m)];return}
+ const S=G.c4||(G.c4=freshC4()),mine=xOk(S,S.turn,seat);if(!o)return;
  if(o.a==="start"){if(seat===1)return;if(Array.isArray(o.names))S.names=[cleanName(o.names[0])||"Player 1",cleanName(o.names[1])||"Player 2"];S.secs=[20,30,45].includes(+o.secs)?+o.secs:30;
-  if(seat===0){S.tm=[tmL(o.tm0),(S.tm&&S.tm[1])||[]];if(!S.tm[0].length&&!S.tm[1].length)S.tm=null;S.tc=[0,0]}else if(S.tm)S.tc=[0,0];c4New(S);return}
+  if(seat===0)xTeams(S);else if(S.tm)S.tc=[0,0];c4New(S);return}
  if(o.a==="again"){if(seat===1||S.stage!=="end")return;S.first=1-S.first;c4New(S);return}
  if(o.a==="setup"){if(seat===1)return;S.stage="setup";return}
  if(S.stage!=="play"||!mine)return;
@@ -7372,24 +7446,18 @@ function c4Adopt(st){
 }
 function renderC4(){
  if(!G.c4)G.c4=freshC4();
- const S=G.c4,me=xme("c4"),mine=i=>me===null||me===i,you=i=>me===i?" (you)":"";clearInterval(window.__c4iv);
+ const S=G.c4,me=xme("c4"),mine=i=>xOk(S,i,me),you=i=>me===i?" (you)":me!==null&&me%2===i?" (your team)":"";clearInterval(window.__c4iv);
  $("meta").innerHTML=`<b>${S.score[0]}–${S.score[1]}</b>Score`;
  const lost=XNET&&XNET.g==="c4"&&!XNET.partner?`<p class="msg warn">${me===0?"Your friend isn't connected.":"The host isn't connected."}</p>`:"";
  const leave=XNET&&XNET.g==="c4"?`<button class="skip" id="xleave">Leave online game</button>`:"",bindLeave=()=>$("xleave")?.addEventListener("click",()=>xLeave("c4"));
  if(S.stage==="setup"||!S.cols.length){
   $("sub").innerHTML="Pick a column: your token drops to the lowest free cell. Name a player who fits the club on top and the row of that cell. Four in a row wins.";
-  // online: each phone can be a team; the teammates take turns on that phone
-  const draft=G.c4tm||(G.c4tm=["","",""]),them=S.tm&&S.tm[1-me]&&S.tm[1-me].length?`<p class="msg">👥 ${esc([S.names[1-me],...S.tm[1-me]].join(" & "))}</p>`:"";
-  const teamBox=me===null?"":`<div class="tagbox" id="c4tmbox"><b>👥 Playing as a team?</b><p class="msg">Add your teammates. You take turns on this phone, one answer each.</p>
-   <div class="c4tmg">${[0,1,2].map(j=>`<label>${["2nd","3rd","4th"][j]}<input id="c4tm${j}" maxlength="16" value="${esc(draft[j])}" placeholder="optional"></label>`).join("")}</div><div id="c4them">${them}</div></div>`;
-  const bindTeam=()=>{let tt=0;[0,1,2].forEach(j=>$("c4tm"+j)?.addEventListener("input",e=>{draft[j]=e.target.value;if(me===1){clearTimeout(tt);tt=setTimeout(()=>c4Do({a:"team",m:draft}),500)}}))};
-  // while someone types a teammate, only refresh the other team's line (no re-render, so the keyboard stays)
-  if(me!==null&&$("c4tmbox")&&/^c4tm\d$/.test((document.activeElement||{}).id||"")){$("c4them").innerHTML=them;return}
-  if(me===1){$("view").innerHTML=bpv(onlineBar("c4")+lost+`<p class="turn">Waiting for ${esc(S.names[0])} to start…</p>`+teamBox);$("play").innerHTML=leave;bindTeam();bindLeave();return}
+  const teamBox="",bindTeam=()=>{},draft=null;
+  if(me>0){$("view").innerHTML=bpv(onlineBar("c4")+lost+`<p class="turn">Waiting for ${esc(S.names[0])} to start…</p>`);$("play").innerHTML=leave;bindTeam();bindLeave();return}
   $("view").innerHTML=bpv(onlineBar("c4")+lost+`<div class="sel">${me===null?`<label>Player 1<input id="n0" maxlength="16" value="${esc(S.names[0])}"></label><label>Player 2<input id="n1" maxlength="16" value="${esc(S.names[1])}"></label>`:""}
    <label>Time per turn<select id="c4s">${[20,30,45].map(n=>`<option value="${n}" ${S.secs===n?"selected":""}>${n} seconds</option>`).join("")}</select></label></div>`+teamBox);
   $("play").innerHTML=`<button class="go big" id="c4go" ${me===0&&!XNET.partner?"disabled":""}>Start</button>`+offerOnline("c4")+leave;
-  $("c4go").addEventListener("click",()=>c4Do({a:"start",secs:+$("c4s").value,names:me===null?[$("n0").value,$("n1").value]:null,tm0:me===0?draft:null}));
+  $("c4go").addEventListener("click",()=>c4Do({a:"start",secs:+$("c4s").value,names:me===null?[$("n0").value,$("n1").value]:null}));
   bindTeam();bindOffer("c4");bindLeave();return;
  }
  if(S.stage==="play"&&S.rn&&G.c4Seen!==S.rn){G.c4Seen=S.rn;if(!S.B.flat().some(Boolean))fxCountdown("Connect 4",{t:"CONNECT 4",a:(tagM(S,0)||[S.names[0]]).join(" & "),b:(tagM(S,1)||[S.names[1]]).join(" & "),s:S.secs+" s per turn · four in a row wins"})}
@@ -7405,7 +7473,7 @@ function renderC4(){
   $("view").innerHTML=bpv(head+`<div class="c4g">${g}</div><div class="c4box"><p class="turn" id="c4ask">${!myTurn?`<b>${who}</b> is on it${S.col>=0?`: <b>${esc(c4Full(S.cols[S.col]))}</b> + <b>${esc(c4Full(S.rows[r]))}</b>`:"…"}`:S.col<0?`<b>${me===null?who:"You"}</b>, pick a column.`:`Name a player: <b>${esc(c4Full(S.cols[S.col]))}</b> + <b>${esc(c4Full(S.rows[r]))}</b>`}</p>
    ${myTurn?`<div class="c4in"><input id="c4a" placeholder="Type a player" autocomplete="off" ${S.col<0?"disabled":""}><button class="go" id="c4ok" ${S.col<0?"disabled":""}>Drop</button></div>`:""}
    <p class="msg" id="c4m" role="status">${esc(em||S.msg)}</p><p class="rot" id="c4t"></p></div>`);
-  $("play").innerHTML=(myTurn?`<button class="skip" id="c4sk">Skip my turn</button>`:"")+(me!==1?`<button class="skip" id="c4new">New game</button>`:"")+leave;
+  $("play").innerHTML=(myTurn?`<button class="skip" id="c4sk">Skip my turn</button>`:"")+(!(me>0)?`<button class="skip" id="c4new">New game</button>`:"")+leave;
   if(em&&G.c4v&&$("c4a"))$("c4a").value=G.c4v;
   document.querySelectorAll(".c4h").forEach(b=>b.addEventListener("click",()=>{c4Do({a:"col",c:+b.dataset.c});setTimeout(()=>$("c4a")?.focus(),0)}));
   const go=()=>{const v=$("c4a").value.trim();if(!v){$("c4m").textContent="Type a player first.";return}G.c4v=v;c4Do({a:"ans",v})};
@@ -7413,7 +7481,7 @@ function renderC4(){
   $("c4sk")?.addEventListener("click",()=>c4Do({a:"skip"}));
   $("c4new")?.addEventListener("click",()=>{if(!confirm("End this game and start a new one?"))return;c4Do({a:"setup"})});bindLeave();
   const tick=()=>{if(G.tab!=="c4"||S.stage!=="play"){clearInterval(window.__c4iv);return}const left=Math.ceil((S.end-Date.now())/1000),el=$("c4t");
-   if(left<=0&&!xGuest("c4")){clearInterval(window.__c4iv);c4Apply({a:"time"},S.turn);if(XNET)xWrite();render();return}
+   if(left<=0&&!xGuest("c4")){clearInterval(window.__c4iv);c4Apply({a:"time"},null);if(XNET)xWrite();render();return}
    if(el){el.textContent=left>S.secs?"":Math.max(0,left)+" s";el.classList.toggle("low",left<=5)}};
   tick();window.__c4iv=setInterval(tick,250);return;
  }
@@ -7422,21 +7490,21 @@ function renderC4(){
  const pk=S.pick?c4Answers(S,S.pick[0],S.pick[1]):null;
  $("view").innerHTML=bpv(head+`<p class="turn c4res">${S.win===-1?"🤝":"🏆"} <b>${esc(res)}</b></p><div class="c4g">${g}</div>
   <p class="msg">${pk?`<b>${esc(c4Full(S.cols[S.pick[1]]))} + ${esc(c4Full(S.rows[S.pick[0]]))}:</b> ${esc(pk.slice(0,12).join(", "))}${pk.length>12?" …":""}`:"Tap any cell to see players who fit it."}</p>`);
- $("play").innerHTML=(me===1?`<p class="turn">Waiting for ${esc(S.names[0])} to start the next board…</p>`:`<button class="go big" id="c4again">New board</button><button class="skip" id="c4set">Change settings</button>`)+leave;
- if(S.win!==-1&&G.c4Fx!==S.rn){G.c4Fx=S.rn;if(me===null||me===S.win){try{fxConfetti()}catch(e){}}}
+ $("play").innerHTML=(me>0?`<p class="turn">Waiting for ${esc(S.names[0])} to start the next board…</p>`:`<button class="go big" id="c4again">New board</button><button class="skip" id="c4set">Change settings</button>`)+leave;
+ if(S.win!==-1&&G.c4Fx!==S.rn){G.c4Fx=S.rn;if(me===null||me%2===S.win){try{fxConfetti()}catch(e){}}}
  document.querySelectorAll(".c4c").forEach(c=>c.addEventListener("click",()=>{S.pick=[+c.dataset.r,+c.dataset.k];render()}));
  $("c4again")?.addEventListener("click",()=>c4Do({a:"again"}));$("c4set")?.addEventListener("click",()=>c4Do({a:"setup"}));bindLeave();
 }
 function renderRO(){
  if(!G.ro)G.ro=freshRO();
- const S=G.ro,me=xme("ro"),nm=i=>esc(S.names[i])+(me===i?" (you)":""),mine=i=>me===null||me===i;
+ const S=G.ro,me=xme("ro"),nm=i=>esc(S.names[i])+(me===i?" (you)":""),mine=i=>xOk(S,i,me);
  $("meta").innerHTML=roMany(S)?`<b>${Math.max(0,...S.score.map(x=>x||0))}</b>Best`:`<b>${S.score[0]}–${S.score[1]}</b>Score`;
  const lost=XNET&&XNET.g==="ro"&&!XNET.partner?`<p class="msg warn">${me===0?"Your friend isn't connected.":"The host isn't connected."}</p>`:"";
  const leave=XNET&&XNET.g==="ro"?`<button class="skip" id="xleave">Leave online game</button>`:"";
  const bindLeave=()=>$("xleave")?.addEventListener("click",()=>xLeave("ro"));
  if(S.stage==="setup"){
   $("sub").innerHTML="A club comes up. Name a player who played there, then the other names another club of that player, and so on. No player twice. Miss, repeat or run out of time and the other scores.";
-  if(me===1){$("view").innerHTML=bpv(onlineBar("ro")+lost+`<p class="turn">Waiting for ${esc(S.names[0])} to start…</p>`);$("play").innerHTML=leave;bindLeave();return}
+  if(me>0){$("view").innerHTML=bpv(onlineBar("ro")+lost+`<p class="turn">Waiting for ${esc(S.names[0])} to start…</p>`);$("play").innerHTML=leave;bindLeave();return}
   const np=me===null?Math.max(2,Math.min(6,G.roNp||S.names.length)):2;
   $("view").innerHTML=bpv(onlineBar("ro")+lost+`<div class="sel">${me===null?`<label>Players<select id="rnp">${[2,3,4,5,6].map(n=>`<option value="${n}" ${np===n?"selected":""}>${n} players${n>2?" · last one standing":""}</option>`).join("")}</select></label>`+Array.from({length:np},(_,i)=>`<label>Player ${i+1}<input id="n${i}" maxlength="16" value="${esc(S.names[i]||`Player ${i+1}`)}"></label>`).join(""):""}
    <label>Time per answer<select id="rs">${[10,15,20].map(n=>`<option value="${n}" ${S.secs===n?"selected":""}>${n} seconds</option>`).join("")}</select></label>
@@ -7470,7 +7538,7 @@ function renderRO(){
   const q=S.pend.k==="p"?`Did <b>${esc(S.pend.n)}</b> play for <b>${esc(last.n)}</b>?`:`Did <b>${esc(last.n)}</b> play for <b>${esc(S.pend.n)}</b>?`;
   $("sub").innerHTML="The game doesn't know this one.";
   $("view").innerHTML=bpv(lost+chain+`<p class="turn">${q}</p><p class="msg"><b>${esc(S.names[roJudge(S)])}</b> decides. Be fair!</p>`);
-  if(mine(roJudge(S))){
+  if((me===null||me%2===roJudge(S))){
    $("play").innerHTML=`<div class="two"><button class="skip big" id="rno">✗ No</button><button class="go big" id="ryes">✓ Yes</button></div>`+leave;
    $("ryes").addEventListener("click",()=>roDo({a:"judge",v:1}));$("rno").addEventListener("click",()=>roDo({a:"judge",v:0}));
   }else $("play").innerHTML=`<p class="msg">Waiting for ${esc(S.names[roJudge(S)])} to decide…</p>`+leave;
@@ -7479,8 +7547,8 @@ function renderRO(){
  const w=roMany(S)?S.win:1-S.turn,sc=roMany(S)?S.names.map((n,i)=>`${n} ${S.score[i]||0}`).join(" · "):`${S.names[0]} ${S.score[0]}–${S.score[1]} ${S.names[1]}`,txt=`Rondo · ${BRAND}\nChain of ${S.chain.length}: ${S.chain.map(x=>x.n).join(" → ")}\n${sc}`;
  $("sub").innerHTML=esc(S.why);
  $("view").innerHTML=bpv(lost+board+chain);
- $("play").innerHTML=endBlock(me===null?`Point to ${S.names[w]}`:me===w?"You win the point!":`Point to ${S.names[w]}`,`Chain of ${S.chain.length}`,sc,txt,me===1?"Waiting for host…":"Next round")+(me===1?"":`<button class="skip" id="rset">Change ${me===null?"players or ":""}time</button>`)+leave;
- bindEnd(txt,()=>roDo({a:"next"}));if(me===1)$("next").disabled=true;
+ $("play").innerHTML=endBlock(me===null?`Point to ${S.names[w]}`:me===w?"You win the point!":`Point to ${S.names[w]}`,`Chain of ${S.chain.length}`,sc,txt,me>0?"Waiting for host…":"Next round")+(me>0?"":`<button class="skip" id="rset">Change ${me===null?"players or ":""}time</button>`)+leave;
+ bindEnd(txt,()=>roDo({a:"next"}));if(me>0)$("next").disabled=true;
  $("rset")?.addEventListener("click",()=>roDo({a:"setup"}));bindLeave();
 }
 
@@ -7631,10 +7699,10 @@ function t7Next(){
 }
 function t7Apply(o,seat){
  const S=G.t7,any=seat===null;
- if(o.a==="start"){if(!any&&seat!==0)return;if(S.stage!=="setup")return;S.pick=intIn(o.pick,-1,TOP7.length-1,-1);S.secs=[15,20,30].includes(+o.secs)?+o.secs:20;S.score=[0,0];if(any&&o.names)S.names=o.names;t7List();return}
+ if(o.a==="start"){if(!any&&seat!==0)return;if(S.stage!=="setup")return;if(seat===0)xTeams(S);else if(S.tm)S.tc=[0,0];S.pick=intIn(o.pick,-1,TOP7.length-1,-1);S.secs=[15,20,30].includes(+o.secs)?+o.secs:20;S.score=[0,0];if(any&&o.names)S.names=o.names;t7List();return}
  if(o.a==="next"){if(!any&&seat!==0)return;if(S.stage!=="over")return;t7List();return}
  if(o.a==="setup"){if(!any&&seat!==0)return;S.stage="setup";S.end=0;return}
- if(S.stage!=="play"||(!any&&seat!==S.turn))return;
+ if(S.stage!=="play"||!xOk(S,S.turn,seat))return;
  if(o.a==="pass"){S.lives[S.turn]--;S.msg=`${S.names[S.turn]} passed`;t7Next();return}
  if(o.a!=="ans")return;
  const L=TOP7[S.li],t=cleanTxt(o.t,40).trim();if(!norm(t)){S.msg="Type an answer first.";return}
@@ -7667,14 +7735,14 @@ setInterval(()=>{
 },250);
 function renderT7(){
  if(!G.t7)G.t7=freshT7();
- const S=G.t7,me=xme("t7"),nm=i=>esc(S.names[i])+(me===i?" (you)":""),mine=i=>me===null||me===i;
+ const S=G.t7,me=xme("t7"),nm=i=>esc(S.names[i])+(me===i?" (you)":""),mine=i=>xOk(S,i,me);
  $("meta").innerHTML=`<b>${S.score[0]}–${S.score[1]}</b>Score`;
  const lost=XNET&&XNET.g==="t7"&&!XNET.partner?`<p class="msg warn">${me===0?"Your friend isn't connected.":"The host isn't connected."}</p>`:"";
  const leave=XNET&&XNET.g==="t7"?`<button class="skip" id="xleave">Leave online game</button>`:"";
  const bindLeave=()=>$("xleave")?.addEventListener("click",()=>xLeave("t7"));
  if(S.stage==="setup"){
   $("sub").innerHTML="Take turns naming the list. The lower the spot, the more it's worth: No. 1 gives 1 point, No. 10 gives 10. Three misses and you're out of that list.";
-  if(me===1){$("view").innerHTML=bpv(onlineBar("t7")+lost+`<p class="turn">Waiting for ${esc(S.names[0])} to start…</p>`);$("play").innerHTML=leave;bindLeave();return}
+  if(me>0){$("view").innerHTML=bpv(onlineBar("t7")+lost+`<p class="turn">Waiting for ${esc(S.names[0])} to start…</p>`);$("play").innerHTML=leave;bindLeave();return}
   $("view").innerHTML=bpv(onlineBar("t7")+lost+`<div class="sel">${me===null?`<label>Player 1<input id="n0" maxlength="16" value="${esc(S.names[0])}"></label><label>Player 2<input id="n1" maxlength="16" value="${esc(S.names[1])}"></label>`:""}
    <label>List<select id="tl"><option value="-1">Random list each time</option>${T7POOL.map(i=>`<option value="${i}" ${S.pick===i?"selected":""}>${esc(TOP7[i].t)}</option>`).join("")}</select></label>
    <label>Time per answer<select id="ts">${[15,20,30].map(n=>`<option value="${n}" ${S.secs===n?"selected":""}>${n} seconds</option>`).join("")}</select></label></div>`);
@@ -7699,8 +7767,8 @@ function renderT7(){
   bindLeave();return;
  }
  const txt=`Top 10 · ${BRAND}\n${L.t}\n${S.names[0]} ${S.score[0]}–${S.score[1]} ${S.names[1]}`;
- $("play").innerHTML=endBlock(S.found.length===L.l.length?"List complete!":"List over",`${S.names[0]} ${S.score[0]}–${S.score[1]} ${S.names[1]}`,`${S.found.length} of ${L.l.length} found`,txt,me===1?"Waiting for host…":"Next list")+(me===1?"":`<button class="skip" id="tset">Change ${me===null?"players or ":""}list</button>`)+leave;
- bindEnd(txt,()=>t7Do({a:"next"}));if(me===1)$("next").disabled=true;
+ $("play").innerHTML=endBlock(S.found.length===L.l.length?"List complete!":"List over",`${S.names[0]} ${S.score[0]}–${S.score[1]} ${S.names[1]}`,`${S.found.length} of ${L.l.length} found`,txt,me>0?"Waiting for host…":"Next list")+(me>0?"":`<button class="skip" id="tset">Change ${me===null?"players or ":""}list</button>`)+leave;
+ bindEnd(txt,()=>t7Do({a:"next"}));if(me>0)$("next").disabled=true;
  $("tset")?.addEventListener("click",()=>t7Do({a:"setup"}));bindLeave();
 }
 
@@ -7708,7 +7776,7 @@ $("back").addEventListener("click",()=>{
  const t=G.tab;
  try{if(t==="bp"&&NET&&NET.cup){leaveGame();G.tab="lc";render();return}if(t==="bp"&&NET)leaveGame();if(t==="du"&&DNET)duLeave();if(t==="lc"&&CNET)cuLeave();if((t==="ro"||t==="t7")&&XNET)xLeave(t)}catch(e){}
  G.tab="home";render();window.scrollTo(0,0)});
-try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 01.01. 21:39.`}catch(e){}
+try{$("dnote").textContent=`${CPPOOL.length} careers, ${T.length} Who Am I puzzles, ${XI.length} line-ups, ${CATS.length} bidding topics, ${SN.length} shirt numbers, ${SW.filter(x=>!x.x).length} swipe questions, ${TR.length} forgotten transfers, ${FS.length} final scores, ${TOP7.length} Top-10 lists, ${N5.length-N5OUT.size} Name-5 lists and ${FCK.length} Fan Check clubs. Clubs and records as of December 2026; line-up positions are shown roughly. Not affiliated with any league or club. Version 01.01. 21:54.`}catch(e){}
 $("tMP").addEventListener("click",()=>{G.tab="mp";render()});
 $("tMX").addEventListener("click",()=>{G.tab="mx";render()});
 $("tWA").addEventListener("click",()=>{G.tab="wa";render()});
